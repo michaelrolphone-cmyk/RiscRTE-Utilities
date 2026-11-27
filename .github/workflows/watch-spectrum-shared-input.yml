@@ -7,6 +7,9 @@ on:
       - 'Apps/audio_spectrum.c'
       - 'Apps/spectrum_native_*'
       - 'Apps/spectrum_temporal_app.inc'
+      - 'Apps/spectrum_controls.inc'
+      - 'scripts/build_native_spectrum_qualification.py'
+      - 'test/native_apps/fixtures/audio_spectrum_native_manifest.json'
       - 'scripts/test_spectrum_native_ui.py'
       - 'scripts/test_spectrum_shared_input.py'
       - 'test/native_apps/spectrum_shared_renderer_test.c'
@@ -93,3 +96,72 @@ jobs:
           --runtime .dependencies/native-runtime
           --watch-profile .dependencies/native-watch
           --output build/native-spectrum
+  native-target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 947895afdb2ecef59654402cf08fe7ecdf92362f
+          path: .dependencies/target-system
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 0aab2fd3b03b4190d638e23c79a465afeecf5dfb
+          path: .dependencies/target-runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Watch
+          ref: 93c87d05d4da54df49240141bf9ca993bc30b462
+          path: .dependencies/target-watch
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Watch
+          ref: 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
+          path: .dependencies/target-bridges
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06
+          ref: f42a6e07133c599a22acfaa8b8a0672ff996dc1b
+          path: .dependencies/target-wave
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned Xtensa compiler
+        run: |
+          python -m pip install platformio==6.1.19
+          pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
+      - name: Build native target and check ABI, loader admission and legacy binary parity
+        run: |
+          python scripts/build_native_spectrum_qualification.py \
+            --system .dependencies/target-system \
+            --runtime .dependencies/target-runtime \
+            --watch .dependencies/target-watch \
+            --bridges .dependencies/target-bridges \
+            --wave .dependencies/target-wave \
+            --xtensa-cc "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc" \
+            --native-ui --native-manifest test/native_apps/fixtures/audio_spectrum_native_manifest.json \
+            --output-dir build/native-spectrum-target
+      - name: Retain qualification receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spectrum-target-qualification
+          if-no-files-found: ignore
+          path: |
+            build/native-spectrum-target/*.json
+            build/native-spectrum-target/*.log
+            build/native-spectrum-target/baseline/*.log
+            build/native-spectrum-target/legacy/*.log
+            build/native-spectrum-target/native/*.log
