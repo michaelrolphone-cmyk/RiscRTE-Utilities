@@ -120,6 +120,29 @@ jobs:
           python3 scripts/test_shared_sdr_canvas.py
           --shared out/shared --canvas-system System
           --output out/shared-native-host
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-T-Watch-S3
+          ref: ab9ff33975680c5bb8d9a2e7ed346d0300732a4e
+          path: Bootfs
+          persist-credentials: false
+      - name: Inspect exact published Bringup cumulative SDR bytes
+        run: python3 scripts/inspect_shared_sdr_baseline.py --bootfs-tools Bootfs/scripts --output out/baseline
+      - name: Shared SDR preservation regressions
+        run: python3 scripts/test_shared_sdr_products.py
+      - name: Assemble preserving shared SDR candidates
+        run: >-
+          python3 scripts/assemble_shared_sdr_products.py
+          --system System --bootfs Bootfs --baseline out/baseline
+          --baseline-lock docs/shared-sdr/baseline.json
+          --shared out/shared --output out/candidate
+      - name: Qualify product packs and selected Runtime normally and sanitized
+        run: >-
+          python3 scripts/qualify_shared_sdr_products.py
+          --runtime Runtime --system System --bootfs Bootfs
+          --baseline out/baseline --baseline-lock docs/shared-sdr/baseline.json
+          --candidate out/candidate --shared out/shared
+          --output out/qualification
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -129,4 +152,17 @@ jobs:
             out/shared/waterfall.elf
             out/shared/waterfall.json
             out/shared-native-host/
+            out/baseline/inventory.json
+            out/candidate/assembly.json
+            out/qualification/*.json
+            out/qualification/*/*.log
+            out/qualification/*/*-command.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-sdr-offline-qualified-products-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            out/qualification/qualification.json
+            out/qualification/*/store.bin
+            out/qualification/*/sd-apps.zip
+          if-no-files-found: error
