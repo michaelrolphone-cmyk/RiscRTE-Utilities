@@ -74,12 +74,14 @@ jobs:
               print('Verified archived evolution bytes:', path, entry['after_git_blob_sha1'])
           PY
       - name: Shared-client lifecycle, distinct Home, storage scope and opt-out parity
-        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native
+        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rf-shared-input-parity
-          path: build/rf-shared-input-safety/evidence.json
+          path: |
+            build/rf-shared-input-safety/evidence.json
+            build/rf-shared-input-safety/*.diff
           if-no-files-found: warn
       - name: Source manifest and inventory contracts
         run: python -m unittest discover -s tests -v

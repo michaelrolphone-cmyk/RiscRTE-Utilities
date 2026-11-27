@@ -7,11 +7,12 @@ executables. Restricted executors may need ASAN_OPTIONS=detect_leaks=0; caller
 sanitizer settings are preserved and recorded rather than silently weakened.
 """
 import argparse
+import difflib
 import hashlib
 import json
 import os
 from pathlib import Path
-from shared_input_parity_reference import blob_hash
+from shared_input_parity_reference import Reference, blob_hash
 import re
 import subprocess
 
@@ -89,6 +90,28 @@ def token_comparison(before, after):
     return result
 
 
+def record_attribution(output, source, defines, before, reviewed, prior, candidate):
+    """Keep exact token deltas visible; this evidence never changes pass/fail."""
+    label = source.removesuffix('.c') + '-' + digest(json.dumps(defines).encode())[:12]
+    stages = [('historical-to-reviewed', before, reviewed),
+              ('reviewed-to-predecessor', reviewed, prior),
+              ('predecessor-to-candidate', prior, candidate)]
+    evidence = {}
+    for stage, left, right in stages:
+        if left is None or right is None:
+            continue
+        result = token_comparison(left, right)
+        if not result['token_identical']:
+            name = label + '-' + stage + '.diff'
+            (output / name).write_text(''.join(difflib.unified_diff(
+                left.decode().splitlines(keepends=True),
+                right.decode().splitlines(keepends=True),
+                fromfile=stage.split('-to-')[0], tofile=stage.split('-to-')[1])))
+            result['diff'] = name
+        evidence[stage] = result
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--system-apps', required=True, type=Path)
@@ -96,6 +119,8 @@ def main():
                         help='Published Spectrum migration; RF opt-out and Audio both modes must match')
     parser.add_argument('--predecessor-utilities', type=Path,
                         help='Optional exact pre-change snapshot to localize parity drift')
+    parser.add_argument('--record-attribution', action='store_true',
+                        help='Archive reviewed migration and remaining exact token deltas without relaxing parity')
     parser.add_argument('--output', type=Path, default=ROOT / 'build/rf-shared-input-safety')
     args = parser.parse_args()
     system = args.system_apps.resolve()
@@ -144,10 +169,17 @@ def main():
                      'PORTABLE_HOME_APP="default.elf"', 'PORTABLE_RETURN_APP="springboard.elf"']]
         predecessor = args.predecessor_utilities.resolve() if args.predecessor_utilities else None
         report['predecessor_revision'] = revision(predecessor) if predecessor else None
+        reference = None
+        if args.record_attribution:
+            if not predecessor:
+                parser.error('--record-attribution requires --predecessor-utilities')
+            reference = Reference(baseline, 'rf')
+            report['archived_reference'] = reference.evidence
         failures = []
         checks = [(source, flags) for source in ('waterfall.c', 'audio_spectrum.c') for flags in profiles]
         checks += [('audio_spectrum.c', flags + ['PORTABLE_SPECTRUM_SHARED_TEXT_INPUT']) for flags in profiles]
         for source, flags in checks:
+            prior = None
             before = preprocess(baseline, system, source, flags)
             after = preprocess(ROOT, system, source, flags)
             rec = {'source': source, 'defines': flags, **token_comparison(before, after)}
@@ -155,12 +187,18 @@ def main():
                 prior = preprocess(predecessor, system, source, flags)
                 rec['historical_to_predecessor'] = token_comparison(before, prior)
                 rec['predecessor_to_candidate'] = token_comparison(prior, after)
+            if reference:
+                reviewed = preprocess(reference.path, system, source, flags)
+                rec['attribution'] = record_attribution(
+                    output, source, flags, before, reviewed, prior, after)
             report['parity'].append(rec)
             print('RF parity '+json.dumps(rec), flush=True)
             if not rec['token_identical']:
                 failures.append(f'{source} historical preprocessor token mismatch: {flags}')
             if predecessor and not rec['predecessor_to_candidate']['token_identical']:
                 failures.append(f'{source} predecessor preprocessor token mismatch: {flags}')
+        if reference:
+            reference.temporary.cleanup()
         # These are the c12781b2 operation-scope/checkpoint/retained-load paths.
         for name in ('Apps/rf_app_data_scope.h', 'Apps/rf_temporal_app.inc',
                      'Apps/context_fingerprint_app.inc', 'test/native_apps/rf_startup_dirty_checkpoint_test.c',
