@@ -36,10 +36,22 @@ jobs:
           ref: 82d17d0d902d427938af95aae0e976c8f78041ed
           path: .dependencies/baseline
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+          path: .dependencies/pre-native
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Shared-client lifecycle, distinct Home, storage scope and opt-out parity
-        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline
+        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rf-shared-input-parity
+          path: build/rf-shared-input-safety/evidence.json
+          if-no-files-found: warn
       - name: Source manifest and inventory contracts
         run: python -m unittest discover -s tests -v
