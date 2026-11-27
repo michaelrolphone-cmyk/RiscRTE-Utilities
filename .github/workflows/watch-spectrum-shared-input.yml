@@ -152,6 +152,7 @@ jobs:
             --wave .dependencies/target-wave \
             --xtensa-cc "$HOME/.platformio/packages/toolchain-xtensa-esp32s3/bin/xtensa-esp32s3-elf-gcc" \
             --native-ui --native-manifest test/native_apps/fixtures/audio_spectrum_native_manifest.json \
+            --retry-legacy-linker-abort \
             --output-dir build/native-spectrum-target
       - name: Retain qualification receipts and diagnostics
         if: always()
@@ -165,3 +166,4 @@ jobs:
             build/native-spectrum-target/baseline/*.log
             build/native-spectrum-target/legacy/*.log
             build/native-spectrum-target/native/*.log
+            build/native-spectrum-target/*/link-attempts.json
