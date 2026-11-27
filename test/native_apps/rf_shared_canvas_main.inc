@@ -10,6 +10,11 @@ int main(int argc,char**argv) {
  memset(&fx_raster,0xa5,sizeof(fx_raster));fx_frame_delay=0;
  canvas_provider_init(&sc_provider,&fx_display_api,NULL,sc_rotation);
  sc_provider.touch_rotation=sc_touch_rotation;sc_canvas_api=sc_provider.api;sc_canvas_api.next=sc_next;
+ sc_badge_receiver_case=getenv("RF_SHARED_BADGE_RECEIVER_CASE");
+ if(sc_badge_receiver_case){
+  assert(!strcmp(sc_badge_receiver_case,"absent-radio")||!strcmp(sc_badge_receiver_case,"unreadable-policy"));
+  fx_no_radio=true;
+ }
  int initialized=app_module_init();
  if(admitted) {
   assert(initialized==0);sc_corners();fx_app_api_phase=true;

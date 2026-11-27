@@ -321,19 +321,26 @@ def main():
         cmd = [a.cc, *flags, *map(str, objects), "-lm", "-o", str(exe)]
         run_logged(cmd, out / (exe.name+"-link.log"), "link", evidence)
         commands.append(cmd)
-        for index, case in enumerate(cases()):
+        scenarios = [(case, None) for case in cases()]
+        badge = (466, 466, 5, 0, 0, 69, 69, 69, 69, 2, 0, 1)
+        scenarios.extend((badge, scenario) for scenario in ("absent-radio", "unreadable-policy"))
+        for index, (case, badge_receiver) in enumerate(scenarios):
             d = out / (str(index)+("-san" if sanitized else ""))
             d.mkdir()
             actions = d / "actions.txt"
-            actions.write_text(scene(case) if case[-1] else "finish\n")
+            if badge_receiver:
+                actions.write_text("wait 12\nsc_geometry\nsc_badge_receiver_status\nfinish\n")
+            else:
+                actions.write_text(scene(case) if case[-1] else "finish\n")
+            extra = {"RF_SHARED_BADGE_RECEIVER_CASE": badge_receiver} if badge_receiver else {}
             cmd = [str(exe), str(d), str(actions), *map(str, case)]
             run = run_logged(cmd, d / "run.log", "scenario", evidence, timeout=180,
-                                 env={**os.environ, "RF_RENDER_ASYNC": "1",
+                                 env={**os.environ, **extra, "RF_RENDER_ASYNC": "1",
                                       "RF_RENDER_NO_IMAGES": "1",
                                       "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
                                       "UBSAN_OPTIONS": "halt_on_error=1"})
             (d / "run.log").write_text(run.stdout+run.stderr)
-            records.append({"case": case, "logical": logical(case),
+            records.append({"case": case, "logical": logical(case), "badge_receiver": badge_receiver,
                             "sanitized": sanitized, "returncode": run.returncode,
                             "stdout": run.stdout, "log": str(d / "run.log")})
             (out / "evidence.json").write_text(json.dumps({

@@ -110,7 +110,14 @@ static int32_t sc_next(void*c,uint64_t s,risc_canvas_event_v1*out) {
 }
 /* Optional settings are absent by default; RF records still use the original
  * fixture's checked store. A new optional preference name is not a test failure. */
+static const char *sc_badge_receiver_case;
 static int32_t sc_get(void*c,const char*k,void*out,uint32_t cap,uint32_t*size) {
+ if(sc_badge_receiver_case&&!strcmp(k,PORTABLE_RADIO_KEY)){
+  fx_io();*size=0;
+  if(!strcmp(sc_badge_receiver_case,"unreadable-policy"))return RISC_KEY_VALUE_IO;
+  uint8_t policy[4]={0x51,1,PORTABLE_RADIO_WIFI,PORTABLE_RADIO_WIFI^0xa5};
+  assert(cap>=sizeof(policy));memcpy(out,policy,sizeof(policy));*size=sizeof(policy);return RISC_KEY_VALUE_OK;
+ }
  if(!strncmp(k,"rf_",3)||!strcmp(k,"context_filter"))return fx_get(c,k,out,cap,size);
  *size=0;return RISC_KEY_VALUE_NOT_FOUND;
 }
@@ -208,6 +215,18 @@ extern unsigned rf_host_canvas_refresh_count(void),rf_host_canvas_pending(void);
 extern bool rf_host_probe_replay_defer(void);
 /* 2 defers this script command without consuming it or changing the device. */
 static int sc_command(const char*op) {
+ if(!strcmp(op,"sc_badge_receiver_status")){
+  assert(sc_badge_receiver_case);
+  bool unreadable=!strcmp(sc_badge_receiver_case,"unreadable-policy");
+  const char *expected=unreadable?"RADIO POLICY UNAVAILABLE":"RF UNAVAILABLE / START RETRY";
+  assert(sc_w==466&&sc_h==466&&rf_view_width==328&&rf_view_height==328);
+  assert(sc_frames_checked&&!running&&!owned&&!started&&!capture_requested&&!waterfall_radio&&!radio_acquired);
+  assert(capture_error&&message&&!strcmp(message,expected));
+  assert(fx_radio_acquires==(unreadable?0u:1u)&&!fx_captures);
+  printf("badge receiver case %s: %s (receiver acquire attempts=%u)\n",
+         sc_badge_receiver_case,message,fx_radio_acquires);
+  fx_checks++;return true;
+ }
  if(!strcmp(op,"sc_replay_consumed")) {
   assert(!(rf_host_canvas_pending()&32u));fx_checks++;return true;
  }
