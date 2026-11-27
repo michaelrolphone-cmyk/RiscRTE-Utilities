@@ -76,7 +76,8 @@ def fixture():
                  "static void fx_guards(void){sc_guards();}")
     s = function(s, "static unsigned fx_pixel(", "static void fx_snapshot(",
                  "static unsigned fx_pixel(unsigned x,unsigned y){return sc_pixel(x,y);}")
-    s = function(s, "static void fx_corners(void)", "static uint32_t fx_region_hash(",
+    s = function(s, "static void fx_corners(void)",
+                 "#ifdef PORTABLE_RF_NATIVE_CANVAS\nstatic uint32_t fx_region_hash(",
                  "static void fx_corners(void){sc_corners();}")
     s = once(s, '  if(op[0]==\'#\'||!op[0]){fx_line[0]=0;continue;}',
              '  if(op[0]==\'#\'||!op[0]){fx_line[0]=0;continue;}\n'
