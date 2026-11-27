@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from shared_input_parity_reference import blob_hash
 import re
 import subprocess
 
@@ -28,6 +29,30 @@ def run(command, **kwargs):
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def reviewed_temporal_format_only(baseline, candidate):
+    """Verify exact known display edits while still fencing all custody bytes."""
+    manifest = (ROOT / 'test/shared_input_parity/evolution-v1.json').read_bytes()
+    if blob_hash(manifest) != '60471f6de51a01eacf82c4a1a2cc8c288c84e5c1':
+        return False
+    entry = next(item for item in json.loads(manifest)['references']['rf']['files']
+                 if item['path'] == 'Apps/rf_temporal_app.inc')
+    if blob_hash(baseline) != entry['before_git_blob_sha1']:
+        return False
+    lines = baseline.decode().splitlines(keepends=True)
+    # The custody hunk is deliberately NOT selected. The allowlist is the
+    # include and the three reviewed display-only lines; no ignored regions.
+    for hunk in reversed(entry['hunks']):
+        start, old, new = hunk['start'], hunk['old'], hunk['new']
+        if start not in (0, 229, 236, 241):
+            continue
+        if lines[start:start + len(old)] != old:
+            return False
+        lines[start:start + len(old)] = (
+            ['#ifdef PORTABLE_RF_SHARED_CANVAS\n'] + new +
+            (['#else\n'] + old if old else []) + ['#endif\n'])
+    return ''.join(lines).encode() == candidate
 
 
 def revision(tree):
@@ -141,13 +166,19 @@ def main():
                      'Apps/context_fingerprint_app.inc', 'test/native_apps/rf_startup_dirty_checkpoint_test.c',
                      'test/native_apps/rf_startup_contexts_test.c'):
             candidate = (ROOT / name).read_bytes()
-            historical_equal = candidate == (baseline / name).read_bytes()
-            prior_equal = candidate == (predecessor / name).read_bytes() if predecessor else None
+            historical_bytes = (baseline / name).read_bytes()
+            prior_bytes = (predecessor / name).read_bytes() if predecessor else None
+            historical_equal = candidate == historical_bytes
+            prior_equal = candidate == prior_bytes if prior_bytes is not None else None
+            exact_temporal_format_only = (name == 'Apps/rf_temporal_app.inc' and
+                                          reviewed_temporal_format_only(historical_bytes, candidate) and
+                                          (prior_bytes is None or historical_bytes == prior_bytes))
             rec = {'historical_equal': historical_equal, 'predecessor_equal': prior_equal,
+                   'exact_reviewed_temporal_format_only': exact_temporal_format_only,
                    'candidate_sha256': digest(candidate)}
             report.setdefault('storage_source_comparison', {})[name] = rec
             print('RF storage parity '+name+' '+json.dumps(rec), flush=True)
-            if not historical_equal or prior_equal is False:
+            if (not historical_equal or prior_equal is False) and not exact_temporal_format_only:
                 failures.append(name+' changed against a required baseline')
     else:
         failures = []
