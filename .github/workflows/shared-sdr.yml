@@ -25,13 +25,19 @@ jobs:
           ref: 710b200021b983ea55eb86a6fbddbbf5ce10a984
           path: System
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Drivers
+          ref: a15414619ff7290c36a2f1e68423fac465e51aaf
+          path: Drivers
+          persist-credentials: false
       - name: Real canvas provider and owned session normal and sanitized
         run: |
           set -euo pipefail
           mkdir -p out/canvas
           for mode in normal sanitized; do
             flags=(); if [ "$mode" = sanitized ]; then flags+=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie); fi
-            cc -std=c11 -O1 -g -Wall -Wextra -Werror "${flags[@]}" -IApps/shared_sdr -ISystem/Services/canvas_host -ISystem/sdk/app -ISystem/lib/PortableApps/include -ISystem/Services/scene_profile Apps/shared_sdr/rf_capability_canvas_adapter_test.c -o "out/canvas/$mode"
+            cc -std=c11 -O1 -g -Wall -Wextra -Werror "${flags[@]}" -IApps/shared_sdr -ISystem/Services/canvas_host -ISystem/sdk/app -ISystem/lib/PortableApps/include -ISystem/Services/scene_profile -IDrivers/boards/waveshare-esp32-s3-touch-amoled-1.75c -IDrivers/components/co5300/include Apps/shared_sdr/rf_capability_canvas_adapter_test.c -o "out/canvas/$mode"
             ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 "out/canvas/$mode" 2>&1 | tee "out/canvas/$mode.log"
           done
       - uses: actions/upload-artifact@v4
@@ -57,6 +63,8 @@ jobs:
           persist-credentials: false
       - name: Exercise current RF entry point at native geometries
         run: python3 scripts/test_rf_native_canvas.py --system-apps InstalledSystem --output out/native-geometry
+      - name: Verify shared controller lifecycle and live geometry state
+        run: python3 scripts/test_rf_native_canvas.py --system-apps InstalledSystem --shared-resize --output out/shared-resize
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,4 +72,6 @@ jobs:
           path: |
             out/native-geometry/evidence.json
             out/native-geometry/*/run.log
+            out/shared-resize/evidence.json
+            out/shared-resize/*/run.log
           if-no-files-found: warn

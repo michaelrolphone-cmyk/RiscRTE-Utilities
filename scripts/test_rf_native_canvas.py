@@ -10,12 +10,15 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--system-apps',type=Path,required=True)
+p.add_argument('--shared-resize',action='store_true',help='Exercise the real RF controller with fixture geometry changes')
 p.add_argument('--output',type=Path,default=ROOT/'build/rf-native-canvas')
 a=p.parse_args();s=a.system_apps.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
 cat=out/'catalog.c';cat.write_text('#include "PortableApps.h"\nconst t5_app_manifest_t portable_catalog[1]={{.compatible=false}};\nconst unsigned portable_catalog_count=0;\n')
 flags=['PORTABLE_RF_NATIVE_CANVAS','PORTABLE_NOVA_UI','PORTABLE_WATCH_NATIVE_HEIGHT','PORTABLE_APP_OWNS_TOUCH_CHROME','PORTABLE_RADIO_SESSION','PORTABLE_ALARM_CLIENT','PORTABLE_APP_SLEEP_LOCAL','PORTABLE_FORCE_FULL_FRAMES','PORTABLE_INPUT_NAVIGATION','PORTABLE_INPUT_NAVIGATION_LOCAL','RF_RENDER_MONITOR_STATE','RF_RENDER_ORDERED_INPUT']
 runs=[]
-for width,height in [(160,160),(200,200),(240,240),(410,502),(320,240),(640,240),(240,320),(480,800),(800,480)]:
+if a.shared_resize:flags.append('PORTABLE_RF_SHARED_CANVAS')
+geometries=[(328,328)] if a.shared_resize else [(160,160),(200,200),(240,240),(410,502),(320,240),(640,240),(240,320),(480,800),(800,480)]
+for width,height in geometries:
  for san in (False,True):
   name=f'{width}x{height}'+('-san' if san else '');d=out/name;d.mkdir(exist_ok=True);exe=d/'rf'
   sf=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-fno-omit-frame-pointer','-no-pie'] if san else []
@@ -122,9 +125,10 @@ snapshot native-pixels
 finish
 '''
   scene='\n'.join(line+('\nwait 2' if line.startswith(('tap ','nav ')) else '') for line in scene.splitlines())+'\n'
+  if a.shared_resize:scene=scene.replace('\nfinish\n','\nshared_resize_contract\nfinish\n')
   actions=d/'actions.txt';actions.write_text(scene)
   result=subprocess.run([str(exe),str(d),str(actions)],capture_output=True,text=True,timeout=180,env={**os.environ,'RF_RENDER_ASYNC':'1','ASAN_OPTIONS':'detect_leaks=0','UBSAN_OPTIONS':'halt_on_error=1'})
   (d/'run.log').write_text(result.stdout+result.stderr)
   if result.returncode:print(result.stdout+result.stderr)
   result.check_returncode();print(name,result.stdout.strip(),flush=True);runs.append({'dimensions':[width,height],'sanitized':san,'command':cmd,'result':result.stdout.strip()})
-(out/'evidence.json').write_text(json.dumps({'hardware_verified':False,'history_bursts':228,'runs':runs},indent=2)+'\n')
+(out/'evidence.json').write_text(json.dumps({'hardware_verified':False,'shared_resize_fixture':a.shared_resize,'history_bursts':228,'runs':runs},indent=2)+'\n')

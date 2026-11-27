@@ -3,6 +3,8 @@
 #include "rf_capability_canvas.h"
 static rf_capability_canvas rf_canvas;
 static bool rf_canvas_controls_requested;
+static uint32_t rf_canvas_committed_revision;
+uint32_t portable_sdr_canvas_geometry_revision(void){return rf_canvas_committed_revision;}
 static bool rf_adapter_canvas_safe(void *unused) {
  (void)unused;return !native_custody_retained;
 }
@@ -16,7 +18,9 @@ static bool rf_adapter_canvas_open(void) {
  if(controls==RF_CANVAS_RETAINED||controls==RF_CANVAS_PENDING)return false;
  display=&rf_canvas.surface.display;
  surface_format=RISC_DISPLAY_FORMAT_RGB565;paper_rotated=false;
- return display->get_info(display->context,&info);
+ if(!display->get_info(display->context,&info))return false;
+ rf_canvas_committed_revision=rf_canvas.surface.geometry.revision;
+ return true;
 }
 static bool rf_adapter_touch_open(portable_touch *t,const risc_runtime_api_v1 *r) {
  (void)r;
@@ -70,7 +74,8 @@ bool portable_sdr_canvas_refresh_geometry(void) {
  risc_display_info_v1 next={0};
  if(!display->get_info(display->context,&next)||next.width<160||next.height<160||
     next.width>1024||next.height>1024)return false;
- if(next.width==info.width&&next.height==info.height){info=next;return true;}
+ uint32_t revision=rf_canvas.surface.geometry.revision;
+ if(revision==rf_canvas_committed_revision&&next.width==info.width&&next.height==info.height){info=next;return true;}
  size_t bytes=(size_t)next.width*2*next.height;
 #ifdef PORTABLE_ALARM_CLIENT
  void *replacement=alarm_pixels?malloc(bytes):NULL;
@@ -84,7 +89,7 @@ bool portable_sdr_canvas_refresh_geometry(void) {
 #ifdef PORTABLE_QUICK_ACTIONS
  free(quick_background);quick_background=NULL;
 #endif
- info=next;paper_rotated=false;
+ info=next;rf_canvas_committed_revision=revision;paper_rotated=false;
  return true;
 }
 /* Never commit a resize after RF has chosen its layout. A provider may change
@@ -95,6 +100,7 @@ static bool rf_adapter_canvas_geometry(void) {
     rf_canvas.surface.lease||rf_canvas.surface.receipt)return false;
  risc_display_info_v1 next={0};
  if(!display->get_info(display->context,&next))return false;
- return next.width==info.width&&next.height==info.height;
+ return rf_canvas.surface.geometry.revision==rf_canvas_committed_revision&&
+        next.width==info.width&&next.height==info.height;
 }
 #endif
