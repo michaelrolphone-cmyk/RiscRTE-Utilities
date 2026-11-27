@@ -50,7 +50,9 @@ static void badge_aperture_contract(void) {
  assert(canvas_mapping_contact(mapping,right-1,bottom-1,width,height,&tx,&ty)&&tx==(int32_t)info.width-1&&ty==(int32_t)info.height-1);
  assert(!canvas_mapping_admit(mapping,left-1,top,width,height)&&!canvas_mapping_admit(mapping,right,top,width,height));
  assert(!canvas_mapping_admit(mapping,left,top-1,width,height)&&!canvas_mapping_admit(mapping,left,bottom,width,height));
- assert(home_canvas_orientation(&rf_canvas.surface,RISC_CANVAS_ORIENTATION_LANDSCAPE,true));
+ /* RF opens a basic Canvas session without app-owned orientation. Model a
+  * provider-driven mapping change, not an unsupported client orientation call. */
+ provider.rotation=2;
  assert(!rf_adapter_canvas_geometry()&&portable_sdr_canvas_geometry_revision()==rev);
  paper_token=1;
  assert(portable_sdr_canvas_refresh_geometry()&&portable_sdr_canvas_geometry_revision()==rev);

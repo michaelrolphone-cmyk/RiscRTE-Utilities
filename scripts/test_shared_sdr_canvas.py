@@ -131,6 +131,8 @@ def cases():
                 ins = [rng.randrange(3, 16) for _ in range(4)]
                 result.append((w, h, fmt, r, tr, *ins, 2, (r+tr) % 2, 1))
     # Conservative rectangular safe viewport within a circular physical panel.
+    # Board profile pinned independently by the CO5300 aperture contract.
+    result.append((466, 466, 5, 0, 0, 69, 69, 69, 69, 2, 0, 1))
     for fmt in (1, 5):
         result.append((240, 240, fmt, 0, 1, 36, 36, 36, 36, 2, 0, 1))
         for mode in (0, 1):

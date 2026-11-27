@@ -61,7 +61,7 @@ static unsigned fx_ticks=1000,fx_polls,fx_grants,fx_frames,fx_subs,fx_presents,f
 static unsigned fx_keyboard_frames;
 static unsigned fx_frame_delay,fx_frame_until,fx_last_page,fx_last_scroll,fx_last_list_scroll,fx_busy_checks;static bool fx_frame_pending;
 static uint32_t fx_frame_hash;
-#ifdef PORTABLE_RF_SHARED_CANVAS
+#ifdef RF_RENDER_SHARED_RESIZE_FIXTURE
 /* The controller hook is exercised here; the separate real-provider fixture
  * verifies physical aperture, presentation fencing, and geometry revisions. */
 static unsigned fx_lifecycle_calls;
@@ -237,7 +237,7 @@ static void fx_script(void){
    fx_guards();fx_checks++;
   }
 #endif
-#ifdef PORTABLE_RF_SHARED_CANVAS
+#ifdef RF_RENDER_SHARED_RESIZE_FIXTURE
   else if(!strcmp(op,"shared_resize_contract")){fx_shared_resize_contract();fx_checks++;}
 #endif
   else if(!strcmp(op,"name")){char expected[100];assert(sscanf(fx_line,"%*s %99s",expected)==1);if(strcmp(editing.name,expected)){fprintf(stderr,"line %u expected name [%s], got [%s]; page=%u polls=%u\n",fx_lineno,expected,editing.name,page,fx_polls);abort();}fx_checks++;}
