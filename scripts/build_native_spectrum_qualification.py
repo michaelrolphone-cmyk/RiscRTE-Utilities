@@ -126,6 +126,11 @@ def run(command, folder, name, timeout=240):
                           stderr=subprocess.STDOUT, timeout=timeout)
     (folder/(name+'.log')).write_text(proc.stdout)
     if proc.returncode:
+        # Keep exact output in the artifact and a bounded copy in the job log.
+        # repr makes embedded control characters inert in hosted CI.
+        print(f'{folder.name}/{name} (exit {proc.returncode}):', file=sys.stderr, flush=True)
+        for line in proc.stdout[-12000:].splitlines():
+            print('  | '+repr(line), file=sys.stderr, flush=True)
         raise RuntimeError(name+' failed ('+str(proc.returncode)+'); see '+str(folder/(name+'.log')))
     return proc.stdout
 
@@ -265,6 +270,7 @@ def main(args):
          str(roots['runtime']/'lib/elf_loader/src/esp_elf_validate.c'),
          str(baseline/'test/native_apps/validate_test.c'),'-o',str(validator)],out,'build-validator')
     records = []
+    exact_legacy = None
     consumed_current = set()
     for mode in ['baseline','legacy']+(['native'] if args.native_ui else []):
         dest = out/mode;dest.mkdir()
@@ -340,7 +346,15 @@ def main(args):
                         'source_sha256':closure,'command_sha256':sha((dest/'command.json').read_bytes()),
                         'structural_loader_admission':'passed','target_instructions_executed':False})
         print(mode+': target ELF, imports, exports and pinned Runtime loader admission passed',flush=True)
-    exact_legacy = (out/'baseline/audio_spectrum.elf').read_bytes()==(out/'legacy/audio_spectrum.elf').read_bytes()
+        if mode == 'legacy':
+            baseline_bytes = (out/'baseline/audio_spectrum.elf').read_bytes()
+            exact_legacy = baseline_bytes == data
+            write_json(out/'legacy-binary-parity.json', {
+                'utilities_commit': source_commit, 'pinned_baseline': BASE,
+                'baseline_elf_sha256': sha(baseline_bytes), 'legacy_elf_sha256': sha(data),
+                'byte_equal': exact_legacy,
+            })
+            print(f'Selector-off binary parity (independent of native): {exact_legacy}', flush=True)
     retained = None
     if args.retained_archive:
         archive = args.retained_archive.resolve()
