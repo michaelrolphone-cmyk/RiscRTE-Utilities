@@ -11,11 +11,21 @@ int main(int argc,char**argv) {
  canvas_provider_init(&sc_provider,&fx_display_api,NULL,sc_rotation);
  sc_provider.touch_rotation=sc_touch_rotation;sc_canvas_api=sc_provider.api;sc_canvas_api.next=sc_next;
  sc_badge_receiver_case=getenv("RF_SHARED_BADGE_RECEIVER_CASE");
+ sc_broadcast_fault=getenv("RF_SHARED_BROADCAST_FAULT");
  if(sc_badge_receiver_case){
   assert(!strcmp(sc_badge_receiver_case,"absent-radio")||!strcmp(sc_badge_receiver_case,"unreadable-policy"));
   fx_no_radio=true;
  }
  int initialized=app_module_init();
+ if(sc_broadcast_fault) {
+  const bool paused=!strcmp(sc_broadcast_fault,"pause-refused");
+  assert(paused||!strcmp(sc_broadcast_fault,"acquire-denied"));
+  assert(initialized<0 && sc_retention_count==1 && sc_broadcast_acquires==1);
+  assert(sc_broadcast_probes && !sc_broadcast_steps && !sc_frames_checked && sc_broadcast_pauses==(unsigned)paused);
+  assert((fx_grants!=0)==paused); /* Retained Runtime does not run fini. */
+  assert(!fclose(fx_commands));
+  printf("Configured broadcast %s retained before frame\n",sc_broadcast_fault);return 0;
+ }
  if(admitted) {
   assert(initialized==0);sc_corners();fx_app_api_phase=true;
   app_main();assert(fx_done&&fx_checks&&sc_frames_checked&&sc_exit_observed);

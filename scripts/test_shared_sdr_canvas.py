@@ -105,7 +105,8 @@ def fixture():
              "int handled=0;bool result=sc_acquire(n,v,id,g,&handled);if(handled)return result;")
     s = once(s, ".request_launch=fx_launch,.acquire=fx_acquire,.release=fx_release};",
              ".request_launch=fx_launch,.acquire=fx_acquire,.release=fx_release,"
-             ".retain_invocation=sc_retain,.exit_requested=sc_exit_requested};")
+             ".retain_invocation=sc_retain,.exit_requested=sc_exit_requested,"
+             ".boot_provider_absent=sc_boot_provider_absent};")
     s = once(s, "int main(int argc,char**argv){", "int rf_unused_fixture_main(int argc,char**argv){")
     s += '\n#include "rf_shared_canvas_main.inc"\n'
     return s
@@ -324,6 +325,8 @@ def main():
         scenarios = [(case, None) for case in cases()]
         badge = (466, 466, 5, 0, 0, 69, 69, 69, 69, 2, 0, 1)
         scenarios.extend((badge, scenario) for scenario in ("absent-radio", "unreadable-policy"))
+        fault_cases = {"acquire-denied", "pause-refused"}
+        scenarios.extend((badge, fault) for fault in sorted(fault_cases))
         for index, (case, badge_receiver) in enumerate(scenarios):
             d = out / (str(index)+("-san" if sanitized else ""))
             d.mkdir()
@@ -332,7 +335,10 @@ def main():
                 actions.write_text("wait 12\nsc_geometry\nsc_badge_receiver_status\nfinish\n")
             else:
                 actions.write_text(scene(case) if case[-1] else "finish\n")
-            extra = {"RF_SHARED_BADGE_RECEIVER_CASE": badge_receiver} if badge_receiver else {}
+            extra = {}
+            if badge_receiver:
+                key = "RF_SHARED_BROADCAST_FAULT" if badge_receiver in fault_cases else "RF_SHARED_BADGE_RECEIVER_CASE"
+                extra[key] = badge_receiver
             cmd = [str(exe), str(d), str(actions), *map(str, case)]
             run = run_logged(cmd, d / "run.log", "scenario", evidence, timeout=180,
                                  env={**os.environ, **extra, "RF_RENDER_ASYNC": "1",

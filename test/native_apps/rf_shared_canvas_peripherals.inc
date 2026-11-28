@@ -128,11 +128,17 @@ static const risc_key_value_v1 sc_preferences={1,sizeof(sc_preferences),NULL,sc_
 #include "PortableBluetoothControl.h"
 #include "WifiApi.h"
 static telemetry_broadcast_status_v1 sc_broadcast_state={.struct_size=sizeof(sc_broadcast_state)};
-static unsigned sc_broadcast_pauses,sc_broadcast_steps;
+static unsigned sc_broadcast_pauses,sc_broadcast_steps,sc_broadcast_acquires,sc_broadcast_probes;
+static const char *sc_broadcast_fault;
+static bool sc_boot_provider_absent(const char *name) {
+ if(strcmp(name,TELEMETRY_BROADCAST_CAPABILITY))return false;
+ sc_broadcast_probes++;return sc_badge_receiver_case&&!sc_broadcast_fault;
+}
 static bool sc_bluetooth_enabled;
 static wifi_link_t sc_wifi_state=WIFI_LINK_DOWN;
 static bool sc_broadcast_pause(void *c) {
  (void)c;fx_io();sc_broadcast_pauses++;
+ if(sc_broadcast_fault&&!strcmp(sc_broadcast_fault,"pause-refused"))return false;
  sc_broadcast_state.state=TELEMETRY_BROADCAST_PAUSED;return true;
 }
 static bool sc_broadcast_step(void *c,bool allow,const telemetry_broadcast_policy_v1 *p) {
@@ -196,7 +202,11 @@ static bool sc_acquire(const char*n,uint32_t v,uint64_t id,risc_runtime_capabili
  } else if(!strcmp(n,"input.touch.raw")||!strcmp(n,"input.navigation")) {
   assert(!"App requested physical input outside canvas");return false;
  } else if(v==1&&!strcmp(n,"storage.key-value"))g->api=&sc_preferences;
- else if(v==1&&id==0&&!strcmp(n,TELEMETRY_BROADCAST_CAPABILITY))g->api=&sc_broadcast;
+ else if(v==1&&id==0&&!strcmp(n,TELEMETRY_BROADCAST_CAPABILITY)) {
+  sc_broadcast_acquires++;
+  if(sc_badge_receiver_case||(sc_broadcast_fault&&!strcmp(sc_broadcast_fault,"acquire-denied")))return false;
+  g->api=&sc_broadcast;
+ }
  else if(v==1&&id==15&&!strcmp(n,"net.wifi"))g->api=&sc_wifi;
  else if(v==1&&id==16&&!strcmp(n,"bluetooth.hci"))g->api=&sc_bluetooth;
  else if(!strcmp(n,"alarm.service"))return false; /* Optional tagged alarm absent. */
@@ -216,7 +226,7 @@ extern bool rf_host_probe_replay_defer(void);
 /* 2 defers this script command without consuming it or changing the device. */
 static int sc_command(const char*op) {
  if(!strcmp(op,"sc_badge_receiver_status")){
-  assert(sc_badge_receiver_case);
+  assert(sc_badge_receiver_case && sc_broadcast_probes && !sc_broadcast_acquires && !sc_broadcast_steps && !sc_broadcast_pauses);
   bool unreadable=!strcmp(sc_badge_receiver_case,"unreadable-policy");
   const char *expected=unreadable?"RADIO POLICY UNAVAILABLE":"RF UNAVAILABLE / START RETRY";
   assert(sc_w==466&&sc_h==466&&rf_view_width==328&&rf_view_height==328);

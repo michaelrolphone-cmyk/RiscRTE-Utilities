@@ -6,7 +6,7 @@ import argparse,hashlib,json,os,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
-for name in ('system','canvas-system','runtime','watch','compiler','output'):
+for name in ('system','canvas-system','runtime','runtime-contract','watch','compiler','output'):
  p.add_argument('--'+name,type=Path,required=True)
 a=p.parse_args()
 for n,v in vars(a).items():setattr(a,n,v.resolve())
@@ -17,6 +17,7 @@ def head(root):
  subprocess.run(['git','-C',str(root),'diff','--exit-code','HEAD','--'],check=True,capture_output=True)
  return h
 expected={'system':'96742a20af660808cae6cd3a36eadd12a83a460f','canvas_system':'710b200021b983ea55eb86a6fbddbbf5ce10a984','runtime':'712ecc3f894dba99d9c9638941778a82f5856b97','watch':'6e82fdcaec0b73ed700d2104cfb4d94f011c19d4'}
+expected['runtime_contract']='e5ee871ea647a6718651a983d76985f67d10db75'
 pins={name:head(getattr(a,name)) for name in expected}
 if pins!=expected:raise ValueError('Exact installed/controller capability sources required')
 a.output.mkdir(parents=True,exist_ok=False);out=a.output
@@ -29,7 +30,11 @@ shutil.copytree(a.system/'lib/PortableApps/time',out/'time',dirs_exist_ok=True)
 sys.path.insert(0,str(a.canvas_system/'scripts'))
 from shared_home_sdk import stage_home_headers
 closure=stage_home_headers(a.canvas_system,sdk,roots=('PortableHomeCanvas.h','PortableHomeCanvasTouch.h','RiscCanvasInputV1.h'))
-if (sdk/'RiscRuntimeV1.h').read_bytes()!=(a.runtime/'sdk/app/RiscRuntimeV1.h').read_bytes():raise ValueError('Runtime header identity replaced')
+runtime_header=sdk/'RiscRuntimeV1.h'
+if runtime_header.read_bytes()!=(a.runtime/'sdk/app/RiscRuntimeV1.h').read_bytes():raise ValueError('Runtime header identity replaced')
+contract_header=a.runtime_contract/'sdk/app/RiscRuntimeV1.h'
+if sha(contract_header)!='f06d928369523aa72a4f60fc5b527f5f3c3f3d5c138bc9c8b7576ba8f53835c0':raise ValueError('Runtime contract SDK mismatch')
+shutil.copyfile(contract_header,runtime_header)
 run([sys.executable,ROOT/'Apps/shared_sdr/materialize_adapter.py','--system',a.system,'--output',source])
 run([sys.executable,ROOT/'Apps/shared_sdr/materialize_lifecycle.py','--system',a.system,'--output',source])
 run([sys.executable,ROOT/'Apps/shared_sdr/materialize_sleep.py','--watch',a.watch,'--output',source])

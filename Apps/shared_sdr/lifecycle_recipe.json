@@ -145,6 +145,28 @@
         "old": "  if(!ok) {\n",
         "replacement": "  if(!ok) {\n#ifdef PORTABLE_RF_SHARED_CANVAS\n    if(sdr_optional_acquire_request(name,version,instance)) {\n      if(!sdr_optional_acquire_clean(native_custody_runtime,&sdr_before,grant)||native_custody_retained)portable_adapter_retain();\n      return false;\n    }\n#endif\n"
       }
+    ],
+    "broadcast_adapter.inc": [
+      {
+        "old": "static bool broadcast_policy_io,broadcast_pause_confirmed;",
+        "replacement": "static bool broadcast_policy_io,broadcast_pause_confirmed;\nstatic bool sdr_broadcast_seen;\n/* No boolean acquisition refusal is absence. Use positive boot proof only,\n * never once this invocation has observed a real grant. */\nstatic bool sdr_broadcast_omitted(void) {\n  const risc_runtime_api_v1 *runtime=native_custody_runtime;\n  return !native_custody_retained && !sdr_broadcast_seen && runtime &&\n    risc_runtime_get_api(1)==runtime &&\n    runtime->struct_size>=RISC_RUNTIME_BOOT_PROVIDER_ABSENT_V1_SIZE &&\n    runtime->boot_provider_absent && runtime->boot_provider_absent(TELEMETRY_BROADCAST_CAPABILITY) &&\n    risc_runtime_get_api(1)==runtime && !native_custody_retained;\n}"
+      },
+      {
+        "old": "static bool broadcast_open(void) {\n  if(native_custody_retained)return false;",
+        "replacement": "static bool broadcast_open(void) {\n  if(native_custody_retained || sdr_broadcast_omitted())return false;"
+      },
+      {
+        "old": "  const telemetry_broadcast_v1 *p=broadcast_client.grant.api;",
+        "replacement": "  sdr_broadcast_seen=true;\n  const telemetry_broadcast_v1 *p=broadcast_client.grant.api;"
+      },
+      {
+        "old": "bool portable_broadcast_stop(void) {",
+        "replacement": "bool portable_broadcast_stop(void) {\n  if(sdr_broadcast_omitted())return true;"
+      },
+      {
+        "old": "static bool broadcast_tick(void) {\n  if(native_custody_retained)return false;",
+        "replacement": "static bool broadcast_tick(void) {\n  if(native_custody_retained)return false;\n  if(sdr_broadcast_omitted())return true;"
+      }
     ]
   },
   "blobs": {
@@ -154,7 +176,8 @@
     "resident_adapter.inc": "d93609d9ddd97a54fe878b22508f66af614cd8bf",
     "contexts_policy.inc": "a610ce246e9cf5e51c32fc5a3460cc928237f0db",
     "alarm.inc": "215f521cae1a2bd4c0c931c7a6652968b384f189",
-    "native_custody_adapter.inc": "0f12f8a3413da64b26e2b4224958298c6d15e974"
+    "native_custody_adapter.inc": "0f12f8a3413da64b26e2b4224958298c6d15e974",
+    "broadcast_adapter.inc": "ae782e1b7707eace953e89d6e80955163e9952ba"
   },
   "append_adapter": "\n/* Called once from RF app_main before any controller input or provider work. */\nbool portable_sdr_lifecycle_start(void) {\n if(sdr_lifecycle_started)return !failed && !native_custody_retained;\n if(failed || native_custody_retained || !sdr_resident_select())return false;\n if(!sdr_resident_active) {\n#ifdef PORTABLE_QUICK_ACTIONS\n  quick.ui.paper=pp_enabled();\n  if(!pqa_session_load(&quick,rt))return false;\n  initial_brightness_pending=surface_format==RISC_DISPLAY_FORMAT_RGB565 &&\n    (info.flags&RISC_DISPLAY_INFO_BRIGHTNESS)!=0;\n  quick_paper_capabilities();\n  sdr_quick_alarm_capabilities();\n#ifdef PORTABLE_FRONTLIGHT_TONE\n  if(quick.ui.paper && !pqa_session_sync_tone(&quick,display)){\n#ifdef PORTABLE_ALARM_TERMINAL_RETENTION\n   /* A refused provider operation may already own terminal custody. */\n   portable_adapter_retain_silent();\n#else\n   portable_adapter_retain();\n#endif\n   return false;}\n#endif\n#ifdef PORTABLE_QUICK_RADIOS\n#ifdef PORTABLE_DESK_CLOCK\n  desk_radios_loaded=false;\n#else\n  if(!pqa_radios_load(&quick_radios,&quick.ui,rt))return false;\n#endif\n#endif\n#endif\n\n } else {\n#if defined(PORTABLE_CONTEXTS_CLIENT)\n  if(!contexts_controls_load())return false;\n#endif\n }\n sdr_lifecycle_started=true;return !failed && !native_custody_retained;\n}\n",
   "generated": [
