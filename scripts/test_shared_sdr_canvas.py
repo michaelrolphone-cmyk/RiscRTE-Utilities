@@ -70,6 +70,14 @@ def fixture():
     s = once(s, 'V("key_page",key_page);V("key_choice",key_choice);',
              '\n#ifndef PORTABLE_RF_SHARED_TEXT_INPUT\n'
              'V("key_page",key_page);V("key_choice",key_choice);\n#endif\n')
+    # capture_active is exposed by the source fixture only for resident mode.
+    # Foreground uses the same production accessor, but not the resident fixture.
+    s = once(s, '#define V(n,v) if(!strcmp(k,n))return (long long)(v)',
+             '#define V(n,v) if(!strcmp(k,n))return (long long)(v)\n'
+             '#ifndef RF_RENDER_RESIDENT\n'
+             ' V("capture_active",portable_radio_capture_active());\n#endif\n'
+             ' extern bool rf_host_idle_due(void);\n'
+             ' V("idle_due",rf_host_idle_due());')
     s = once(s, "static jmp_buf fx_retained_jump;",
              'static jmp_buf fx_retained_jump;\n#include "rf_shared_canvas_declarations.inc"')
     s = function(s, "static void fx_guards(void)", "static unsigned fx_pixel(",
@@ -156,9 +164,10 @@ def scene(case):
     if case[:2] in {(240, 240), (410, 502), (320, 240)} and mode == 2:
         # Advance the emulated clock without touch or button input. The
         # production foreground adapter must keep capture and frames alive.
-        lines += ["check capture_active eq 1", "check sleep eq 0",
+        lines += ["check capture_active eq 1", "check sleep eq 0", "check idle_due eq 0",
                   "remember captures", "remember presents", "remember suspends",
-                  "set jump 120000", "wait 10", "check capture_active eq 1",
+                  "set jump 120000", "wait 10", "check idle_due eq 1",
+                  "check capture_active eq 1",
                   "different captures", "different presents", "same suspends",
                   "check sleep eq 0", "check native_canvas eq 1"]
     if mode:
@@ -282,6 +291,11 @@ def main():
                     "#define portable_sdr_canvas_refresh_geometry rf_host_canvas_refresh_impl\n"
                     + original.read_text() + "\n"
                     "#undef portable_sdr_canvas_refresh_geometry\n"
+                    "#if !defined(PORTABLE_APP_SLEEP_LOCAL) || defined(PORTABLE_SLEEP_MANUAL_ONLY)\n"
+                    "#error foreground idle qualification must use the shipping automatic idle path\n"
+                    "#endif\n"
+                    "bool rf_host_idle_due(void){return "
+                    "(uint32_t)(millis_now()-last_activity)>=portable_idle_ms();}\n"
                     "static unsigned rf_host_refresh_count;\n"
                     "bool portable_sdr_canvas_refresh_geometry(void){rf_host_refresh_count++;"
                     "return rf_host_canvas_refresh_impl();}\n"
