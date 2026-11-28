@@ -1,0 +1,16 @@
+{
+  "scope": "Retain exact previously hosted same-repository CI evidence. No release, deployment, or new qualification.",
+  "inputs": [
+    {
+      "id": 13074660570,
+      "run": 41283174693,
+      "sha": "40cbe0739ebc5cfddae238835a9e5fdbd6836e75",
+      "name": "ble-buttons-7586d4e83b8b11cef7ec7d7870315037f1e5b89e",
+      "bytes": 47632541,
+      "digest": "sha256:2c94b0233e9ceeae66191fe983854be4f507c9ad8dbc4532b1c370e1a4e4cc6d",
+      "expires_at": "2026-12-01T07:04:04Z",
+      "workflow": ".github/workflows/ble-buttons-scene.yml",
+      "repo_id": 1389581299
+    }
+  ]
+}
