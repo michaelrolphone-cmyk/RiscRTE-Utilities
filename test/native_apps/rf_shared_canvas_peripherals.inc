@@ -135,6 +135,7 @@ static bool sc_boot_provider_absent(const char *name) {
  sc_broadcast_probes++;return sc_badge_receiver_case&&!sc_broadcast_fault;
 }
 static bool sc_bluetooth_enabled;
+static unsigned sc_omitted_battery,sc_omitted_wifi,sc_omitted_bluetooth,sc_radio_control_calls;
 static wifi_link_t sc_wifi_state=WIFI_LINK_DOWN;
 static bool sc_broadcast_pause(void *c) {
  (void)c;fx_io();sc_broadcast_pauses++;
@@ -163,7 +164,7 @@ static const telemetry_broadcast_v1 sc_broadcast={
  .pause=sc_broadcast_pause,.status=sc_broadcast_status,
  .enumerate=sc_broadcast_enumerate,.read=sc_broadcast_read};
 static bool sc_bluetooth_set(void *c,bool enabled) {
- (void)c;fx_io();sc_bluetooth_enabled=enabled;return true;
+ (void)c;fx_io();sc_radio_control_calls++;sc_bluetooth_enabled=enabled;return true;
 }
 static bool sc_bluetooth_status(void *c,uint8_t *out) {
  (void)c;fx_io();assert(out);*out=sc_bluetooth_enabled?PORTABLE_BLUETOOTH_ON:PORTABLE_BLUETOOTH_OFF;return true;
@@ -171,7 +172,7 @@ static bool sc_bluetooth_status(void *c,uint8_t *out) {
 static const portable_bluetooth_control_v1 sc_bluetooth={
  .api_version=1,.struct_size=sizeof(sc_bluetooth),
  .set_enabled=sc_bluetooth_set,.status=sc_bluetooth_status};
-static bool sc_wifi_disconnect(void *c) {(void)c;fx_io();sc_wifi_state=WIFI_LINK_DOWN;return true;}
+static bool sc_wifi_disconnect(void *c) {(void)c;fx_io();sc_radio_control_calls++;sc_wifi_state=WIFI_LINK_DOWN;return true;}
 static wifi_link_t sc_wifi_status(void *c) {(void)c;fx_io();return sc_wifi_state;}
 static const wifi_api_v1 sc_wifi={
  .api_version=1,.struct_size=sizeof(sc_wifi),.status=sc_wifi_status,
@@ -191,6 +192,11 @@ static bool sc_retain(void) {
 }
 static bool sc_acquire(const char*n,uint32_t v,uint64_t id,risc_runtime_capability_v1*g,int *handled) {
  sc_last_capability=n;sc_last_version=v;sc_last_instance=id;*handled=1;
+ if(sc_badge_receiver_case&&v==1){
+  if(id==0&&!strcmp(n,"board.battery")){sc_omitted_battery++;return false;}
+  if(id==15&&!strcmp(n,"net.wifi")){sc_omitted_wifi++;return false;}
+  if(id==16&&!strcmp(n,"bluetooth.hci")){sc_omitted_bluetooth++;return false;}
+ }
  if(v==1&&!strcmp(n,RISC_CANVAS_RASTER_CAPABILITY))g->api=&sc_canvas_api;
  else if(v==1&&!strcmp(n,RISC_CANVAS_INPUT_CAPABILITY)) {
   if(!sc_input_mode)return false;g->api=&sc_input;
@@ -229,6 +235,7 @@ static int sc_command(const char*op) {
   assert(sc_badge_receiver_case && sc_broadcast_probes && !sc_broadcast_acquires && !sc_broadcast_steps && !sc_broadcast_pauses);
   bool unreadable=!strcmp(sc_badge_receiver_case,"unreadable-policy");
   const char *expected=unreadable?"RADIO POLICY UNAVAILABLE":"RF UNAVAILABLE / START RETRY";
+  assert(sc_omitted_battery && sc_omitted_wifi && sc_omitted_bluetooth && !sc_radio_control_calls);
   assert(sc_w==466&&sc_h==466&&rf_view_width==328&&rf_view_height==328);
   assert(sc_frames_checked&&!running&&!owned&&!started&&!capture_requested&&!waterfall_radio&&!radio_acquired);
   assert(capture_error&&message&&!strcmp(message,expected));

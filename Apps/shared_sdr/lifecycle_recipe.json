@@ -167,6 +167,12 @@
         "old": "static bool broadcast_tick(void) {\n  if(native_custody_retained)return false;",
         "replacement": "static bool broadcast_tick(void) {\n  if(native_custody_retained)return false;\n  if(sdr_broadcast_omitted())return true;"
       }
+    ],
+    "quick_radios.c": [
+      {
+        "old": " *g=(risc_runtime_capability_v1){.struct_size=sizeof(*g)};return rt->acquire(name,1,instance,g);",
+        "replacement": " *g=(risc_runtime_capability_v1){.struct_size=sizeof(*g)};\n risc_runtime_capability_v1 candidate=*g;\n /* Checked Runtime already retained uncertain provider custody. Never inspect\n  * a false acquisition's potentially dirty opaque interface in this client. */\n if(!rt->acquire(name,1,instance,&candidate))return false;\n *g=candidate;return true;"
+      }
     ]
   },
   "blobs": {
@@ -177,7 +183,8 @@
     "contexts_policy.inc": "a610ce246e9cf5e51c32fc5a3460cc928237f0db",
     "alarm.inc": "215f521cae1a2bd4c0c931c7a6652968b384f189",
     "native_custody_adapter.inc": "0f12f8a3413da64b26e2b4224958298c6d15e974",
-    "broadcast_adapter.inc": "ae782e1b7707eace953e89d6e80955163e9952ba"
+    "broadcast_adapter.inc": "ae782e1b7707eace953e89d6e80955163e9952ba",
+    "quick_radios.c": "a1abe8e04b2229cceb43d1067bdd2aa5e4c39165"
   },
   "append_adapter": "\n/* Called once from RF app_main before any controller input or provider work. */\nbool portable_sdr_lifecycle_start(void) {\n if(sdr_lifecycle_started)return !failed && !native_custody_retained;\n if(failed || native_custody_retained || !sdr_resident_select())return false;\n if(!sdr_resident_active) {\n#ifdef PORTABLE_QUICK_ACTIONS\n  quick.ui.paper=pp_enabled();\n  if(!pqa_session_load(&quick,rt))return false;\n  initial_brightness_pending=surface_format==RISC_DISPLAY_FORMAT_RGB565 &&\n    (info.flags&RISC_DISPLAY_INFO_BRIGHTNESS)!=0;\n  quick_paper_capabilities();\n  sdr_quick_alarm_capabilities();\n#ifdef PORTABLE_FRONTLIGHT_TONE\n  if(quick.ui.paper && !pqa_session_sync_tone(&quick,display)){\n#ifdef PORTABLE_ALARM_TERMINAL_RETENTION\n   /* A refused provider operation may already own terminal custody. */\n   portable_adapter_retain_silent();\n#else\n   portable_adapter_retain();\n#endif\n   return false;}\n#endif\n#ifdef PORTABLE_QUICK_RADIOS\n#ifdef PORTABLE_DESK_CLOCK\n  desk_radios_loaded=false;\n#else\n  if(!pqa_radios_load(&quick_radios,&quick.ui,rt))return false;\n#endif\n#endif\n#endif\n\n } else {\n#if defined(PORTABLE_CONTEXTS_CLIENT)\n  if(!contexts_controls_load())return false;\n#endif\n }\n sdr_lifecycle_started=true;return !failed && !native_custody_retained;\n}\n",
   "generated": [

@@ -50,7 +50,7 @@ defines=[
 'PORTABLE_QUICK_ATOMIC_PREFERENCES','PORTABLE_HOME_AUTOMATIC_PREFERENCES','PORTABLE_HOME_APP="springboard.elf"']
 exports=['app_main','app_module_init','app_module_fini','risc_resident_app_descriptor_v1']
 mapping=out/'exports.map';mapping.write_text('{ global: '+'; '.join(exports)+'; local: *; };\n')
-sources=[ROOT/'Apps/waterfall.c',source/'adapter.c',source/'catalog.c',source/'portable_sleep.c',*[a.system/'lib/PortableApps/src'/name for name in ('quick_actions.c','quick_render.c','quick_session.c','quick_radios.c')],a.system/'lib/NativeApps/src/SingleFloatDivisionCompat.c']
+sources=[ROOT/'Apps/waterfall.c',source/'adapter.c',source/'catalog.c',source/'portable_sleep.c',*[a.system/'lib/PortableApps/src'/name for name in ('quick_actions.c','quick_render.c','quick_session.c')],source/'quick_radios.c',a.system/'lib/NativeApps/src/SingleFloatDivisionCompat.c']
 includes=[source,ROOT/'Apps/shared_sdr',ROOT/'Apps',sdk,a.system/'lib/PortableApps/src',a.system/'lib/NativeApps/include',a.system/'Apps',a.watch/'include',a.watch/'apps/clock']
 flags=['-std=c11','-Os','-fPIC','-mtext-section-literals','-mlongcalls','-fvisibility=hidden','-ffreestanding','-fno-builtin','-Wall','-Wextra','-Werror','-Wno-misleading-indentation',*['-D'+d for d in defines],*['-I'+str(i) for i in includes],'-include',str(a.watch/'apps/clock/faces/ContextsFaces.h')]
 objects=[];commands=[];dependencies={}

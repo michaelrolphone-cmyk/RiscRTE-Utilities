@@ -74,10 +74,13 @@ static void refusal(const char *name,uint32_t version,uint64_t instance,int mode
 }
 int main(void){
  assert(settings_runtime.api_version==0); /* Focused test invokes the wrapper directly. */
- assert(sizeof(sdr_optional_requests)/sizeof(sdr_optional_requests[0])==3);
+ assert(sizeof(sdr_optional_requests)/sizeof(sdr_optional_requests[0])==6);
  assert(sdr_optional_acquire_request("display.output",1,0));
  assert(sdr_optional_acquire_request("ui.canvas-input",1,0));
  assert(sdr_optional_acquire_request("alarm.service.facade",2,0));
+ assert(sdr_optional_acquire_request("board.battery",1,0));
+ assert(sdr_optional_acquire_request("net.wifi",1,15));
+ assert(sdr_optional_acquire_request("bluetooth.hci",1,16));
  for(unsigned i=0;i<sizeof(sdr_optional_requests)/sizeof(sdr_optional_requests[0]);i++){
   const sdr_optional_request *r=&sdr_optional_requests[i];
   refusal(r->name,r->version,r->instance,0,false);assert(health_calls==1);
