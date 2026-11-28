@@ -153,6 +153,14 @@ def scene(case):
     lines = ["wait 10", "sc_geometry", "check native_canvas eq 1",
              "check running eq 1", "remember captures", "wait 3",
              "different captures"]
+    if case[:2] in {(240, 240), (410, 502), (320, 240)} and mode == 2:
+        # Advance the emulated clock without touch or button input. The
+        # production foreground adapter must keep capture and frames alive.
+        lines += ["check capture_active eq 1", "check sleep eq 0",
+                  "remember captures", "remember presents", "remember suspends",
+                  "set jump 120000", "wait 10", "check capture_active eq 1",
+                  "different captures", "different presents", "same suspends",
+                  "check sleep eq 0", "check native_canvas eq 1"]
     if mode:
         lines += ["nav 8", "wait 4", "check view eq 1",
                   "nav 32", "wait 4", "check frozen eq 1",
