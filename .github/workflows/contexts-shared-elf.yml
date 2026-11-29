@@ -67,3 +67,45 @@ jobs:
             build/shared-target/
           if-no-files-found: error
           retention-days: 30
+  home-client-contracts:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: Utilities
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 83afd19e5184eb511cc205299c83eb9cb5c05430
+          path: System
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 0052d1fc42e9cfc82d626c5a247d460919c87935
+          path: Runtime
+          persist-credentials: false
+      - name: Check pinned inputs and exercise alarm facade and Points custody clients
+        env:
+          UTILITIES_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          test "$(git -C Utilities rev-parse HEAD)" = "$UTILITIES_HEAD"
+          test "$(git -C System rev-parse HEAD)" = "83afd19e5184eb511cc205299c83eb9cb5c05430"
+          test "$(git -C Runtime rev-parse HEAD)" = "0052d1fc42e9cfc82d626c5a247d460919c87935"
+          for repo in Utilities System Runtime; do
+            printf '%s %s\n' "$repo" "$(git -C "$repo" rev-parse HEAD)"
+          done | tee out/sources.txt
+          python3 System/scripts/test_home_alarm_facade_client.py --runtime Runtime --utilities Utilities --output out/alarm-client
+          python3 System/scripts/test_home_points_custody.py --runtime Runtime --utilities Utilities --output out/points-client
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-header-contracts-${{ github.event.pull_request.head.sha }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
