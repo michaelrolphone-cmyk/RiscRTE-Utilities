@@ -20,6 +20,8 @@ def stage(runtime,system,output):
  # Additive canonical helper; do not repin the staged Runtime ABI.
  from runtime_clock_sdk import stage_runtime_clock
  stage_runtime_clock(include)
+ shared_contract=system/'sdk/app/RiscResidentContextsV1.h'
+ if shared_contract.exists():shutil.copyfile(shared_contract,include/shared_contract.name)
  return include
 
 def run(runtime,system,output,catalog=None,target="watch",face_header=None,shared_input=False):
