@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        input: [13400466976, 13399742710, 13399349205, 13399124130]
+        input: [13122108650]
     env:
       GH_TOKEN: ${{ github.token }}
       SOURCE_SHA: ${{ github.sha }}

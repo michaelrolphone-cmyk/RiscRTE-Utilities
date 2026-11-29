@@ -143,6 +143,17 @@
       "expires_at": "2027-02-03T08:33:15Z",
       "workflow": ".github/workflows/shared-sdr.yml",
       "repo_id": 1389581299
+    },
+    {
+      "id": 13122108650,
+      "run": 41403141888,
+      "sha": "3043146fc4a336101b37f6ecec7b42f7a32bd300",
+      "name": "shared-viewer-products-3043146fc4a336101b37f6ecec7b42f7a32bd300",
+      "bytes": 262314806,
+      "digest": "sha256:885a709247ed7b13122c89a9eec3070d53c4056efe90138aefb5ad6606798ab3",
+      "expires_at": "2026-12-02T06:59:54Z",
+      "workflow": ".github/workflows/shared-viewer.yml",
+      "repo_id": 1389581299
     }
   ]
 }
