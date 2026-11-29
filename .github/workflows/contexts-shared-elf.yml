@@ -109,3 +109,169 @@ jobs:
           path: out/
           if-no-files-found: error
           retention-days: 30
+  home-product-admission:
+    needs: [qualify, home-client-contracts]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 83afd19e5184eb511cc205299c83eb9cb5c05430
+          path: System
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 712ecc3f894dba99d9c9638941778a82f5856b97
+          path: Runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 0052d1fc42e9cfc82d626c5a247d460919c87935
+          path: X4Runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-T-Watch-S3
+          ref: c69d7914935fccdc04749f7bfa429c74219bf88a
+          path: WatchProduct
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06
+          ref: 97ca6157aa9c3bba7c7fee3858aa7d0ff896d13b
+          path: WaveProduct
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO
+          ref: e361e73de14314bb4b8d2fb3a24eb81e2390b0ee
+          path: X4Product
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO
+          ref: 8f2bd2bf0b1ce7a84084d6194d47c389b7441e61
+          path: X4Bridge
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-T-Watch-S3
+          ref: ab9ff33975680c5bb8d9a2e7ed346d0300732a4e
+          path: Bootfs
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: contexts-shared-${{ github.sha }}
+          path: incoming/contexts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact historical Home inputs and the fresh Contexts package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UTILITIES_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming/historical out
+          repo=michaelrolphone-cmyk/RiscRTE-System-Apps
+          gh api "repos/$repo/actions/artifacts/13165816440/zip" > incoming/products.zip
+          gh api "repos/$repo/actions/artifacts/13165360881/zip" > incoming/cohort.zip
+          sha256sum -c <<'EOF'
+          d8c923a05ec183e833693ec6caf20b4630a902dd43eb2aacc5914c513ee7f50f  incoming/products.zip
+          f11e78bb435753f15b3b4e2ba4d87d926bf2a359f7c81c00d9785ecfb1200e49  incoming/cohort.zip
+          EOF
+          unzip -q incoming/products.zip 'application/default.elf' 'application/default.json' 'application/build.json' 'packages/*' 'plan.json' -d incoming/historical
+          unzip -q incoming/cohort.zip 'composed/*' 'inputs/*' -d incoming/cohort
+          rm incoming/products.zip incoming/cohort.zip
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path("incoming")
+          locks = list((root / "contexts").rglob("source-lock.json"))
+          assert len(locks) == 1, locks
+          lock = locks[0]
+          pins = {"utilities": os.environ["UTILITIES_HEAD"],
+                  "system": "30923eed576cd8d8caf3bbec131e6675ce029a06",
+                  "runtime": "13eca114cb58469cf6004fafc3da84fbd9d29beb"}
+          assert json.loads(lock.read_text()) == {"schema": 1, "commits": pins}
+          fresh = lock.parent / "contexts"
+          sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          record = json.loads((fresh / "build.json").read_text())
+          elf, manifest = fresh / "contexts.elf", fresh / "contexts.json"
+          assert record["sha256"] == sha(elf) and record["size_bytes"] == elf.stat().st_size
+          assert json.loads(manifest.read_text())["id"] == "contexts"
+          target = root / "historical/packages/contexts"
+          prior = {p.name: sha(p) for p in target.iterdir() if p.is_file()}
+          for name in ("contexts.elf", "contexts.json", "build.json"):
+              assert (target / name).is_file(), name
+              shutil.copyfile(fresh / name, target / name)
+          pathlib.Path("out/context-input.json").write_text(json.dumps({
+             "pins": pins, "previous_package": prior,
+             "fresh_package": {p.name: sha(p) for p in (elf, manifest, fresh / "build.json")},
+             "home_baseline": {"run": 41492718700, "products_artifact": 13165816440,
+                               "cohort_artifact": 13165360881}
+          }, indent=2) + "\n")
+          PY
+      - name: Reassemble unchanged Home providers and routes with the fresh Contexts ELF
+        run: |
+          set -euo pipefail
+          python System/scripts/prepare_home_cohort_plan.py --cohort incoming/cohort/composed --packages incoming/historical/packages --output out/plan.json
+          python - <<'PY'
+          import json, pathlib
+          load = lambda p: json.loads(pathlib.Path(p).read_text())
+          previous, current = load("incoming/historical/plan.json"), load("out/plan.json")
+          hashes = load("out/context-input.json")["fresh_package"]
+          for lane in ("watch", "wave", "x4"):
+              row, = current[lane]["app_updates"]
+              old, = previous[lane]["app_updates"]
+              assert row["manifest"] == "contexts.json", lane
+              assert row["elf_sha256"] == hashes["contexts.elf"], lane
+              assert row["manifest_sha256"] == hashes["contexts.json"], lane
+              old.update(elf_sha256=row["elf_sha256"], manifest_sha256=row["manifest_sha256"])
+          assert previous == current, "Non-Contexts bytes or authority changed in selected plan"
+          PY
+          python System/scripts/assemble_shared_home_cohort.py --cohort incoming/cohort/composed --plan out/plan.json --home incoming/historical/application --packages incoming/historical/packages --output candidate --inputs incoming/cohort/inputs --bootfs-tools Bootfs/scripts --encoded-storage
+      - name: Check packed Contexts binding and run owning Runtime admission
+        if: ${{ !cancelled() && hashFiles('candidate/assembly.json') != '' }}
+        run: |
+          set -euo pipefail
+          cp candidate/assembly.json out/assembly.json
+          python - <<'PY'
+          import hashlib, json, pathlib
+          load = lambda p: json.loads(pathlib.Path(p).read_text())
+          sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+          current = load("out/context-input.json")["fresh_package"]
+          assembly, plan = load("out/assembly.json"), load("out/plan.json")
+          assert assembly["packed"], "Fixed-size packing did not pass"
+          for lane in ("watch", "wave", "x4"):
+              result = assembly["products"][lane]
+              assert result["store_roundtrip"] and result["sd_roundtrip"], lane
+              row, = result["application_updates"]
+              assert row["manifest"] == "contexts.json", lane
+              assert row["elf_sha256"] == current["contexts.elf"], lane
+              assert row["package_manifest_sha256"] == current["contexts.json"], lane
+              route = plan[lane]["app_updates"][0]["route"]
+              folder = {"sd": "after-sd", "internal": "after"}[route["storage"]]
+              assert sha(pathlib.Path("candidate", lane, folder, route["path"])) == row["elf_sha256"], lane
+              assert sha(pathlib.Path("candidate", lane, "after", "contexts.json")) == row["installed_manifest_sha256"], lane
+          PY
+          for mode in normal sanitized; do
+            flags=(); if [ "$mode" = sanitized ]; then flags+=(--sanitize); fi
+            python System/scripts/test_home_product_admission.py --runtime Runtime --x4-runtime X4Runtime --watch-product WatchProduct --wave-product WaveProduct --x4-product X4Product --assembly candidate --output "out/admission/$mode" "${flags[@]}"
+            ASAN_OPTIONS=detect_leaks=0 python X4Bridge/minimal/scripts/test_shared_home_power_graph.py --admission "out/admission/$mode/x4" --before candidate/x4/before --after candidate/x4/after --output "out/x4-graph-$mode"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-product-admission-${{ github.event.pull_request.head.sha }}
+          path: |
+            out/**/*.json
+            out/**/*.log
+            candidate/*/payload.json
+          if-no-files-found: warn
+          retention-days: 30
