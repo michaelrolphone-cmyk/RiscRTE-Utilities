@@ -312,4 +312,35 @@ static void storage_scopes(void){
  begin_on_page(PAGE_LABEL);text_step();assert(!memcmp(files[i].bytes,"SAVED!",7)&&files[i].revision==17&&!data_writes&&!data_live&&data_acquires==data_releases);
  direct_setup();deny_data=true;event_restore();assert(!event_files.ready&&!event_files.retained&&!data_live);begin_on_page(PAGE_LABEL);text_step();assert_closed(PAGE_LABEL,host_text);
 }
-int main(void){direct_drafts();direct_fail_closed();prelaunch_drafts();home_retry();home_radio_cleanup();loop_progress();rapid_navigation();storage_scopes();puts("RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.");return 0;}
+/* The post-review capture screen exposes an explicit destructive discard.
+ * Exercise its production tap path with both confirmed and retained custody. */
+static void shared_discard_custody(void){
+ for(unsigned kind=CF_ROOM;kind<=CF_EVENT;kind++)for(unsigned retained_case=0;retained_case<2;retained_case++){
+  direct_setup();
+  assert(event_initialized&&!temporal_retained());
+  shared_kind=kind;shared_discard_confirm=false;
+  cfa_learning_kind=kind;cfa_learning_samples=3;cfa_learning_saved=true;
+  memset(&cfa_learning,0,sizeof(cfa_learning));
+  strcpy(cfa_learning.name,"Pending capture");
+  set_page(PAGE_SHARED_CAPTURE);
+  const unsigned initial_io=io_calls, initial_writes=data_writes;
+  shared_tap(120,214);
+  assert(page==PAGE_SHARED_CAPTURE&&shared_discard_confirm&&cfa_learning_saved);
+  assert(cfa_learning_kind==kind&&cfa_learning_samples==3&&!strcmp(cfa_learning.name,"Pending capture"));
+  assert(io_calls==initial_io&&data_writes==initial_writes);
+  event_files.retained=retained_case!=0;
+  shared_tap(120,214);
+  if(retained_case){
+   assert(temporal_retained()&&page==PAGE_SHARED_CAPTURE&&shared_discard_confirm&&cfa_learning_saved);
+   assert(cfa_learning_kind==kind&&cfa_learning_samples==3&&!strcmp(cfa_learning.name,"Pending capture"));
+   assert(io_calls==initial_io&&data_writes==initial_writes);
+   event_files.retained=false;
+  }else{
+   assert(!temporal_retained()&&page==PAGE_SHARED_EDIT&&!shared_discard_confirm&&!cfa_learning_saved);
+   assert(!cfa_learning_kind&&!cfa_learning_samples&&!data_live&&data_acquires==data_releases);
+   assert(data_writes==initial_writes);
+  }
+ }
+ puts("PASS: RF shared capture discard confirms first, fences retained custody, and closes only after clean confirmation.");
+}
+int main(void){direct_drafts();direct_fail_closed();prelaunch_drafts();home_retry();home_radio_cleanup();loop_progress();rapid_navigation();storage_scopes();shared_discard_custody();puts("RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.");return 0;}
