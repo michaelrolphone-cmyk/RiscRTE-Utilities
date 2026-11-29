@@ -145,10 +145,15 @@ def run(runtime, system, output, selected_app=None):
                 sources = [ROOT/path for path in row['sources']]
                 sources += [local_path(system, path) for path in row.get('system_sources', [])]
                 package = output/'packages'/row['id']
+                support = {}
+                if row.get('compiler_support', False):
+                    archive = Path(subprocess.check_output([compiler, '-print-libgcc-file-name'], text=True).strip()).resolve()
+                    if not archive.is_file(): raise ValueError('Missing selected compiler support archive')
+                    support = {'libraries': [archive], 'normalize_relocations': True}
                 built = builder.build(compiler, include, package, manifest, sources,
-                                      defines=[], exports=set(row['exports']))
+                                      defines=[], exports=set(row['exports']), **support)
                 repeated = builder.build(compiler, include, temp/('repeat-'+row['id']), manifest, sources,
-                                         defines=[], exports=set(row['exports']))
+                                         defines=[], exports=set(row['exports']), **support)
                 if built['sha256'] != repeated['sha256']:
                     raise ValueError('Shared ELF is not reproducible: ' + row['id'])
                 built['reproducibility'] = {'sha256': repeated['sha256'], 'size_bytes': repeated['size_bytes'], 'matches': True}
