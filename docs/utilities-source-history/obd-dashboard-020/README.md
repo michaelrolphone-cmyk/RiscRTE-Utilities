@@ -1,0 +1,5 @@
+# Historical OBD Dashboard 0.2.0
+
+Original Utilities #64 at `65d2ccf2c0eb5179a00d87544c519d9daa6a6b6d` published the native NOVA-7 Dashboard used in X4 0.1.88. The Git blobs in `source/` are the eight paths that differ from the active consolidated implementation. The other twelve Git blobs were identical in the active tree when captured. See `PROVENANCE.json` for all original changed files and placement.
+
+The [original validation](https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/38184609834) built the 77,300-byte executable, SHA-256 `879314fa7125c51fa3116903d7007e3f58bc4d0623ccf6bb00df2cb2ba875d1c`, after host testing with and without sanitizers. The old archive is no longer listed. The separate historical job replays exact source, dependency pins, tests and executable checksum. A new artifact is a reproduction, not the recovered old ZIP. This archive does not select the older executable, downgrade the active Dashboard, perform an installation, or validate a vehicle.

@@ -1,0 +1,234 @@
+{
+  "pull_request": 113,
+  "original_head": "5865f44af867a9c85e04609b4c62a7620a394576",
+  "reported_base": "bf1117910f6d0f0e9fd48bc2a28bc03b1f8ad61e",
+  "scope": "Exact historical source only. Active Utilities inputs are unchanged. Separate physical and current-product acceptance remain required.",
+  "files": [
+    {
+      "original": ".github/workflows/audio-spectrum-scene.yml",
+      "sha": "c477f604148301a11d049e98e92297bc87389e2a",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/.github/workflows/audio-spectrum-scene.yml"
+    },
+    {
+      "original": ".github/workflows/battery-scene.yml",
+      "sha": "2b34af5fe77ba6d582e5fb625a99d7b600903e92",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/.github/workflows/battery-scene.yml"
+    },
+    {
+      "original": ".github/workflows/countdown-scene.yml",
+      "sha": "61458fc70798a1d9aff75380bdd491d29c1244a2",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/.github/workflows/countdown-scene.yml"
+    },
+    {
+      "original": ".github/workflows/shared-scene-apps.yml",
+      "sha": "bd7a15a7c4a139186e0ab0983470f96d6543ecb1",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/.github/workflows/shared-scene-apps.yml"
+    },
+    {
+      "original": "Apps/audio_spectrum_scene.c",
+      "sha": "9ec9ed168e38c69db3fa928eba9fa644db107fc3",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/audio_spectrum_scene.c"
+    },
+    {
+      "original": "Apps/audio_spectrum_scene.json",
+      "sha": "0761851723b7da298f17ce6eb43827d7a7eb6858",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/audio_spectrum_scene.json"
+    },
+    {
+      "original": "Apps/spectrum_scene_background.h",
+      "sha": "1d9558d9527b19dd06dd01d8a56976688fd22bb3",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_background.h"
+    },
+    {
+      "original": "Apps/spectrum_scene_canvas.h",
+      "sha": "4f5dc57438331fa57326867d0f1db3412f1f0045",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_canvas.h"
+    },
+    {
+      "original": "Apps/spectrum_scene_data_scope.h",
+      "sha": "55cd18b5b571770d476e631e7ca8a1246d520bcf",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_data_scope.h"
+    },
+    {
+      "original": "Apps/spectrum_scene_fingerprint.inc",
+      "sha": "8a4b3063c9e70f430d75881deb6db8e70eb245d0",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_fingerprint.inc"
+    },
+    {
+      "original": "Apps/spectrum_scene_io.h",
+      "sha": "1d04696e35e661ba5983a065ebea0343b357838d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_io.h"
+    },
+    {
+      "original": "Apps/spectrum_scene_model.inc",
+      "sha": "bdd86dd3e7f9dce2b0da289b7b195adf8a525457",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_model.inc"
+    },
+    {
+      "original": "Apps/spectrum_scene_presenter.inc",
+      "sha": "261312a8cd8753f88fe4f1bc1992378d722d6b7d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_presenter.inc"
+    },
+    {
+      "original": "Apps/spectrum_scene_shared.inc",
+      "sha": "5fe5c8e646a81b6f0b7debcbdda55f7f6c2f10aa",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_shared.inc"
+    },
+    {
+      "original": "Apps/spectrum_scene_signatures.inc",
+      "sha": "28e0504e8002a02619a7e8079a0eeffb1acd6958",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_signatures.inc"
+    },
+    {
+      "original": "Apps/spectrum_scene_temporal.inc",
+      "sha": "bb7bb62a7d0821e7816f7d176bc1e7643fcf7098",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/Apps/spectrum_scene_temporal.inc"
+    },
+    {
+      "original": "scripts/build_shared_scene_apps.py",
+      "sha": "c1a1f2a9c30e7ae29c64cc668128c09be3ccb652",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/build_shared_scene_apps.py"
+    },
+    {
+      "original": "scripts/project_spectrum_scene.py",
+      "sha": "46c85aa5f19439656721360546269651dafb7441",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/project_spectrum_scene.py"
+    },
+    {
+      "original": "scripts/test_spectrum_background.py",
+      "sha": "41c38465413499b8c44762d0cd8aa05ed75f1a98",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/test_spectrum_background.py"
+    },
+    {
+      "original": "scripts/test_spectrum_io.py",
+      "sha": "ba6b38c0055330f9aca5af4bde4ecd0b8cf163fd",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/test_spectrum_io.py"
+    },
+    {
+      "original": "scripts/test_spectrum_lifecycle.py",
+      "sha": "6e072fa9875439185f76dc4c5aadb05e8917e47f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/test_spectrum_lifecycle.py"
+    },
+    {
+      "original": "scripts/test_spectrum_runtime.py",
+      "sha": "4e85b1a26cdc88ce70504ca4bd06043d2b7d0917",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/test_spectrum_runtime.py"
+    },
+    {
+      "original": "scripts/test_spectrum_scene.py",
+      "sha": "c1312515cad871874098f097391aad82a2880a67",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/scripts/test_spectrum_scene.py"
+    },
+    {
+      "original": "sdk/app/RiscRtcUtcV1.h",
+      "sha": "68c8a5944074e091888c3f7e21a1c2443277a409",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/sdk/app/RiscRtcUtcV1.h"
+    },
+    {
+      "original": "test/spectrum_background/controller_test.c",
+      "sha": "f5eb3a789c673ad0e7fd21f7f48bc6a14be1c6eb",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_background/controller_test.c"
+    },
+    {
+      "original": "test/spectrum_projection/test_projection.py",
+      "sha": "d730cdb11772a78dcffe4816c5243840ee5883b1",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_projection/test_projection.py"
+    },
+    {
+      "original": "test/spectrum_runtime/README.md",
+      "sha": "6bedb45cf24e016fba68ef738aee617b36a26b30",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/README.md"
+    },
+    {
+      "original": "test/spectrum_runtime/app.c",
+      "sha": "3be525189eb36b173ccf5a5dae96483110b08487",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/app.c"
+    },
+    {
+      "original": "test/spectrum_runtime/host.c",
+      "sha": "3ae6bab34e888a4ca98fba0be87310151f9ee397",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/host.c"
+    },
+    {
+      "original": "test/spectrum_runtime/observer.h",
+      "sha": "06054e2b3cba28b2b3a68c4e33c0ceeb071b0971",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/observer.h"
+    },
+    {
+      "original": "test/spectrum_runtime/provider.c",
+      "sha": "b5eac6cea7c5ae986efaa5d8310ae6dbe7d057c7",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/provider.c"
+    },
+    {
+      "original": "test/spectrum_runtime/runtime_test.cpp",
+      "sha": "32b3288aee6c9418c152db795978ede068edf80d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_runtime/runtime_test.cpp"
+    },
+    {
+      "original": "test/spectrum_scene/canvas_test.c",
+      "sha": "536bee37fa9052cff1224f11861381ec2d9fa558",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_scene/canvas_test.c"
+    },
+    {
+      "original": "test/spectrum_scene/presenter_test.c",
+      "sha": "5fd103b9be1a267de919cb0afdde8fcae154b6cd",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_scene/presenter_test.c"
+    },
+    {
+      "original": "test/spectrum_scene_io/io_test.c",
+      "sha": "0deb756783f55d502bce22855f2f23d4412166b5",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_scene_io/io_test.c"
+    },
+    {
+      "original": "test/spectrum_scene_lifecycle/root_test.c",
+      "sha": "e46e93da9965426c4c9c2ffa37d143cd147a0a05",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/test/spectrum_scene_lifecycle/root_test.c"
+    },
+    {
+      "original": "utilities-manifest.json",
+      "sha": "ca87da55bd23c47d44f7c24cdc2aa999530338ec",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/audio-spectrum/source/utilities-manifest.json"
+    }
+  ],
+  "original_artifacts": [
+    13066788348
+  ],
+  "evidence_status": "Originals available and pinned in the same-repository retention workflow; consult its run for terminal custody."
+}

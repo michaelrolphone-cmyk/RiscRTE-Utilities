@@ -79,7 +79,8 @@ static alarm_status_v1 status_copy(void){alarm_status_v1 s={.struct_size=sizeof(
 static void pump_to_alert_direct(void){for(unsigned n=0;n<32&&status_copy().state!=ALARM_STATE_ALERT;n++)real_alarm->step(NULL);assert(status_copy().state==ALARM_STATE_ALERT&&!audio_opens);}
 static void check_failed_cleanup(unsigned deps_before,unsigned grants_before){assert(uncertain&&failed&&app_audio&&app_close_attempts==1&&!app_closes);assert(dep_calls==deps_before&&grants==grants_before&&!sleep_calls&&!return_launches&&!cleanup_io);}
 int main(int argc,char**argv){
- unsigned test=argc>1?(unsigned)atoi(argv[1]):0;scenario=100;
+ /* Retained-path fixtures read the case selector after setjmp/longjmp. */
+ const volatile unsigned test=argc>1?(unsigned)atoi(argv[1]):0;scenario=100;
  const risc_driver_v2 *driver=t5_driver_get(2);assert(driver);real_alarm=driver->capability;
  alarm_config config={1,101,100,0,ALARM_KIND_ALARM,1};
  if(test<4){alarm_config_encode(&config,values[0]);sizes[0]=ALARM_RECORD_SIZE;values[2][0]=ALARM_MODE_SOUND;sizes[2]=1;}

@@ -13,6 +13,10 @@ on:
       - 'test/native_apps/rf_shared_input_safety_test.c'
       - 'test/native_apps/rf_app_data_scope_test.c'
       - 'scripts/test_rf_shared_input_safety.py'
+      - 'scripts/shared_input_parity_reference.py'
+      - 'scripts/check_rf_stage_provenance.py'
+      - 'tests/test_shared_input_parity_reference.py'
+      - 'test/shared_input_parity/**'
       - '.github/workflows/rf-shared-input.yml'
 permissions:
   contents: read
@@ -36,10 +40,52 @@ jobs:
           ref: 82d17d0d902d427938af95aae0e976c8f78041ed
           path: .dependencies/baseline
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+          path: .dependencies/pre-native
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Utilities
+          ref: 09c75e37501a96510e500ad4010307d7a0aeec74
+          path: .dependencies/reviewed-rf
+          persist-credentials: false
+      - name: Verify exact archived RF migrations
+        run: |
+          python -m unittest discover -s tests -p test_shared_input_parity_reference.py -v
+          PYTHONPATH=scripts python - <<'PY'
+          from pathlib import Path
+          import subprocess
+          from shared_input_parity_reference import Reference
+
+          reference = Reference(Path('.dependencies/baseline'), 'rf')
+          reviewed = Path('.dependencies/reviewed-rf')
+          actual = subprocess.check_output(['git', '-C', str(reviewed), 'rev-parse', 'HEAD'], text=True).strip()
+          if actual != reference.evidence['reviewed_source_revision']:
+              raise SystemExit('Wrong reviewed source revision: ' + actual)
+          for entry in reference.evidence['files']:
+              path = entry['path']
+              if (reference.path / path).read_bytes() != (reviewed / path).read_bytes():
+                  raise SystemExit('Reviewed migration byte mismatch: ' + path)
+              print('Verified archived evolution bytes:', path, entry['after_git_blob_sha1'])
+          PY
       - name: Shared-client lifecycle, distinct Home, storage scope and opt-out parity
-        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline
+        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution
+      - name: Check immutable RF stage provenance (independent of legacy parity)
+        if: always()
+        run: python scripts/check_rf_stage_provenance.py build/rf-shared-input-safety/evidence.json test/shared_input_parity/rf-stages-v1.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rf-shared-input-parity
+          path: |
+            build/rf-shared-input-safety/evidence.json
+            build/rf-shared-input-safety/*.diff
+          if-no-files-found: warn
       - name: Source manifest and inventory contracts
         run: python -m unittest discover -s tests -v

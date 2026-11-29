@@ -333,5 +333,166 @@
       ],
       "min_firmware_version": "0.1.83"
     }
+  ],
+  "shared_scene_apps": [
+    {
+      "id": "audio_spectrum",
+      "version": "0.6.1",
+      "file_name": "audio_spectrum.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/audio_spectrum_scene.json",
+      "sources": [
+        "Apps/audio_spectrum_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ],
+      "compiler_support": true,
+      "system_sources": [
+        "lib/NativeApps/src/SingleFloatDivisionCompat.c",
+        "lib/NativeApps/src/UnsignedDivisionCompat.c"
+      ]
+    },
+    {
+      "id": "frequency_generator",
+      "version": "0.2.0",
+      "file_name": "frequency_generator.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/frequency_scene.json",
+      "sources": [
+        "Apps/frequency_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ],
+      "capability_headers": [
+        "sdk/app/RiscResidentIdleV1.h",
+        "sdk/app/RiscRtcUtcV1.h",
+        "sdk/app/RiscPowerKeyV1.h"
+      ]
+    },
+    {
+      "id": "calculator",
+      "version": "0.2.0",
+      "file_name": "calculator.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/calculator_scene.json",
+      "sources": [
+        "Apps/calculator_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "stopwatch",
+      "version": "0.2.0",
+      "file_name": "stopwatch.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/stopwatch_scene.json",
+      "sources": [
+        "Apps/stopwatch_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "alarms",
+      "version": "0.3.1",
+      "file_name": "alarms.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/alarms_scene.json",
+      "sources": [
+        "Apps/alarms_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "countdown",
+      "version": "0.2.0",
+      "file_name": "countdown.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/countdown_scene.json",
+      "sources": [
+        "Apps/countdown_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "battery",
+      "version": "0.2.0",
+      "file_name": "battery.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/battery_scene.json",
+      "sources": [
+        "Apps/battery_scene.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "ble_scanner",
+      "version": "0.3.3",
+      "file_name": "ble_scanner.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/ble_scanner_scene.json",
+      "sources": [
+        "Apps/ble_scanner_scene.c"
+      ],
+      "system_sources": [
+        "lib/NativeApps/src/UnsignedDivisionCompat.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "ble_buttons",
+      "version": "0.2.0",
+      "file_name": "ble_buttons.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/ble_buttons_scene.json",
+      "sources": [
+        "Apps/ble_buttons_scene.c"
+      ],
+      "system_sources": [
+        "lib/NativeApps/src/UnsignedDivisionCompat.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    },
+    {
+      "id": "ble_touchpad",
+      "version": "0.2.0",
+      "file_name": "ble_touchpad.elf",
+      "runtime_profile": "shared-scene-v1",
+      "manifest_path": "Apps/ble_touchpad_scene.json",
+      "sources": [
+        "Apps/ble_touchpad_scene.c"
+      ],
+      "system_sources": [
+        "lib/NativeApps/src/UnsignedDivisionCompat.c"
+      ],
+      "exports": [
+        "app_main",
+        "risc_resident_app_descriptor_v1"
+      ]
+    }
   ]
 }
