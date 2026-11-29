@@ -1,0 +1,18 @@
+{
+  "pull_request": 119,
+  "original_head": "5ecf5fe5fe442b91d8fa66d895012f43ea581aa8",
+  "reported_base": "6b2047500905f8f45087cb49989103a926fc5c63",
+  "scope": "Exact historical source only. Active Utilities inputs are unchanged. Separate physical and current-product acceptance remain required.",
+  "files": [
+    {
+      "original": "lib/Alarm/include/PointsUtcSchedule.h",
+      "sha": "fbacdc4413e1d9ee0197a3106655870c628e9181",
+      "mode": "100644",
+      "retained": "lib/Alarm/include/PointsUtcSchedule.h"
+    }
+  ],
+  "original_artifacts": [
+    13131499152
+  ],
+  "evidence_status": "Original run listing no longer contains the historical archive; not recovered."
+}

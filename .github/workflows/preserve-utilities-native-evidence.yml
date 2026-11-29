@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        input: [13074660570]
+        input: [13066788348, 13068692190, 13067889528, 13115401847]
     env:
       GH_TOKEN: ${{ github.token }}
       SOURCE_SHA: ${{ github.sha }}
@@ -73,6 +73,7 @@ jobs:
           compression-level: 0
 
       - name: Check the independently reported canonical ELF inside the retained archive
+        if: matrix.input == 13074660570
         shell: bash
         run: |
           set -euo pipefail
