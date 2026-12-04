@@ -26,19 +26,71 @@ The installed app's `PORTABLE_DISPLAY_ROTATION=90` maps `(x,y)` to `(y,479−x)`
 
 System `52cac988` selects scene rotation 270 and touch rotation 0 in the centralized production `PROFILE_FLAGS`. This matches the installed app's physical mapping and the GT911's already-portrait coordinates. The portrait profile version is `0.1.1`; its old `0.1.0` policy is superseded for X4. The BLE fixture compiles the actual profile source using those production flags and checks physical keyboard pixels independently of the shared transform. It also asserts low-latency intent for every paper app/editor presentation.
 
-## Host qualification
+## Host qualification available from this checkout
 
-Run from this checkout, passing the exact dependency checkouts:
+The current cleanup entry point is tracked at
+`scripts/test_ble_cleanup_retry.py`. Run from the repository root:
 
+<!-- cleanup-command -->
 ```sh
-python -m unittest discover -s tests -p test_ble_inventory.py
-python scripts/test_ble_scanner.py --system-apps "$SYSTEM"
-python scripts/test_ble_renderer.py --system-apps "$SYSTEM" --drivers "$DRIVERS"
-python scripts/test_ble_cleanup_retry.py --system-apps "$SYSTEM" --drivers "$DRIVERS" --output build/ble-cleanup
-python scripts/test_ble_paper_renderer.py --system-apps "$SYSTEM" --drivers "$DRIVERS" --runtime "$RUNTIME"
+python3 scripts/test_ble_cleanup_retry.py --output build/ble-cleanup-function
 ```
 
-Qualification completed:
+Prerequisites: Python 3.9 or newer (standard library only) and a C11 compiler
+named `cc` on PATH, such as Clang or GCC. Use `--cc /path/to/compiler` to
+select another executable. No System, Drivers, Runtime or presentation SDK
+checkout is needed for this bounded test. All inputs are checkout-local:
+`Apps/ble_scanner.c`, `test/native_apps/ble_cleanup_function_test.c`, and
+the runner above. The runner extracts the current production `active()`
+and `portable_radio_suspend()` definitions verbatim and compiles them with
+minimal host API doubles. It fails if either definition cannot be found;
+it does not substitute a copy of the cleanup algorithm.
+
+This runs **11 function-level cases**: close and grant-release refusal counts
+0, 1, 3 and permanent (8 cases), uncertain entry, retained naming entry, and
+restore failure. Assertions check ownership/token retention, 50 ms waits,
+callback ordering, retry counts and successful cleanup. Permanent refusal
+escapes after twelve waits in the test only. Outputs are the generated C,
+executable, `run.log` and `results.json` with source hashes beneath the
+selected output directory. `--check-only` checks arguments and source
+availability without compiling or claiming any cases passed.
+
+This test **does not reproduce the historical 112** app/adapter/provider
+cases. It does not test ABI compatibility, full-app UI paths, sanitizers,
+Runtime dispatch, physical radio timing, panel/touch or hardware sleep.
+Those require separate integration and hardware qualification.
+
+Check the documented path/arguments and run the bounded regression with:
+
+```sh
+python3 tests/test_ble_qualification_docs.py
+```
+
+The test resolves paths relative to the repository, rejects missing scripts,
+unsupported or missing arguments and nonzero CLI exits, and includes a
+negative control that removes the production close-retry loop.
+
+The existing inventory, scanner and renderer tests are unchanged. Their
+external dependency requirements remain separate from this cleanup command.
+
+## Recorded historical qualification
+
+The following results describe the original host checkpoint, not a fresh run
+from this checkout. The previous instructions incorrectly invoked absent
+`scripts/test_ble_cleanup_retry.py` and `scripts/test_ble_paper_renderer.py`
+as checkout-local files. No preceding script generates them. The cleanup
+runner now supplied above is a smaller, explicitly scoped replacement.
+
+The original cleanup runner and fixtures can be inspected at Utilities commit
+[`7d65d297f7243440da21e98c8685dc391555a72e`](https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/tree/7d65d297f7243440da21e98c8685dc391555a72e).
+Its `docs/evidence/ble-cleanup-retry/results.json` records 112 executions.
+That runner additionally required `--presentation-sdk`, omitted by the old
+command. Its System/Drivers revisions and presentation-header hashes are
+historical evidence, not a verified retrieval procedure for today's checkout.
+Do not mix that runner with current sources or treat its stored results as
+current qualification.
+
+Qualification recorded as completed at that checkpoint:
 
 - Six inventory/build-contract tests.
 - Existing alias/model/app lifecycle and nine Runtime-loss-boundary tests, ordinary and ASan/UBSan, plus Nova pixel snapshots.
