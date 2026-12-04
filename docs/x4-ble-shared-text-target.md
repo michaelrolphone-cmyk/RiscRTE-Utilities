@@ -76,6 +76,10 @@ callbacks use bounded fakes; hardware transport, panel/touch and Runtime dispatc
 are not a full product boot. Full composition/admission, exact native firmware
 binding and physical X4 qualification belong to the product integration.
 
-Existing BLE model/lifecycle/Runtime-loss tests, Watch raster tests, 112 cleanup
-fault/retry replays and 64 Watch/X4/X4-custody app_main replays remain part of the
-regression run. All run in the isolated successor worktree.
+At this historical checkpoint, the isolated successor worktree recorded BLE
+model/lifecycle/Runtime-loss tests, Watch raster tests, 112 cleanup fault/retry
+replays and 64 Watch/X4/X4-custody app_main replays. These are historical
+results, not a claim that all runners remain available in the current checkout.
+See [current cleanup coverage and prerequisites](shared-text-input-x4-ble.md#host-qualification-available-from-this-checkout)
+for the bounded 11-case cleanup function regression; it does not reproduce
+the historical integration suite.
