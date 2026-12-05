@@ -35,10 +35,41 @@ python -m unittest discover -s tests -p test_ble_inventory.py
 python scripts/test_ble_scanner.py --system-apps "$SYSTEM"
 python scripts/test_ble_renderer.py --system-apps "$SYSTEM" --drivers "$DRIVERS"
 python scripts/test_ble_cleanup_retry.py --system-apps "$SYSTEM" --drivers "$DRIVERS" --output build/ble-cleanup
-python scripts/test_ble_paper_renderer.py --system-apps "$SYSTEM" --drivers "$DRIVERS" --runtime "$RUNTIME"
+python scripts/test_ble_paper_renderer.py --system-apps "$SYSTEM" --drivers "$DRIVERS"
 ```
 
-Qualification completed:
+### Current paper command
+
+The restored paper command runs the existing shared-provider renderer with the
+production BLE app, adapter, BLE sensor driver, scene host, text host and paper
+profile. It executes 11 scenarios in ordinary and sanitized builds (22 replays),
+checks 480×800 PPM frames and the fixture assertions, and fails on build, replay
+or frame-validation errors. It does not run the historical Watch or native-custody
+variants. Runtime is not an input to this path; the old `--runtime` argument is
+therefore removed from the current command.
+
+Use compatible source checkouts of `RiscRTE-System-Apps` and `RiscRTE-Drivers`,
+plus a host C compiler supporting ASan/UBSan. The paper path was verified with
+System-Apps `a7ce86dcd1da6710b516abd00223bbc65dd187a8` and
+Drivers `a7ae39994603c4545a3c014f09051ecfc12084d2`.
+An explicit `--drivers` takes precedence; otherwise the command uses the
+`DRIVERS` environment variable or `RiscRTE-Drivers` beside the System checkout.
+Thus the shorter `--system-apps "$SYSTEM"` invocation works with either of
+those Drivers configurations. Dependencies are not downloaded by the runner.
+
+Frames and logs are under `build/ble-paper/shared/{0,1}/<scenario>/`.
+A successful run writes `build/ble-paper-renderer/summary.json` with dependency
+revisions, completed cases and frame hashes. Failed reruns remove the old receipt.
+Run `python3 tests/test_documented_commands.py` for the CLI/composition regression
+tests; those use validation stubs and mocks and do not constitute host rendering
+qualification. The paper command above performs the actual C builds and replays.
+
+### Historical checkpoint qualification
+
+The following records the original checkpoint, not coverage claimed by the
+restored paper command:
+
+Qualification completed at that checkpoint:
 
 - Six inventory/build-contract tests.
 - Existing alias/model/app lifecycle and nine Runtime-loss-boundary tests, ordinary and ASan/UBSan, plus Nova pixel snapshots.
@@ -52,6 +83,6 @@ Qualification completed:
 
 The dual-profile fixture links the production BLE app, adapter, scanner provider, scene provider, text provider and compiled profile. Display, touch, radio transport, key-value storage and the Runtime function table are host fakes. Its native test exercises the real adapter invocation fence through a fake retention callback; it is not a full product Runtime boot or a radio/panel hardware test. Separate capacity qualification replays the actual BLE naming controller through production Runtime and resident Home, with 26 pinned providers and peak BLE grant use 36/42.
 
-`build/ble-paper-renderer/summary.json` records exact revisions, source hashes and all completed cases. Captured PPM files remain in profile/scenario subdirectories.
+The historical receipt recorded exact revisions, source hashes and all completed cases. The restored command receipt and output paths are described above.
 
 No target compiler, PlatformIO build, publication, installation, hardware operation, or X4 `.50` product modification was performed for this checkpoint.
