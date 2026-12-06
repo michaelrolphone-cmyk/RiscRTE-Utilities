@@ -42,6 +42,7 @@ def run(system, drivers, paper=False, native=False):
     if paper:
         scenes['enable-scan'] = scan + tap(250, 50, 730) + tap(250, 50, 730)
     root = ROOT / ('build/ble-scanner-native/shared-paper' if paper else 'build/ble-scanner-native/shared') if native else ROOT / ('build/ble-paper/shared' if paper else 'build/ble-renderer/shared')
+    completed = []
     for sanitized in (False, True):
         out = root / str(int(sanitized))
         out.mkdir(parents=True, exist_ok=True)
@@ -115,4 +116,8 @@ def run(system, drivers, paper=False, native=False):
             for frame in frames:
                 raw = frame.read_bytes()
                 assert raw.startswith(header) and len(raw) == len(header) + width * height * 3
+            completed.append({'scene': scene, 'sanitized': sanitized,
+                              'frames': sorted(frames), 'log': folder / 'run.log'})
             print('BLE shared providers', 'paper' if paper else 'compact', sanitized, scene, 'PASS', flush=True)
+
+    return completed
