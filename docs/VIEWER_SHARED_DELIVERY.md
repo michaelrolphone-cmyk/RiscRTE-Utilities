@@ -132,3 +132,40 @@ qualification. Corrupt, expired, ambiguous or substituted evidence fails closed.
 The retained source artifact expires on 2026-12-29. This correction preserves the
 original inputs and recovery metadata in each new product artifact for 90 days;
 it does not establish indefinite artifact retention or alter product authority.
+
+## Watch capacity and the existing decoder boundary
+
+With the recovered originals, the historical Watch pack reaches the required
+SPIFFS reserve check and fails: the complete 65,924-byte Viewer leaves zero free
+blocks in the original 5,570,560-byte store; two are required. Its previous
+60,616-byte Viewer left exactly two. The [capacity and Runtime proof](viewer-resident-20261213/storage-capacity.json)
+records this observed failure without relaxing the reserve or changing files,
+routes, resident roles, firmware selection, or partition geometry.
+
+The existing System `RTEIMG1` representation stores the same complete Viewer in
+45,231 bytes. Changing only that stored representation leaves six free blocks
+and recovers the exact canonical ELF. The selected old Watch Runtime
+`0052d1fc42e9cfc82d626c5a247d460919c87935` reads those bytes as an ordinary file
+and its ELF validator rejects them. The already qualified decoder Runtime
+`712ecc3f894dba99d9c9638941778a82f5856b97` recovers the complete Viewer through
+its actual file-image reader.
+
+The reusable check pins the compiled Runtime dependency closures and uses the
+owning reader/custody fixtures in both normal and sanitized modes:
+
+```sh
+python scripts/test_viewer_storage.py \
+  --legacy-runtime /path/to/Runtime-0052 \
+  --decoder-runtime /path/to/Runtime-712ecc \
+  --system /path/to/System-with-image-envelope \
+  --viewer-target /path/to/repeated-viewer-target \
+  --output /path/to/new-viewer-storage-proof
+```
+
+Decoder tests include one-byte, 17-byte and 4096-byte reads of the actual Viewer,
+raw/provider refusal, exact recovered bytes and custody failures. These checks
+are not whole-product admission. Encoded delivery must use the existing
+firmware-only raw-store clone, reboot/health confirmation, then encoded-cohort
+upgrade protocol and actual stored-tree graph admission. The existing Home
+cohort integration owns that continuation; this proof does not enable storage
+encoding on the historical Viewer products.
