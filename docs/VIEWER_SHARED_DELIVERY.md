@@ -101,3 +101,11 @@ an actual resident-host policy and qualify the composed product; this source
 increment does not relabel historical Viewer binaries as foreground clients.
 Host endpoint tests and native ELF builds do not establish execution of target
 instructions, hardware behavior, flashing, or product release.
+
+## Retained local qualification
+
+The [exact-source qualification](viewer-resident-20261213/qualification.json)
+records the tested source and original ELF identity, with its full host, target,
+ordinary-build comparison and negative-control receipts. The subsequent receipt
+commit changes documentation only. Hosted checks, current product adoption and
+physical testing remain separate results.

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "task_id": "0f11708f-5e6c-4020-8bd9-af18042d7ce3",
+  "execution_id": "995d553f-7ff3-4a66-8962-0accabfdff32",
+  "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+  "owning_pr": 126,
+  "branch": "collapse/utilities-recent-20261115",
+  "commits": [
+    "ca8255f90d028554ccdcaafc927da30eadb8060e",
+    "137c9a366574c3e3fbed73d2abeeb36dee9706a9"
+  ],
+  "tree": "3cc25781ccc978ffe559137e208bf51ddc2853fd",
+  "source_clean": true,
+  "parent_revision": "e7dd9dd96f51ebb769e68242368a18548dced736",
+  "host": {
+    "cases": 672,
+    "passed": 672,
+    "failed": 0,
+    "geometries": [
+      "160x160:rgb",
+      "240x240:rgb",
+      "320x180:rgb",
+      "410x502:rgb",
+      "480x800:mono",
+      "502x410:rgb",
+      "800x480:mono"
+    ],
+    "variants": [
+      "normal",
+      "asan-ubsan"
+    ],
+    "bounded_samples": 21,
+    "sources_match_commit": true,
+    "leak_sanitizer": false,
+    "allocation_ownership_checks": true
+  },
+  "target": {
+    "bytes": 65924,
+    "sha256": "b1606d60c381b5a6188f285dbc83c527ac847fa51a301aba597adea6c0ff2fd7",
+    "complete_elf_identical": true,
+    "builds": 2,
+    "source_commit": "137c9a366574c3e3fbed73d2abeeb36dee9706a9",
+    "dependencies": {
+      "runtime": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+      "system": "fa08d9716843ce629b2f8c94c7a0fc3d26dd9998"
+    },
+    "compiler_sha256": "732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f",
+    "exports": [
+      "app_main",
+      "risc_resident_app_descriptor_v1"
+    ],
+    "resident_ui": {
+      "descriptor": [
+        1,
+        16,
+        2,
+        0
+      ],
+      "role": "foreground",
+      "full_symbol_count": 253,
+      "compiled_sources": [
+        "client.c",
+        "entry.c",
+        "model_viewer.c"
+      ],
+      "embedded_quick_symbols": []
+    }
+  },
+  "ordinary_viewer": {
+    "complete_elf_identical": true,
+    "bytes": 62688,
+    "sha256": "9b16c1d771283714d87b5e8bbb4a52495345db0e87ea8e525c5d0d09bb325f81",
+    "reference": "e7dd9dd96f51ebb769e68242368a18548dced736",
+    "compiled_inputs_match_final_commit": true,
+    "sdk_matches_final_target": true
+  },
+  "clock_negative_control": {
+    "source_commit": "ca8255f90d028554ccdcaafc927da30eadb8060e",
+    "tests_commit": "137c9a366574c3e3fbed73d2abeeb36dee9706a9",
+    "both_cases_reject_previous_code": true
+  },
+  "evidence": {
+    "viewer-resident-final-host/results.json": {
+      "bytes": 399196,
+      "sha256": "23711f9defb0b2bee0bad2ac37699c09890243d62432dabde7e1372fc5f07c82"
+    },
+    "viewer-resident-final-target/receipt.json": {
+      "bytes": 82790,
+      "sha256": "7a100e9a9e5719835b8f5039d8616e4ac56c4548f8043ada6f3092b244146cbf"
+    },
+    "viewer-resident-frozen/results.json": {
+      "bytes": 47031,
+      "sha256": "43ddb788bd8f67f4a0bf485d2304d1958e5d2d0677125d448862e5b29420624f"
+    },
+    "viewer-resident-clock-negative/results.json": {
+      "bytes": 1451,
+      "sha256": "4941c42ad0a63dbc2d888985ba45e3fc9430f296cdd2d21a5a77555b2f3d87ce"
+    }
+  },
+  "limitations": [
+    "Target instructions and physical hardware not executed; no flash/deploy.",
+    "Host resident endpoint is a bounded double around actual Viewer and canvas provider.",
+    "Local LSan is unavailable under ptrace; ASan/UBSan and fixture ownership accounting pass.",
+    "Geometry size changes keep the prior clean-exit behavior; no live resize added.",
+    "Product role policy and source publication remain with parent; no independent push."
+  ]
+}
