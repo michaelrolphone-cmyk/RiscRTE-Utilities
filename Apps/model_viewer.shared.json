@@ -1,7 +1,7 @@
 {
   "type": "application",
   "id": "model_viewer",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "architecture": "xtensa-esp32s3",
   "file_name": "model_viewer.elf",
   "entry": "app_main",

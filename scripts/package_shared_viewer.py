@@ -11,7 +11,7 @@ INPUTS = {
  'x4-sd.zip':'2b6dce3efb468f3cd728b50707e0c9552d84e225b65e2b27e683d3d726bc6cef'}
 TOOLS = {'current_bootfs.py':'6f0997a71fe6d2abbb97ed91e0e4180abf43b2056afbcb5b54d303437791576b',
  'read_only_spiffs.py':'e48d3b2422c60f81fdae6371ff3c5b65c5cbaa9dd250b4a2925c74c0b45f040d'}
-VERSION='1.4.0'
+VERSION='1.5.0'
 def sha(b): return hashlib.sha256(b).hexdigest()
 def file_sha(p):
  with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()

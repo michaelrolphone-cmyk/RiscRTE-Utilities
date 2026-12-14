@@ -5,6 +5,7 @@
 #include "RiscRuntimeV1.h"
 #include "RiscCanvasV1.h"
 #include "RiscFileOpenSourceV1.h"
+#include "RiscResidentShellV1.h"
 #include "RiscStorageVolumeV1.h"
 #include "RiscAppDataV1.h"
 #include "T5AppApi.h"
@@ -33,6 +34,9 @@ static uint32_t receipt_at,frames,clock_last,buttons,nav_edges;
 static uint8_t *working,*snapshot,*model_bytes;
 static unsigned width,height,stride,selected,model_size,model_offset;
 static bool retained,exiting,dirty,started,blocked,back_exits;
+static risc_resident_client_v1 resident;
+static bool resident_enabled,controls_requested,policy_requested,activity;
+static uint32_t resident_poll_at;
 static risc_touch_snapshot_v1 contacts,touch_queue[64];
 static unsigned touch_head,touch_count;
 static risc_storage_file_t stream;
@@ -49,6 +53,7 @@ static uint32_t now(void){
 bool canvas_alive(void){return rt&&!retained&&!exiting;}
 void canvas_retain(const char *reason){
  if(retained)return;
+ if(rt&&risc_runtime_get_api(1)!=rt){retained=exiting=true;return;}
  if(rt&&rt->diagnostic)(void)rt->diagnostic(reason);
  retained=exiting=true;
  if(HAS(rt,risc_runtime_api_v1,retain_invocation))(void)rt->retain_invocation();
@@ -167,13 +172,17 @@ static void input_poll(void){
   }
   if(e.geometry_revision!=geometry.revision||!e.sequence||e.sequence<=last_sequence){blocked=true;break;}
   last_sequence=e.sequence;
-  if(e.kind==RISC_CANVAS_CONTROLS_REQUEST){exiting=true;break;}
+  if(e.kind==RISC_CANVAS_CONTROLS_REQUEST){
+   activity=true;if(resident_enabled)controls_requested=true;else exiting=true;break;
+  }
   if(e.kind==RISC_CANVAS_NAVIGATION){
+   if(e.navigation.buttons||e.navigation.pressed)activity=true;
    buttons=e.navigation.buttons;nav_edges|=e.navigation.pressed;
    if((buttons|nav_edges)&RISC_NAV_HOME)exiting=true;
    if(buttons&RISC_NAV_PAGE_BACK)buttons|=RISC_NAV_LEFT;
    if(buttons&RISC_NAV_PAGE_FORWARD)buttons|=RISC_NAV_RIGHT;
   }else if(e.kind==RISC_CANVAS_CONTACT){
+   activity=true;
    if(!adopt_contact(&e)){blocked=true;contacts.contact_count=0;touch_head=touch_count=0;break;}
    queue_contacts();if(blocked)break;
   }
@@ -208,6 +217,7 @@ static bool pending(void){if(!retained)pump();return receipt||dirty;}
 static uint32_t frame_counter(void){return frames;}
 static void video_stop(void){}
 const t5_video_api_v1 *t5_video_get_api(uint32_t v){static const t5_video_api_v1 a={.api_version=1,.struct_size=sizeof(a),.start=video_default,.backbuffer=backbuffer,.can_submit=can_submit,.submit=submit,.pending=pending,.frame_counter=frame_counter,.stop=video_stop,.start_format=video_start};return v==1?&a:NULL;}
+#include "resident.inc"
 static const char cube[]="v -1 -1 -1\nv 1 -1 -1\nv 1 1 -1\nv -1 1 -1\nv -1 -1 1\nv 1 -1 1\nv 1 1 1\nv -1 1 1\nf 1 4 3 2\nf 5 6 7 8\nf 1 2 6 5\nf 4 8 7 3\nf 1 5 8 4\nf 2 3 7 6\n";
 static const char *model_names[]={"CUBE","SAVED OBJ","SAVED STL"};
 unsigned canvas_model_count(void){return 3;}
@@ -284,8 +294,10 @@ bool canvas_open(unsigned app_kind){
  rt=risc_runtime_get_api(1);
  if(app_kind!=CANVAS_VIEWER||!rt||rt->api_version!=1||rt->struct_size<RISC_RUNTIME_CAPABILITIES_V1_SIZE||!rt->acquire||!rt->release||!rt->health||!rt->yield_ms)return false;
  retained=exiting=dirty=started=false;blocked=true;back_exits=true;
+ controls_requested=policy_requested=activity=false;resident_poll_at=0;
  session=receipt=last_sequence=0;frames=buttons=clock_last=touch_head=touch_count=0;
  contacts=(risc_touch_snapshot_v1){0};memset(grants,0,sizeof(grants));
+ if(!resident_bind())return false;
  canvas=get(RISC_CANVAS_CAPABILITY,1);
  if(!canvas||!risc_canvas_get_v1(canvas,canvas->struct_size)){log_message("3D Viewer: canvas unavailable");goto bad;}
  risc_canvas_open_v1 request={sizeof(request),RISC_CANVAS_MONO1,RISC_CANVAS_RESPONSIVE,0,0};

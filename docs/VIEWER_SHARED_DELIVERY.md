@@ -22,6 +22,80 @@ Internal before/after inventory roots are separate from external SD before/after
 
 A provider defect discovered by the optimized integration suite is corrected in System PR184: geometry equality compares values, not indeterminate C struct padding. The source includes poisoned-padding and every-field-change regression checks at O2.
 
-## Handoff
+## Resident system controls, version 1.5.0
 
-Utilities PR118 and stacked System PR184 are review handoffs, not approval or merge requests. Final exact-head test counts, hashes, product readbacks and artifact links belong in the published qualification receipt and PR handoff after the owning run passes. Until then this is work in qualification, not a completed product claim.
+The existing Utilities consolidation PR126 (`collapse/utilities-recent-20261115`)
+contains all ten PR118 delivery files unchanged at its starting revision
+`e7dd9dd96f51ebb769e68242368a18548dced736`. This increment belongs to universal
+default-owned Quick Actions task `0f11708f-5e6c-4020-8bd9-af18042d7ce3`; the completed
+Viewer source-unification task remains completed. PR126 is the delivery owner.
+
+The shared ELF exports the Runtime's literal foreground resident descriptor.
+System controls run through the admitted resident host. No Quick Actions view,
+controller, renderer, physical display selection, or new host is compiled into
+Viewer. The existing Runtime `0052d1fc42e9cfc82d626c5a247d460919c87935` and System
+canvas `fa08d9716843ce629b2f8c94c7a0fc3d26dd9998` contracts suffice.
+
+The shared build enables an explicit safe boundary in the existing Viewer main
+and error loops. Ordinary `poll()` only latches the controls request: polling
+inside an OBJ/STL read or a raster pass cannot transfer focus. At a requested
+boundary, Viewer freezes the frame producer, drains the latest coalesced image,
+and closes the canvas before calling the host. This prevents held camera motion
+from indefinitely starving the request. Clean BUSY replies retain the request
+for another boundary; uncertain ownership retains the invocation and permits no
+further provider work.
+
+Model triangles, selected source, camera transform, touch mode, shading, preview
+state, and private raster buffers stay with the live application. Return reopens
+the canvas and cancels input gestures that crossed OS focus. Touch waits for a
+neutral snapshot, navigation uses its provider's context-reset contract, and
+raw gamepads rearm only after neutral input. The motion accumulator is reset so
+time spent in controls cannot become a camera jump. Only a `REDRAW` reply replays
+the retained logical image. A paper host can restore the underlay itself and
+return `CONFIGURATION_CHANGED` without causing a redundant presentation. A valid
+`EXIT` reply, including redraw/configuration flags after selecting Home or
+sleep, returns cleanly without reopening or retaining the foreground.
+
+The current fixed-layout invocation continues to exit cleanly if responsive
+geometry changes size, matching its prior geometry-change behavior. This work
+does not add live resize support. A Runtime without an admitted resident host
+keeps the ordinary invocation path and its existing controls-to-exit behavior.
+
+### Source and native qualification
+
+The actual Viewer, compatibility client, and pinned canvas provider passed
+**644 cases**: 46 scenarios across seven physical geometries, in normal and
+AddressSanitizer/UndefinedBehaviorSanitizer builds. The matrix includes RGB
+240×240, 410×502, 160×160, 320×180, and 502×410, plus MONO1 480×800 and 800×480.
+Twenty resident scenarios cover full main-loop continuation, exact model/view
+and pixel preservation, controls and policy, BUSY retries, held touch and raw
+gamepad input, parsing/render deferral, continuous motion, clean exit, and
+retained/invalid/reopen-failure custody. All existing 26 scenarios remain in the
+same matrix; 21 bounded image samples are retained with its results.
+
+Local LeakSanitizer is unavailable under the execution environment's ptrace;
+ASan and UBSan ran with leak detection disabled. The fixture's allocation and
+capability ownership accounting remained enabled. The independent CI source
+job enables LeakSanitizer on its supported runner.
+
+| Target | Complete ELF bytes | SHA-256 |
+| --- | ---: | --- |
+| Shared resident Viewer 1.5.0, independently repeated | 65,900 | `258e7c0b540842d7905fb0d350e913d0d43934a17fb5bc814c8e617a936308ab` |
+| Ordinary Viewer, reference and current source without the shared-only hook | 62,688 | `9b16c1d771283714d87b5e8bbb4a52495345db0e87ea8e525c5d0d09bb325f81` |
+
+The native build verifies exact exported symbols, the descriptor's allocated
+literal bytes `(1,16,2,0)`, complete source symbol evidence, absence of known
+Quick Controls symbols, unchanged compiler dependency closure between repeats,
+and the Runtime ELF structural validator. `test_viewer_frozen.py` builds both
+the owning consolidation reference and current ordinary Viewer with the same
+SDK, compiler, and legacy flags and compares the complete ELFs. Both use the
+previously pinned GCC 8.4 compiler SHA-256
+`732bebd44b70a21687ffa3ac5da55edc9b555080ad21cfd74503b2288a143d3f`.
+
+The `resident-source` CI job does not depend on historical product archives.
+The separate historical product reconstruction job retains its exact original
+input requirements. Product adoption must pair the new binary and sidecar with
+an actual resident-host policy and qualify the composed product; this source
+increment does not relabel historical Viewer binaries as foreground clients.
+Host endpoint tests and native ELF builds do not establish execution of target
+instructions, hardware behavior, flashing, or product release.

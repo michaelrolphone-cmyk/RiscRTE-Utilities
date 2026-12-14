@@ -24,7 +24,12 @@ CASES = ["ui", "pixels", "toolbar", "layout", "transform", "sd", "sd-legacy",
          "submit-retry", "status-unknown", "present-failed", "present-timeout",
          "invalid-surface", "missing-token", "unsubscribe-retained",
          "foreground-retained", "release-retained", "file-close-retained",
-         "data-retained", "no-canvas", "bad-canvas", "no-data", "no-navigation", "no-touch", "source", "source-busy", "source-retained"]
+         "data-retained", "no-canvas", "bad-canvas", "no-data", "no-navigation", "no-touch", "source", "source-busy", "source-retained",
+         "resident-main", "resident-controls", "resident-config-only", "resident-busy", "resident-policy",
+         "resident-exit", "resident-retained", "resident-identity-lost", "resident-bad-reply",
+         "resident-close-retry", "resident-close-retained", "resident-reopen-failed", "resident-reopen-retained",
+         "resident-held-touch", "resident-held-gamepad", "resident-deferred", "resident-motion", "resident-ordinary",
+         "resident-bad-client", "resident-absent-dirty"]
 
 
 def digest(path):
@@ -69,6 +74,8 @@ def main():
     app = a.viewer_source.resolve()
     sources = [app, ROOT / "lib/ViewerCanvas/client.c", ROOT / "lib/CanvasApp/entry.c",
                ROOT / "test/canvas/viewer_shared_test.c", Path(__file__).resolve(),
+               *sorted((ROOT / "lib/ViewerCanvas").glob("*.inc")),
+               *sorted((ROOT / "test/canvas").glob("viewer_resident_*.inc")),
                *sorted((ROOT / "Apps").glob("model_viewer_*.h"))]
     before = {str(s): digest(s) for s in sources}
     variants = ["normal", "asan-ubsan"] if a.sanitizers == "both" else [
@@ -85,7 +92,7 @@ def main():
             f.name: digest(f) for f in sorted(include.glob("*.h"))}
         for variant in variants:
             exe = a.output / ("viewer-native-" + variant)
-            command = [*shlex.split(a.cc), "-std=c11", "-g", "-DCANVAS_KIND=1",
+            command = [*shlex.split(a.cc), "-std=c11", "-g", "-DCANVAS_KIND=1", "-DVIEWER_RESIDENT_CLIENT=1",
                        "-I" + str(include), "-I" + str(ROOT / "Apps"),
                        "-I" + str(a.system_apps / "Services/canvas_host"),
                        '-DVIEWER_NATIVE_APP_SOURCE="' + str(app) + '"']

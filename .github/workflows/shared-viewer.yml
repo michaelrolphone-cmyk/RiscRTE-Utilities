@@ -1,14 +1,66 @@
 name: Shared Viewer full ELF delivery
 on:
   push:
-    branches: [work/viewer-shared-elf-20261102]
+    branches: [work/viewer-shared-elf-20261102, collapse/utilities-recent-20261115]
   pull_request:
-    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'test/canvas/viewer_shared_test.c', 'scripts/*viewer*', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
+    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'lib/CanvasApp/include/CanvasApp.h', 'test/canvas/viewer*', 'scripts/*viewer*', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
+  resident-source:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: fa08d9716843ce629b2f8c94c7a0fc3d26dd9998
+          path: .deps/System
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 0052d1fc42e9cfc82d626c5a247d460919c87935
+          path: .deps/Runtime
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned target compiler
+        run: |
+          python -m pip install pyelftools==0.32 platformio==6.1.19
+          pio pkg install --global --tool 'espressif/toolchain-xtensa-esp32s3@8.4.0+2021r2-patch5'
+      - name: Actual Viewer and canvas lifecycle
+        run: python scripts/test_viewer_shared.py --runtime .deps/Runtime --system-apps .deps/System --output qualification/resident/host --jobs 2 --leak-sanitizer
+      - name: Complete shared resident Viewer target and repeat
+        run: python scripts/build_shared_viewer.py --runtime .deps/Runtime --system .deps/System --output qualification/resident/target
+      - name: Preserve ordinary Viewer binary
+        run: |
+          git fetch --depth=1 origin e7dd9dd96f51ebb769e68242368a18548dced736
+          python scripts/test_viewer_frozen.py --runtime .deps/Runtime --system .deps/System --output qualification/resident/frozen
+      - name: Preserve exact source identities
+        if: always()
+        run: |
+          mkdir -p qualification/resident/source
+          git rev-parse HEAD > qualification/resident/source/utilities.head
+          git archive HEAD | gzip -n > qualification/resident/source/utilities.tar.gz
+          for source in System Runtime; do
+            git -C ".deps/$source" rev-parse HEAD > "qualification/resident/source/$source.head"
+            git -C ".deps/$source" archive HEAD | gzip -n > "qualification/resident/source/$source.tar.gz"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-viewer-resident-${{ github.event.pull_request.head.sha || github.sha }}
+          path: qualification/resident/
+          if-no-files-found: error
+          retention-days: 90
   products:
     runs-on: ubuntu-22.04
     timeout-minutes: 30

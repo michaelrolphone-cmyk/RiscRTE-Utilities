@@ -89,6 +89,14 @@ static unsigned fx_observe,fx_observed_pixels,fx_bad_pixels,fx_preview_calls;
 static unsigned fx_boundary_exact;
 static float fx_boundary_scales[4];
 static float fx_preview_scale;
+static unsigned fx_resident_polls,fx_resident_modals,fx_canvas_opens,fx_canvas_closes;
+static uint32_t fx_resident_underlay_hash;
+static bool fx_controls_sent,fx_resident_dispatching,fx_nav_armed,fx_gamepad_held;
+static bool fx_resident_bind(risc_resident_client_v1*);
+static int32_t fx_canvas_open(void*,const risc_canvas_open_v1*,uint64_t*);
+static int32_t fx_canvas_close(void*,uint64_t);
+static void fx_controls_event(void);
+static const risc_usb_gamepad_api_v1 fx_gamepad_api;
 static void fx_app_pixel(uint8_t *p,int x,int y,bool black){
     bool observe=false;int left=0,right=(int)width;
     if(fx_observe==1){if(x==12&&y==20)fx_observe=0;else{observe=true;left=30;right=MV_SHADE_LEFT-4;}}
@@ -152,11 +160,15 @@ static void fx_event(unsigned event_kind,unsigned id,unsigned x,unsigned y){
 static void fx_tap(unsigned x,unsigned y){fx_event(RISC_TOUCH_EVENT_DOWN,7,x,y);fx_event(RISC_TOUCH_EVENT_UP,7,x,y);}
 static void fx_schedule(void){
     if(!fx_automatic||fx_finished||fx_retained||blocked||fx_submits<(fx_submit_failed?1u:2u))return;
-    if(!fx_is("ui")&&!fx_is("sd")&&!fx_is("sd-legacy")&&!fx_is("submit-retry")&&!fx_is("source")&&!fx_is("source-busy")){
+    if(!fx_is("ui")&&!fx_is("resident-main")&&!fx_is("sd")&&!fx_is("sd-legacy")&&!fx_is("submit-retry")&&!fx_is("source")&&!fx_is("source-busy")){
         if(fx_is("data-retained")){if(!fx_armed){fx_armed=true;fx_tap(width/2,MV_VIEW_TOP-8);}return;}
         fx_armed=true;fx_finished=true;fx_nav_buttons=RISC_NAV_HOME;return;
     }
     if(fx_ms-fx_phase_at<100)return;
+    if(fx_is("resident-main")){
+        if(fx_resident_dispatching||(fx_controls_sent&&controls_requested))return;
+        if(!fx_controls_sent&&fx_phase==12){fx_controls_event();fx_controls_sent=true;return;}
+    }
     fx_phase_at=fx_ms;
     unsigned cx=width/2,cy=(MV_VIEW_TOP+MV_VIEW_BOTTOM)/2;
     switch(fx_phase++){
@@ -220,15 +232,15 @@ static bool fx_status(void *c,uint64_t t,risc_display_present_status_v1 *s){
     else{s->state=RISC_DISPLAY_PRESENT_COMPLETE;fx_completed++;fx_queue=0;fx_frame_state=0;}return true;
 }
 static const risc_display_output_api_v1 fx_display_api={.api_version=1,.struct_size=sizeof(fx_display_api),.get_info=fx_info,.acquire=fx_frame_get,.release=fx_frame_release,.submit=fx_submit,.present_status=fx_status};
-static uint64_t fx_subscribe(void *c){(void)c;FX_CHECK(!fx_retained&&!fx_touch_subs);fx_touch_subs++;return 1;}
-static bool fx_unsubscribe(void *c,uint64_t n){(void)c;FX_CHECK(!fx_retained&&n==1&&!fx_touch_unsubs);if(fx_is("unsubscribe-retained")){fx_fault_seen=true;return false;}fx_touch_unsubs++;return true;}
+static uint64_t fx_subscribe(void *c){(void)c;FX_CHECK(!fx_retained&&fx_touch_subs==fx_touch_unsubs);fx_touch_subs++;return 1;}
+static bool fx_unsubscribe(void *c,uint64_t n){(void)c;FX_CHECK(!fx_retained&&n==1&&fx_touch_subs==fx_touch_unsubs+1);if(fx_is("unsubscribe-retained")){fx_fault_seen=true;return false;}fx_touch_unsubs++;return true;}
 static bool fx_poll(void *c,size_t n){(void)c;(void)n;FX_CHECK(!fx_retained);return true;}
 static int32_t fx_next(void *c,uint64_t n,risc_touch_event_v1 *e){(void)c;FX_CHECK(!fx_retained&&n==1);if(!fx_event_count)return 0;*e=fx_events[fx_event_head];fx_event_head=(fx_event_head+1)%64;fx_event_count--;return 1;}
 static bool fx_snapshot(void *c,risc_touch_snapshot_v1 *s){(void)c;FX_CHECK(!fx_retained);*s=fx_touch_state;return true;}
 static const risc_touch_api_v1 fx_touch_api={1,sizeof(fx_touch_api),NULL,fx_subscribe,fx_unsubscribe,fx_poll,fx_next,fx_snapshot};
-static bool fx_nav_poll(void *c,risc_input_navigation_frame_v1 *n){(void)c;FX_CHECK(!fx_retained);memset(n,0,sizeof(*n));n->buttons=fx_nav_buttons;return true;}
+static bool fx_nav_poll(void *c,risc_input_navigation_frame_v1 *n){(void)c;FX_CHECK(!fx_retained);memset(n,0,sizeof(*n));if(!fx_nav_buttons)fx_nav_armed=true;if(fx_nav_armed)n->buttons=fx_nav_buttons;return true;}
 static bool fx_foreground(void *c,const risc_input_foreground_v1 *n,size_t count){(void)c;FX_CHECK(!fx_retained&&count<=1);if(count || (fx_is("no-touch") && fx_foreground_claims==fx_foreground_releases)){if(count)FX_CHECK(!strcmp(n->capability,"input.touch.raw"));fx_foreground_claims++;}else{if(fx_is("foreground-retained")){fx_fault_seen=true;return false;}fx_foreground_releases++;}return true;}
-static bool fx_nav_reset(void *c){(void)c;FX_CHECK(!fx_retained);return true;}
+static bool fx_nav_reset(void *c){(void)c;FX_CHECK(!fx_retained);fx_nav_armed=!fx_nav_buttons;return true;}
 static const risc_input_navigation_api_v1 fx_nav_api={1,sizeof(fx_nav_api),NULL,fx_nav_poll,fx_foreground,fx_nav_reset};
 static const char *fx_data_content(const char *n){return !strcmp(n,"model.obj")?fx_obj:!strcmp(n,"model.stl")?fx_stl:NULL;}
 static int32_t fx_data_stat(void *c,const char *n,uint32_t *size,uint64_t *rev){(void)c;FX_CHECK(!fx_retained);const char *p=fx_data_content(n);if(!p)return -1;*size=(uint32_t)strlen(p);*rev=4;return 0;}
@@ -263,11 +275,12 @@ static bool fx_acquire(const char *n,uint32_t v,uint64_t instance,risc_runtime_c
     }
     else if(!strcmp(n,"storage.app-data")&&!fx_is("no-data"))api=&fx_data_api;
     else if(fx_source&&!strcmp(n,"file.open.source"))api=&fx_source_api;
+    else if(fx_is("resident-held-gamepad")&&!strcmp(n,"usb.hid.gamepad"))api=&fx_gamepad_api;
     else if(fx_sd&&!strcmp(n,"storage.volume"))api=&fx_sd_api;else if(fx_sd&&!strcmp(n,"file.open"))api=&fx_file_api;
     if(!api)return false;g->api=api;g->slot=++fx_cap_acquired;return true;
 }
 static bool fx_release_cap(risc_runtime_capability_v1 *g){FX_CHECK(!fx_retained&&!fx_queue&&g->api);if(fx_is("release-retained")){fx_fault_seen=true;return false;}g->api=NULL;fx_cap_released++;return true;}
-static const risc_runtime_api_v1 fx_runtime_api={.api_version=1,.struct_size=sizeof(fx_runtime_api),.health=fx_health,.yield_ms=fx_yield,.diagnostic=fx_diag,.acquire=fx_acquire,.release=fx_release_cap,.retain_invocation=fx_retain,.monotonic_ms=fx_monotonic};
+static const risc_runtime_api_v1 fx_runtime_api={.api_version=1,.struct_size=sizeof(fx_runtime_api),.health=fx_health,.yield_ms=fx_yield,.diagnostic=fx_diag,.acquire=fx_acquire,.release=fx_release_cap,.retain_invocation=fx_retain,.monotonic_ms=fx_monotonic,.resident_shell=fx_resident_bind};
 const risc_runtime_api_v1 *risc_runtime_get_api(uint32_t v){return v==1&&!fx_retained?&fx_runtime_api:NULL;}
 
 static void fx_drain(void){while(pending()){fx_yield(8);FX_CHECK(fx_ms<15000);}}
@@ -401,6 +414,8 @@ static void fx_transform_test(void){
     fx_clock_step=fx_nav_buttons=0;g_render_input_pending=false;
     g_controller.held=0;fx_direct_cleanup();
 }
+#include "viewer_resident_fixture.inc"
+
 int main(int argc,char **argv){
     FX_CHECK(argc>=5);fx_w=(unsigned)strtoul(argv[1],NULL,10);fx_h=(unsigned)strtoul(argv[2],NULL,10);
     fx_format=!strcmp(argv[3],"mono")?RISC_DISPLAY_FORMAT_MONO1:RISC_DISPLAY_FORMAT_RGB565;fx_case=argv[4];
@@ -409,6 +424,7 @@ int main(int argc,char **argv){
     memset(fx_allocation,0xa5,fx_pixels_size+64);fx_pixels=fx_allocation+32;
     fx_touch_state.width=fx_w;fx_touch_state.height=fx_h;
     canvas_provider_init(&fx_provider,&fx_display_api,&fx_touch_api,fx_w>fx_h?3:0);
+    fx_provider.api.open=fx_canvas_open;fx_provider.api.close=fx_canvas_close;
     fx_provider.touch_rotation=fx_w>fx_h?1:0;
     fx_provider.navigation=fx_is("no-navigation")?NULL:&fx_nav_api;
     if(fx_is("no-touch"))fx_provider.touch=NULL;
@@ -425,23 +441,30 @@ int main(int argc,char **argv){
           FX_CHECK(g_model.triangle_count==12);
         }
         fx_direct_cleanup();
-    }else if(fx_is("pixels"))fx_pixels_test();else if(fx_is("toolbar"))fx_toolbar_test();
+    }else if(!strncmp(fx_case,"resident-",9)&&!fx_is("resident-main"))fx_resident_test();
+    else if(fx_is("pixels"))fx_pixels_test();else if(fx_is("toolbar"))fx_toolbar_test();
     else if(fx_is("layout")||fx_is("header")||fx_is("status")||fx_is("message"))fx_layout_test();else if(fx_is("transform"))fx_transform_test();
     else{fx_automatic=true;app_main();}
     fx_guard();
-    bool expected_retained=fx_is("status-unknown")||fx_is("present-failed")||fx_is("present-timeout")||fx_is("invalid-surface")||fx_is("missing-token")||fx_is("unsubscribe-retained")||fx_is("foreground-retained")||fx_is("release-retained")||fx_is("file-close-retained")||fx_is("data-retained")||fx_is("source-retained");
-    if(expected_retained){FX_CHECK(fx_fault_seen&&fx_retained&&fx_retain_calls==1&&fx_live&&retained);FX_CHECK(fx_diagnostic[0]);}
+    bool expected_retained=fx_is("status-unknown")||fx_is("present-failed")||fx_is("present-timeout")||fx_is("invalid-surface")||fx_is("missing-token")||fx_is("unsubscribe-retained")||fx_is("foreground-retained")||fx_is("release-retained")||fx_is("file-close-retained")||fx_is("data-retained")||fx_is("source-retained")||fx_resident_retention_case();
+    if(expected_retained){
+        FX_CHECK(fx_fault_seen&&fx_retained&&fx_retain_calls==1&&retained);
+        if(!fx_is("resident-bad-client")&&!fx_is("resident-absent-dirty"))FX_CHECK(fx_live);
+        if(!fx_is("resident-identity-lost"))FX_CHECK(fx_diagnostic[0]);
+    }
     else{
         FX_CHECK(!fx_retained&&!fx_retain_calls&&!fx_live&&!working&&!snapshot&&!fx_queue&&!fx_frame_state);
         FX_CHECK(fx_cap_acquired==fx_cap_released&&fx_touch_subs==fx_touch_unsubs);
         FX_CHECK(fx_foreground_claims==fx_foreground_releases);
         if(fx_automatic)FX_CHECK(fx_finished&&fx_phase==19&&fx_submits>=3&&fx_shaded_submits&&fx_obj_submits);
         if(fx_is("ui")&&fx_sample_dir)FX_CHECK(fx_samples==3);
+        if(fx_is("resident-main"))FX_CHECK(fx_controls_sent&&fx_resident_modals==1);
         if(fx_is("submit-retry"))FX_CHECK(fx_submit_failed&&fx_releases==1);
         if(fx_sd){FX_CHECK(fx_sd_opens&&fx_sd_opens==fx_sd_closes&&!fx_sd_open);FX_CHECK(fx_legacy?fx_sd_opens>1:fx_sd_seeks>0);}
     }
     printf("PASS case=%s physical=%ux%u logical=%ux%u format=%s stride=%u frames=%u pixels=%u queue_checks=%u queued=%u active=%u samples=%u boundary_exact_mask=%u allocation_peak=%zu retained=%u diagnostic=%s\n",fx_case,fx_w,fx_h,width,height,argv[3],fx_stride,fx_submits,fx_checks,fx_queue_checks,fx_queued_seen,fx_active_seen,fx_samples,fx_boundary_exact,fx_peak,fx_retained,fx_diagnostic);
     if(fx_is("transform"))printf("boundary_actual_scales=%.9g,%.9g,%.9g,%.9g\n",fx_boundary_scales[0],fx_boundary_scales[1],fx_boundary_scales[2],fx_boundary_scales[3]);
+    if(!strncmp(fx_case,"resident-",9))printf("resident polls=%u modals=%u canvas_opens=%u canvas_closes=%u\n",fx_resident_polls,fx_resident_modals,fx_canvas_opens,fx_canvas_closes);
     /* A retained runtime invocation owns these blocks. Tear down only here,
      * outside the simulated invocation, so sanitizers can check the harness. */
     for(unsigned i=0;i<128;i++)if(fx_blocks[i].p)free(fx_blocks[i].p);
