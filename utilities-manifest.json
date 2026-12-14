@@ -417,7 +417,7 @@
     },
     {
       "id": "countdown",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "file_name": "countdown.elf",
       "runtime_profile": "shared-scene-v1",
       "manifest_path": "Apps/countdown_scene.json",

@@ -4,7 +4,7 @@
   "file_name": "countdown.elf",
   "id": "countdown",
   "type": "application",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "requires": [],
   "optional": [
     {
@@ -18,6 +18,18 @@
     {
       "api": 1,
       "capability": "storage.app-data"
+    },
+    {
+      "api": 1,
+      "capability": "storage.key-value"
+    },
+    {
+      "api": 1,
+      "capability": "storage.key-value.atomic"
+    },
+    {
+      "api": 1,
+      "capability": "storage.shared-data"
     }
   ],
   "display_name": "Countdown"

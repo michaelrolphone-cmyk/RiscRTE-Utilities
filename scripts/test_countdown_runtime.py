@@ -81,16 +81,16 @@ def run(runtime: Path, system: Path, output: Path, sanitize: bool, headless_only
     env.setdefault('ASAN_OPTIONS','detect_leaks=0')
     results=[]
     app_hash=hashlib.sha256((common/'countdown.elf').read_bytes()).hexdigest()
-    profiles = (('paper',None,None),) if env.get('ALARM_SCENE_COLOR_WIDTH') else (('paper',None,None),('watch',240,240),('amoled',410,502),('watch-raw',240,240))
+    profiles = (('paper',None,None),) if env.get('ALARM_SCENE_COLOR_WIDTH') else (('paper',None,None),('watch',240,240),('amoled',410,502),('watch-raw',240,240),('amoled-raw',410,502))
     for profile,native_width,native_height in profiles:
-        if scheduler_source and profile=='watch-raw':continue
+        if scheduler_source and profile.endswith('-raw'):continue
         profile_env=dict(env)
         if native_width:
             profile_env['ALARM_SCENE_COLOR_WIDTH']=str(native_width)
             profile_env['ALARM_SCENE_COLOR_HEIGHT']=str(native_height)
         staging=output/profile
         shutil.copytree(common,staging,dirs_exist_ok=True,copy_function=link_replace)
-        native=profile!='watch-raw' # Clock/service composition is independent of app geometry.
+        native=not profile.endswith('-raw') # Clock/service composition is independent of app geometry.
         profile_flags=['-DSCENE_PROFILE_PAPER=1','-DSCENE_DISPLAY_ROTATION=90'] if native and not profile_env.get('ALARM_SCENE_COLOR_WIDTH') else []
         build(staging/'scene-presentation-profile.elf',[system/'Services/scene_profile/profile.c'],profile_flags)
         if not native:
