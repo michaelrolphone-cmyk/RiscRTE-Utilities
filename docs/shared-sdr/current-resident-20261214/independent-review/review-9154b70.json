@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-14T08:26:05.173512+00:00",
+  "reviewer": "/root/product_unification",
+  "source_commit": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+  "source_tree": "39ea6e7a5944ea95c60c2b227f1b814ef80f8741",
+  "decision": "accepted for resident-only Waterfall component source; product integration remains unqualified",
+  "source_hashes": {
+    ".github/workflows/rf-shared-input.yml": "bc1d00ad67e88ba2eec361ecf9e968a33beb8c595ce7a2f2eed8d59249128e8f",
+    ".github/workflows/shared-sdr-resident.yml": "5342aef5f62c65fd4ca2b94418406d8fd64c894057ec14efb38efcbcd7f5e81f",
+    "Apps/shared_sdr/materialize_resident.py": "0c4f6910df89f1fa66b4e60497ca2cded9f7aebca1ad651ff1c2ada7d6d69505",
+    "Apps/shared_sdr/sdr_resident_controls.inc": "aaa5b51dd670002d837848adc803bcd90de08acc8556f3da89b008619f52578d",
+    "Apps/shared_sdr/sdr_resident_required.inc": "26134e71d403798a59a10be7fc0bba398578a794c1e448cc18f2bb43c8f2d464",
+    "Apps/shared_sdr/sdr_resident_select_test.c": "b6391cae0026312c5784f304cb9acb533e7c5d965899b334be8859d61a455947",
+    "Apps/shared_sdr/waterfall.resident.json": "b3ac81d889edae518cc4975831f0ac122eac2f635abeca0b32bd7cb5393a53d4",
+    "docs/shared-sdr/consolidation.md": "068648b66b414b3ee3c6d2213070add7e31c65c1b57f7c23e234bd8889bbc2a5",
+    "docs/shared-sdr/resident-current.md": "32d06d44362166454060fdc08273419bb9c2449ab32f1634da0011dbd57d5f30",
+    "scripts/build_resident_sdr.py": "0726a260e1f699667ac49ff6413e04063de4499b255818cd286d63cb61f74c4c",
+    "scripts/test_resident_sdr_canvas.py": "cf28605ead99b2e19a503395942673688d73bb924d40ea147c3d2b3a11c6f757",
+    "scripts/test_resident_sdr_target.py": "3c86156a47c3bfc5b6785046a9efc624e4f5d5089824d8da18b6a702c959e05b",
+    "scripts/test_rf_shared_input_safety.py": "204052c30af050267e80e1804b01d0c4979567314c903cfbbe3cba27b4a80794",
+    "test/native_apps/rf_resident_canvas_declarations.inc": "9fc3cb098268712f116053fcb6cdb83ab7fd4e2c7dcdbed8e65e199f9094c807",
+    "test/native_apps/rf_resident_canvas_fixture.inc": "4ae2983a0fa29ab0cb6b48ebf347ea0c2c7f65db7b9617430db8f7460bec876f",
+    "test/native_apps/rf_resident_canvas_main.inc": "79ec5156a18173891b383717689b127192afcdf72d6dd853d42feb39b870dff0"
+  },
+  "evidence": {
+    "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/target-9154b70/receipt.json": "b9550da2da99bfbc4b8fb153785f6d57d0c999545236b7f8d48e1d5c637c373f",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/host-9154b70/evidence.json": "303832ec219da6476127d95de7195f7c57fad02a7c0946d2482a8363e7a14888",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/build.json": "80a97eca9e415a5b53b1af846d7c6040db18af81e65eb1d78d8346d65105b114",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.elf": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.full.elf": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6"
+  },
+  "checks": [
+    "Actual Runtime712 callback table supplies role-checked host and client pointers; strict selector accepts valid foreground while rejecting malformed, dirty, wrong-role and missing callbacks.",
+    "No local Quick fallback or render implementation in resident-only source selection; cohort Quick ownership gate uses original full ELF and unchanged semantic equality.",
+    "Ten independently rerun actual controller/canvas scenarios, five each normal and ASan/UBSan: pending frame, BUSY retry, Home, root Back, unknown terminal retention; six binding/custody contracts also rerun by the same script.",
+    "Controls crosses existing app_before_launch guard: capture stops, same model/history/navigation remain; explicit Start is required to resume.",
+    "Current-stage parity is opt-in, requires exact baseline/predecessor/attribution, verifies immutable nine-profile lock and candidate equality; historical default still refuses literal historical drift. Storage and controller sources are unchanged.",
+    "Original and compact ELFs independently pass selected Runtime admission and missing-import, unsafe-state and corrupt-header negative controls, normal and sanitized."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Original compaction discarded contractually preserved global/weak metadata",
+      "evidence": "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/finding-01-compaction-contract.json",
+      "resolution": "New builder uses approved objcopy .xt.lit/.xt.prop removal with --discard-all; unchanged gate passes."
+    }
+  ],
+  "open_integration_boundary": "Same actual shared raster provider currently supports one session and Home holds it. Separate System execution 8460d129-b4ca-4a7a-9fe0-c1db8b58ac79 owns reproduction and correction. This component review does not qualify actual resident Home handoff or product selection.",
+  "product_selection_qualified": false,
+  "target_instruction_execution": false,
+  "hardware_tested": false
+}

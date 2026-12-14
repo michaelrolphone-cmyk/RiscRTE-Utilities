@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "scope": "Check current Waterfall originals, resident UI ownership and Runtime loading.\n\nThis calls the unchanged System cohort gate and selected production Runtime\nELF validator. It does not assemble a product or execute target instructions.\n",
+  "source": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+  "source_dirty": false,
+  "build": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/build.json",
+  "build_source": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+  "build_source_dirty": false,
+  "runtime": "712ecc3f894dba99d9c9638941778a82f5856b97",
+  "canvas_system": "710b200021b983ea55eb86a6fbddbbf5ce10a984",
+  "cohort_system": "aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4",
+  "sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+  "original_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+  "resident_role": 2,
+  "original_equivalence": true,
+  "quick_ownership": {
+    "symbol_evidence_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+    "quick_renderers": []
+  },
+  "checker_inputs": {
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CohortSystem/scripts/check_resident_ui_cohort.py": "7b8c41c7be55619fe1b8638bc4dd7360417950f1421d2ba0902d343f7bfcd0a5",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CohortSystem/scripts/compact_current_elf.py": "07936b7ccbc53809ef8d907b19d434b047e4b7e4a2a8501bd32bd9465f691d55",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CohortSystem/scripts/compose_shared_app_cohort.py": "63d2dc392dd3d0dae97aaca33ff63f71343ec48b3baae67f3e4df2446c3c4cb4",
+    "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/shared_sdr/shared_sdr_elf_admission.cpp": "f5c9fd80d9d6b9bb2b16804f0bb7661a18a0e538f08c057d40339c0d978314c8",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c": "eae1709151f3daeff27ed4644926cbb3cca6dae661dc2a18c93c622a97540131",
+    "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CanvasSystem/test/files_products/native/cohort_elf_admission.h": "5b4301dad25a32d9082eca291bacc81f7933f02c5f4dda8af285238f1a6298fc"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-c",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/validator.o"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/validator.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CanvasSystem/test/files_products/native",
+        "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/shared_sdr/shared_sdr_elf_admission.cpp",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/validator.o",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/elf-admission"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/elf-admission",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.elf"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/compact.log",
+      "log_sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/elf-admission",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.full.elf"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/original.log",
+      "log_sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-no-pie",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-c",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/src/esp_elf_validate.c",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/validator.o"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/validator.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-function",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-no-pie",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/app",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/driver",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/sdk/hardware",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/ArduinoJson/src",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/lib/elf_loader/include",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/native_bank_stubs",
+        "-I/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/CanvasSystem/test/files_products/native",
+        "/workspace/scratch/54ebd8356555/utilities-waterfall-resident/Apps/shared_sdr/shared_sdr_elf_admission.cpp",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/validator.o",
+        "-o",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/elf-admission"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/elf-admission",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.elf"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/compact.log",
+      "log_sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/elf-admission",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/waterfall.full.elf"
+      ],
+      "log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/original.log",
+      "log_sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "returncode": 0
+    }
+  ],
+  "admissions": [
+    {
+      "artifact": "compact",
+      "mode": "normal",
+      "sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+      "positive_admission": true,
+      "missing_runtime_import_rejected": true,
+      "unsafe_state_rejected": true,
+      "corrupt_header_rejected": true,
+      "stdout": "shared SDR ELF: admitted; missing Runtime import, unsafe state and corrupt header refused\n"
+    },
+    {
+      "artifact": "original",
+      "mode": "normal",
+      "sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+      "positive_admission": true,
+      "missing_runtime_import_rejected": true,
+      "unsafe_state_rejected": true,
+      "corrupt_header_rejected": true,
+      "stdout": "shared SDR ELF: admitted; missing Runtime import, unsafe state and corrupt header refused\n"
+    },
+    {
+      "artifact": "compact",
+      "mode": "sanitized",
+      "sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+      "positive_admission": true,
+      "missing_runtime_import_rejected": true,
+      "unsafe_state_rejected": true,
+      "corrupt_header_rejected": true,
+      "stdout": "shared SDR ELF: admitted; missing Runtime import, unsafe state and corrupt header refused\n"
+    },
+    {
+      "artifact": "original",
+      "mode": "sanitized",
+      "sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+      "positive_admission": true,
+      "missing_runtime_import_rejected": true,
+      "unsafe_state_rejected": true,
+      "corrupt_header_rejected": true,
+      "stdout": "shared SDR ELF: admitted; missing Runtime import, unsafe state and corrupt header refused\n"
+    }
+  ],
+  "target_execution": false,
+  "hardware_tested": false,
+  "product_selection_qualified": false,
+  "status": "passed"
+}

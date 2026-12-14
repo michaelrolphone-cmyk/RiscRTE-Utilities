@@ -1,0 +1,197 @@
+--- reviewed
++++ predecessor
+@@ -85991,183 +85991,6 @@
+ 0
+ ;
+ }
+-typedef
+-int
+-__gwchar_t
+-;
+-typedef
+-struct
+-{
+-long
+-int
+-quot
+-;
+-long
+-int
+-rem
+-;
+-}
+-imaxdiv_t
+-;
+-extern
+-intmax_t
+-imaxabs
+-(
+-intmax_t
+-__n
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-__attribute__
+-(
+-(
+-__const__
+-)
+-)
+-;
+-extern
+-imaxdiv_t
+-imaxdiv
+-(
+-intmax_t
+-__numer
+-,
+-intmax_t
+-__denom
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-__attribute__
+-(
+-(
+-__const__
+-)
+-)
+-;
+-extern
+-intmax_t
+-strtoimax
+-(
+-const
+-char
+-*
+-__restrict
+-__nptr
+-,
+-char
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-uintmax_t
+-strtoumax
+-(
+-const
+-char
+-*
+-__restrict
+-__nptr
+-,
+-char
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-intmax_t
+-wcstoimax
+-(
+-const
+-__gwchar_t
+-*
+-__restrict
+-__nptr
+-,
+-__gwchar_t
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-uintmax_t
+-wcstoumax
+-(
+-const
+-__gwchar_t
+-*
+-__restrict
+-__nptr
+-,
+-__gwchar_t
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+ static
+ unsigned
+ shared_kind
+@@ -87421,9 +87244,7 @@
+ b
+ )
+ ,
+-"%"
+-"u"
+-" WINDOWS / %s"
++"%u WINDOWS / %s"
+ ,
+ p
+ ->
