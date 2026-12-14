@@ -109,3 +109,26 @@ records the tested source and original ELF identity, with its full host, target,
 ordinary-build comparison and negative-control receipts. The subsequent receipt
 commit changes documentation only. Hosted checks, current product adoption and
 physical testing remain separate results.
+
+## Recovery of the original product inputs
+
+The original Watch artifact returned HTTP 404 in the exact-head push and pull
+request runs for `de09ac672104df3224afa6b897894341139a4a2b`. The successful
+[previous owning run](https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/46238034542)
+retained all four original inputs, including the original Watch and Waveshare
+ZIP bytes and both X4 inputs. The [retained input contract](viewer-retained-inputs.json)
+pins its artifact ID, complete archive SHA-256 and size, source heads, receipt,
+and every original input hash. These are the unchanged hashes required by both
+the Viewer packager and product inspector.
+
+`recover_viewer_inputs.py` verifies the live artifact and successful owning run
+metadata, complete archive bytes, source records, original product receipt and
+all four input files before publishing the input directory. It restores only
+those originals. The current Viewer, canvas provider, product reconstruction,
+and normal/sanitized Runtime admission gates still run from their pinned source.
+The recovery receipt does not claim current source or resident product
+qualification. Corrupt, expired, ambiguous or substituted evidence fails closed.
+
+The retained source artifact expires on 2026-12-29. This correction preserves the
+original inputs and recovery metadata in each new product artifact for 90 days;
+it does not establish indefinite artifact retention or alter product authority.

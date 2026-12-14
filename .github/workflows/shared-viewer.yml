@@ -3,7 +3,7 @@ on:
   push:
     branches: [work/viewer-shared-elf-20261102, collapse/utilities-recent-20261115]
   pull_request:
-    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'lib/CanvasApp/include/CanvasApp.h', 'test/canvas/viewer*', 'scripts/*viewer*', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
+    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'lib/CanvasApp/include/CanvasApp.h', 'test/canvas/viewer*', 'tests/test_viewer_input_recovery.py', 'scripts/*viewer*', 'docs/viewer-retained-inputs.json', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -97,17 +97,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pyelftools==0.32
-      - name: Retrieve immutable original product inputs
+      - name: Check original input recovery guards
+        run: python -m unittest discover -s tests -p test_viewer_input_recovery.py -v
+      - name: Recover exact original product inputs from the prior owning run
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p qualification/inputs qualification/logs
-          gh api repos/michaelrolphone-cmyk/RiscRTE-T-Watch-S3/actions/artifacts/13066458995/zip > qualification/inputs/watch.zip
-          gh api repos/michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06/actions/artifacts/13062911920/zip > qualification/inputs/wave.zip
-          gh api -H 'Accept: application/octet-stream' repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840942 > qualification/inputs/x4-store.bin
-          gh api -H 'Accept: application/octet-stream' repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840698 > qualification/inputs/x4-sd.zip
+          mkdir -p archives qualification/logs
+          gh api repos/michaelrolphone-cmyk/RiscRTE-Utilities/actions/artifacts/15301145445 > qualification/logs/original-input-artifact.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/46238034542 > qualification/logs/original-input-run.json
+          gh api repos/michaelrolphone-cmyk/RiscRTE-Utilities/actions/artifacts/15301145445/zip > archives/original-inputs.zip
+          python scripts/recover_viewer_inputs.py --archive archives/original-inputs.zip --artifact-metadata qualification/logs/original-input-artifact.json --run-metadata qualification/logs/original-input-run.json --output qualification/inputs > qualification/logs/original-input-recovery.json
       - name: Install pinned target compiler
         run: |
           python -m pip install platformio==6.1.19
@@ -152,4 +154,4 @@ jobs:
           name: shared-viewer-products-${{ github.event.pull_request.head.sha || github.sha }}
           path: qualification/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
