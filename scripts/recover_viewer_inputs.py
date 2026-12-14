@@ -13,9 +13,9 @@ import stat
 import tempfile
 import zipfile
 
-from package_shared_viewer import INPUTS
-
 DEFAULT_LOCK = Path(__file__).resolve().parents[1] / 'docs/viewer-retained-inputs.json'
+INPUTS = {name: item['sha256'] for name, item in
+          json.loads(DEFAULT_LOCK.read_bytes())['inputs'].items()}
 
 
 def require(condition, message):

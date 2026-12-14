@@ -1,9 +1,11 @@
 """Exact-input custody tests; no replacement products or relaxed admission."""
+import ast
 import copy
 import hashlib
 import json
 from pathlib import Path
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,7 +14,6 @@ import warnings
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-import inspect_viewer_products
 import recover_viewer_inputs as recovery
 
 
@@ -23,9 +24,24 @@ def sha(data):
 class PinnedContract(unittest.TestCase):
     def test_package_inspection_and_recovery_keep_the_original_input_hashes(self):
         lock = json.loads(recovery.DEFAULT_LOCK.read_bytes())
-        self.assertEqual(recovery.INPUTS, inspect_viewer_products.INPUTS)
+        # Read the literal input contracts without importing the optional ELF
+        # tooling used by packaging. Repository-wide contract suites use only
+        # the Python standard library.
+        for script in ('package_shared_viewer.py', 'inspect_viewer_products.py'):
+            tree = ast.parse((recovery.DEFAULT_LOCK.parents[1] / 'scripts' / script).read_text())
+            contracts = [ast.literal_eval(node.value) for node in tree.body
+                         if isinstance(node, ast.Assign) and any(
+                             isinstance(target, ast.Name) and target.id == 'INPUTS'
+                             for target in node.targets)]
+            self.assertEqual(contracts, [recovery.INPUTS], script)
         self.assertEqual(recovery.INPUTS, {
             name: item['sha256'] for name, item in lock['inputs'].items()})
+
+    def test_recovery_import_needs_no_optional_site_packages(self):
+        scripts = recovery.DEFAULT_LOCK.parents[1] / 'scripts'
+        subprocess.run([sys.executable, '-S', '-c',
+                        'import sys; sys.path.insert(0, ' + repr(str(scripts)) +
+                        '); import recover_viewer_inputs'], check=True)
 
 
 class Recovery(unittest.TestCase):
