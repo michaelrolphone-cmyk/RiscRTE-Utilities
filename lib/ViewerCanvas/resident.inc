@@ -61,8 +61,11 @@ int canvas_checkpoint(bool controller_active){
    * at this application boundary and drain its last coalesced snapshot, so a
    * controls request cannot starve while motion remains held. */
   uint32_t at=now();
+  if(exiting){canvas_retain("Viewer: resident clock unavailable");return -1;}
   while(receipt||dirty){
-   if((uint32_t)(now()-at)>5100u){canvas_retain("Viewer: resident presentation timeout");return -1;}
+   uint32_t ms=now();
+   if(exiting){canvas_retain("Viewer: resident clock unavailable");return -1;}
+   if((uint32_t)(ms-at)>5100u){canvas_retain("Viewer: resident presentation timeout");return -1;}
    rt->yield_ms(1);pump();if(retained)return -1;
   }
  }else if(receipt||dirty)return 0;
@@ -84,10 +87,13 @@ int canvas_checkpoint(bool controller_active){
   * and this canvas share one provider. Exact model/navigation and last complete
   * logical pixels remain application-owned across the synchronous checkpoint. */
  uint32_t at=now();int32_t rc;
+ if(exiting){canvas_retain("Viewer: resident clock unavailable");return -1;}
  do{
   rc=canvas->close(canvas->context,session);
   if(rc!=RISC_CANVAS_AGAIN&&rc!=RISC_CANVAS_BUSY)break;
-  if((uint32_t)(now()-at)>5100u){canvas_retain("Viewer: resident canvas close timeout");return -1;}
+  uint32_t ms=now();
+  if(exiting){canvas_retain("Viewer: resident clock unavailable");return -1;}
+  if((uint32_t)(ms-at)>5100u){canvas_retain("Viewer: resident canvas close timeout");return -1;}
   rt->yield_ms(1);
  }while(!retained);
  if(!result_ok(rc)){if(!retained)canvas_retain("Viewer: resident canvas close uncertain");return -1;}

@@ -91,6 +91,8 @@ static float fx_boundary_scales[4];
 static float fx_preview_scale;
 static unsigned fx_resident_polls,fx_resident_modals,fx_canvas_opens,fx_canvas_closes;
 static uint32_t fx_resident_underlay_hash;
+static unsigned fx_clock_fail_at_yield;
+static bool fx_clock_failed;
 static bool fx_controls_sent,fx_resident_dispatching,fx_nav_armed,fx_gamepad_held;
 static bool fx_resident_bind(risc_resident_client_v1*);
 static int32_t fx_canvas_open(void*,const risc_canvas_open_v1*,uint64_t*);
@@ -195,7 +197,7 @@ static void fx_schedule(void){
     }
 }
 static bool fx_health(risc_runtime_health_v1 *h){FX_CHECK(!fx_retained);h->uptime_ms=fx_ms;return true;}
-static bool fx_monotonic(uint32_t *out){FX_CHECK(!fx_retained);fx_ms+=fx_clock_step;*out=fx_ms;return true;}
+static bool fx_monotonic(uint32_t *out){FX_CHECK(!fx_retained);if(fx_clock_failed||(fx_clock_fail_at_yield&&fx_yields>=fx_clock_fail_at_yield)){fx_fault_seen=true;return false;}fx_ms+=fx_clock_step;*out=fx_ms;return true;}
 static void fx_yield(uint32_t n){FX_CHECK(!fx_retained);FX_CHECK(++fx_yields<30000);fx_ms+=n?n:1;fx_guard();fx_schedule();}
 static bool fx_diag(const char *s){FX_CHECK(!fx_retained);snprintf(fx_diagnostic,sizeof(fx_diagnostic),"%s",s);fprintf(stderr,"DIAGNOSTIC %s\n",s);return true;}
 static bool fx_retain(void){FX_CHECK(!fx_retained);fx_retained=true;fx_retain_calls++;return true;}

@@ -4,7 +4,8 @@ static bool fx_resident_retention_case(void){
     return fx_is("resident-retained")||fx_is("resident-identity-lost")||
         fx_is("resident-bad-reply")||fx_is("resident-close-retained")||
         fx_is("resident-reopen-retained")||fx_is("resident-bad-client")||
-        fx_is("resident-absent-dirty");
+        fx_is("resident-absent-dirty")||fx_is("resident-drain-clock-failed")||
+        fx_is("resident-close-clock-failed");
 }
 static void fx_controls_event(void){
     FX_CHECK(fx_event_count<64);
@@ -31,6 +32,7 @@ static int32_t fx_canvas_open(void*c,const risc_canvas_open_v1*q,uint64_t*s){
 static int32_t fx_canvas_close(void*c,uint64_t s){
     FX_CHECK(!fx_retained);fx_canvas_closes++;
     if(fx_is("resident-close-retry")&&fx_canvas_closes<3)return RISC_CANVAS_AGAIN;
+    if(fx_is("resident-close-clock-failed")){fx_clock_failed=true;return RISC_CANVAS_AGAIN;}
     if(fx_is("resident-close-retained")){
         fx_fault_seen=true;fx_provider.frames.retained=true;return RISC_CANVAS_RETAINED;
     }
@@ -135,10 +137,13 @@ static void fx_resident_test(void){
         saved_view=g_view;bitmap=fx_hash(snapshot,(size_t)stride*height);
         presents=fx_submits+1;
     }
+    if(fx_is("resident-drain-clock-failed")){
+        FX_CHECK(mv_render(true)&&receipt);fx_clock_fail_at_yield=fx_yields+1;
+    }
     bool alive=mv_resident_checkpoint(&input,&previous);
     if(fx_resident_retention_case()){
         FX_CHECK(!alive&&retained&&fx_retained);
-        if(fx_is("resident-close-retained"))FX_CHECK(!fx_resident_modals);
+        if(fx_is("resident-close-retained")||fx_is("resident-drain-clock-failed")||fx_is("resident-close-clock-failed"))FX_CHECK(!fx_resident_modals);
         else FX_CHECK(fx_resident_modals==1);
         return;
     }

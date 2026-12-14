@@ -29,6 +29,7 @@ CASES = ["ui", "pixels", "toolbar", "layout", "transform", "sd", "sd-legacy",
          "resident-exit", "resident-retained", "resident-identity-lost", "resident-bad-reply",
          "resident-close-retry", "resident-close-retained", "resident-reopen-failed", "resident-reopen-retained",
          "resident-held-touch", "resident-held-gamepad", "resident-deferred", "resident-motion", "resident-ordinary",
+         "resident-drain-clock-failed", "resident-close-clock-failed",
          "resident-bad-client", "resident-absent-dirty"]
 
 

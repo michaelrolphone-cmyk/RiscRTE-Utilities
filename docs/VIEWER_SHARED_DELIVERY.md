@@ -63,14 +63,16 @@ keeps the ordinary invocation path and its existing controls-to-exit behavior.
 
 ### Source and native qualification
 
-The actual Viewer, compatibility client, and pinned canvas provider passed
-**644 cases**: 46 scenarios across seven physical geometries, in normal and
+The actual Viewer, compatibility client, and pinned canvas qualification runs
+**672 cases**: 48 scenarios across seven physical geometries, in normal and
 AddressSanitizer/UndefinedBehaviorSanitizer builds. The matrix includes RGB
 240×240, 410×502, 160×160, 320×180, and 502×410, plus MONO1 480×800 and 800×480.
-Twenty resident scenarios cover full main-loop continuation, exact model/view
+Twenty-two resident scenarios cover full main-loop continuation, exact model/view
 and pixel preservation, controls and policy, BUSY retries, held touch and raw
 gamepad input, parsing/render deferral, continuous motion, clean exit, and
-retained/invalid/reopen-failure custody. All existing 26 scenarios remain in the
+retained/invalid/reopen-failure custody. Clock-read failure during presentation
+drain or a BUSY close retains unsettled custody instead of spinning against a
+frozen deadline. All existing 26 scenarios remain in the
 same matrix; 21 bounded image samples are retained with its results.
 
 Local LeakSanitizer is unavailable under the execution environment's ptrace;
@@ -80,7 +82,7 @@ job enables LeakSanitizer on its supported runner.
 
 | Target | Complete ELF bytes | SHA-256 |
 | --- | ---: | --- |
-| Shared resident Viewer 1.5.0, independently repeated | 65,900 | `258e7c0b540842d7905fb0d350e913d0d43934a17fb5bc814c8e617a936308ab` |
+| Shared resident Viewer 1.5.0, independently repeated | 65,924 | `b1606d60c381b5a6188f285dbc83c527ac847fa51a301aba597adea6c0ff2fd7` |
 | Ordinary Viewer, reference and current source without the shared-only hook | 62,688 | `9b16c1d771283714d87b5e8bbb4a52495345db0e87ea8e525c5d0d09bb325f81` |
 
 The native build verifies exact exported symbols, the descriptor's allocated
