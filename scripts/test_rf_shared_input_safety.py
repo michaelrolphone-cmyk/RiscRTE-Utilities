@@ -121,8 +121,12 @@ def main():
                         help='Optional exact pre-change snapshot to localize parity drift')
     parser.add_argument('--record-attribution', action='store_true',
                         help='Archive reviewed migration and remaining exact token deltas without relaxing parity')
+    parser.add_argument('--current-stage', action='store_true',
+                        help='Qualify the exact locked predecessor stage and current behavior; retain the distinct historical literal verdict')
     parser.add_argument('--output', type=Path, default=ROOT / 'build/rf-shared-input-safety')
     args = parser.parse_args()
+    if args.current_stage and not (args.baseline_utilities and args.predecessor_utilities and args.record_attribution):
+        parser.error('--current-stage requires both exact references and --record-attribution')
     system = args.system_apps.resolve()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -193,7 +197,7 @@ def main():
                     output, source, flags, before, reviewed, prior, after)
             report['parity'].append(rec)
             print('RF parity '+json.dumps(rec), flush=True)
-            if not rec['token_identical']:
+            if not rec['token_identical'] and not args.current_stage:
                 failures.append(f'{source} historical preprocessor token mismatch: {flags}')
             if predecessor and not rec['predecessor_to_candidate']['token_identical']:
                 failures.append(f'{source} predecessor preprocessor token mismatch: {flags}')
@@ -223,10 +227,27 @@ def main():
     assert source_hashes == {name: digest((ROOT / name).read_bytes()) for name in source_names}, 'Production source changed during the test run; rerun for consistent evidence'
     assert report['fixture_sha256'] == digest(fixture.read_bytes()), 'Fixture changed during the test run'
     report['production_sources'] = source_hashes
+    if args.current_stage:
+        # Historical, reviewed and predecessor tokens intentionally differ.
+        # The frozen nine-profile lock admits only the already recorded exact
+        # transitions and candidate==predecessor. No source region is ignored.
+        from check_rf_stage_provenance import check
+        lock_path = ROOT / 'test/shared_input_parity/rf-stages-v1.json'
+        try:
+            count = check(report, json.loads(lock_path.read_text()))
+            report['current_stage'] = {'qualified_profiles': count,
+                'lock_sha256': digest(lock_path.read_bytes()),
+                'historical_literal_parity': all(item['token_identical'] for item in report['parity']),
+                'candidate_matches_locked_predecessor': True,
+                'behavioral_runs': len(report['tests'])}
+        except (KeyError, TypeError, ValueError) as error:
+            report['current_stage'] = {'failure': str(error)}
+            failures.append('Current RF stage provenance changed: '+str(error))
     (output / 'evidence.json').write_text(json.dumps(report, indent=2) + '\n')
     if failures:
         raise AssertionError('; '.join(failures))
-    print('Focused RF shared-input safety passed; evidence:', output / 'evidence.json')
+    print('Current RF stage and behavior qualified; historical literal verdict retained:' if args.current_stage else
+          'Focused RF shared-input safety passed; evidence:', output / 'evidence.json')
 
 
 if __name__ == '__main__':

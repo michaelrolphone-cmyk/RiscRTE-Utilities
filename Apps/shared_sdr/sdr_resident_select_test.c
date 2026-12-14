@@ -61,9 +61,21 @@ static bool getter(risc_resident_client_v1 *out){
  if(mode==6)out->reserved=1;
  if(mode==7)identity_lost=true;
  if(mode==8)native_custody_retained=true;
+ if(mode==9){
+  /* Actual Runtime exports these pointers for both roles. Each callback
+   * checks invocation authority; pointer presence is not host authority. */
+  out->register_shell=register_shell;out->run_foreground=run_foreground;
+  out->request_foreground_exit=request_exit;out->last_failure=last_failure;
+ }
  return true;
 }
+#ifdef SDR_REQUIRE_RESIDENT
+#include "sdr_resident_required.inc"
+#define CLEAN_REFUSAL false
+#else
 #include "sdr_resident_select.inc"
+#define CLEAN_REFUSAL true
+#endif
 static void reset(void){
  runtime=(risc_runtime_api_v1){.api_version=1,.struct_size=sizeof(runtime),.resident_shell=getter};
  native_custody_retained=sdr_resident_active=resident_ready=identity_lost=false;
@@ -71,16 +83,16 @@ static void reset(void){
 }
 int main(void){
  reset();runtime.struct_size=RISC_RUNTIME_RESIDENT_SHELL_V1_SIZE-1;
- assert(sdr_resident_select()&&!sdr_resident_active&&!calls);
- reset();runtime.resident_shell=NULL;assert(sdr_resident_select()&&!sdr_resident_active&&!calls);
- reset();mode=0;assert(sdr_resident_select()&&!sdr_resident_active&&calls==1&&!retains);
+ assert(sdr_resident_select()==CLEAN_REFUSAL&&!sdr_resident_active&&!calls);
+ reset();runtime.resident_shell=NULL;assert(sdr_resident_select()==CLEAN_REFUSAL&&!sdr_resident_active&&!calls);
+ reset();mode=0;assert(sdr_resident_select()==CLEAN_REFUSAL&&!sdr_resident_active&&calls==1&&!retains);
  for(mode=1;mode<=8;mode++){
   reset();assert(!sdr_resident_select()&&!sdr_resident_active);
   assert(native_custody_retained&&retains==1);
   assert(!sdr_resident_select()&&calls==1&&retains==1);
  }
  reset();mode=10;
- assert(sdr_resident_select()&&!sdr_resident_active&&!resident_ready&&calls==1&&!retains);
+ assert(sdr_resident_select()==CLEAN_REFUSAL&&!sdr_resident_active&&!resident_ready&&calls==1&&!retains);
  assert(!resident.invocation&&!resident.checkpoint);
  for(mode=11;mode<=23;mode++){
   reset();assert(!sdr_resident_select()&&!sdr_resident_active&&!resident_ready);
@@ -90,6 +102,8 @@ int main(void){
  }
  reset();mode=9;assert(sdr_resident_select()&&sdr_resident_active&&resident_ready);
  assert(resident.invocation==7&&resident.checkpoint==checkpoint&&!retains);
+ assert(resident.register_shell==register_shell&&resident.run_foreground==run_foreground);
+ assert(resident.request_foreground_exit==request_exit&&resident.last_failure==last_failure);
  reset();native_custody_retained=true;assert(!sdr_resident_select()&&!calls);
  reset();identity_lost=true;assert(!sdr_resident_select()&&!calls);
  puts("SDR resident selection: legacy, admission, malformed and retained cases PASS");

@@ -74,8 +74,8 @@ jobs:
                   raise SystemExit('Reviewed migration byte mismatch: ' + path)
               print('Verified archived evolution bytes:', path, entry['after_git_blob_sha1'])
           PY
-      - name: Shared-client lifecycle, distinct Home, storage scope and opt-out parity
-        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution
+      - name: Current shared-client lifecycle, Home and storage behavior with exact stage provenance
+        run: python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution --current-stage
       - name: Check immutable RF stage provenance (independent of legacy parity)
         if: always()
         run: python scripts/check_rf_stage_provenance.py build/rf-shared-input-safety/evidence.json test/shared_input_parity/rf-stages-v1.json
