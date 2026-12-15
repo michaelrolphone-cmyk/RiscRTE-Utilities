@@ -1,0 +1,17 @@
+Calculator observed result: 0
+Calculator observed result: 0
+actual Runtime Calculator 240x240 no-ui PASS inits=2 finis=2 actual-unloads=2 frames=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: Calculator presentation unavailable
+Runtime: RTE_APP phase=returned
+Calculator witness acquired=0 terminal=0 session=0 scene=(nil) components=(nil) lifecycle=(nil) text=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: Calculator presentation unavailable
+Runtime: RTE_APP phase=returned
+Calculator witness acquired=0 terminal=0 session=0 scene=(nil) components=(nil) lifecycle=(nil) text=0
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned

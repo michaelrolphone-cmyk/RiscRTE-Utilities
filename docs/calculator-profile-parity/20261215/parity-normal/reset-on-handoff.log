@@ -1,0 +1,1 @@
+reset-on-handoff: /workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/tests/calculator_profile_parity.c:79: fixture_same: Assertion `a->value == b->value && a->accumulator == b->accumulator' failed.

@@ -1,0 +1,242 @@
+{
+  "actual_runtime": {
+    "cases_per_mode": 7,
+    "normal": "passed",
+    "reports": [
+      "runtime-normal/results.json",
+      "runtime-sanitized/results.json"
+    ],
+    "sanitized": "passed in corrected explicit --sanitize execution",
+    "sanitized_translation_units": 19,
+    "sanitizer_flags_verified": [
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all"
+    ],
+    "scope": "Production Runtime, provider graph, ELF loading/unloading, scene provider and app; physical device boundaries are doubles. Two actual app unloads verified in each case.",
+    "source_basis": "Normal session run predates the final test-only source commit; corrected sanitizer run follows it. Every retained repository input hash matches the frozen source cohort."
+  },
+  "date": "2026-12-15",
+  "dependency_cohort": {
+    "Runtime": {
+      "commit": "13eca114cb58469cf6004fafc3da84fbd9d29beb",
+      "worktree_dirty": false
+    },
+    "System": {
+      "commit": "734f3171a743bbcefc90fb8d843981b77965bc12",
+      "worktree_dirty": false
+    },
+    "Utilities": {
+      "commit": "7aea093af2c799573ba4561a9d21943929863be3",
+      "worktree_dirty": false
+    }
+  },
+  "evidence_boundary": "No merge to main, deployment, firmware installation, physical-device acceptance or hosted CI result is asserted by these local receipts.",
+  "exact_copy_index": "retention-index.json",
+  "existing_scene_suite": {
+    "cases_per_mode": 27,
+    "logs": [
+      "scene-normal.log",
+      "scene-sanitized.log"
+    ],
+    "normal": "passed; freshly replayed to capture retained stdout",
+    "normal_replay_receipt": "scene-normal-replay.json",
+    "sanitized": "passed; exact existing session log retained, both binaries verified to import ASan and UBSan",
+    "sanitized_instrumentation": "scene-sanitized-instrumentation.json",
+    "scope": "Actual shared controller and semantic provider doubles; existing core oracle executed too. Repeating the oracle here does not create additional unique arithmetic vectors."
+  },
+  "hosted_ci": {
+    "new_coverage_wired_in": true,
+    "status": "not claimed by this local evidence packet",
+    "workflow": ".github/workflows/shared-scene-apps.yml"
+  },
+  "known_software_observation": {
+    "classification": "software behavior; separate from remaining device qualification",
+    "earlier_scope_review_closure": "observations/earlier-stronger-assertion-dependencies.json",
+    "earlier_scope_review_failure": "observations/earlier-stronger-focus-assertion.log",
+    "interpretation": "The earlier exploratory assertion demanded immediate rendered/logical focus equality after every action and failed. That assertion exceeds the recovered per-refresh contract. The final suite reports the observation and strictly checks rendered focus after both changed/restored refresh phases; it does not repair or hide the separate provider issue.",
+    "minimal_reproduction": "observations/noop-focus-repro.json",
+    "observations_per_mode": 44,
+    "owner": "RiscRTE-System-Apps Services/scene_host/host.c",
+    "status": "open, observed in the selected System provider",
+    "symptom": "A touch action leaving the visible document unchanged can change logical focus without repainting the highlight until the next render."
+  },
+  "local_result": "recovered regression coverage passed normally and with ASan/UBSan",
+  "native_target": {
+    "application_defines": [],
+    "architecture": "xtensa-esp32s3",
+    "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "elf": "target/calculator.elf",
+    "manifest": "target/calculator.json",
+    "production_inputs_unchanged": true,
+    "receipts": [
+      "target/packages.json",
+      "target/dependencies.json"
+    ],
+    "repeat_matches": true,
+    "scope": "Single canonical native ELF and byte-identical X4/T-Watch/Waveshare selections; no installation or physical execution.",
+    "selection_bytes_identical": true,
+    "selection_targets": [
+      "twatch",
+      "waveshare",
+      "x4"
+    ],
+    "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+    "size_bytes": 14000,
+    "status": "built, repeated and structurally validated"
+  },
+  "parity": {
+    "normal": {
+      "all_cases": 232,
+      "closure": "parity-normal/dependencies.json",
+      "cohorts": {
+        "additional_core_sequences": {
+          "cases": 104,
+          "state_preserving_layout_refreshes": 880,
+          "vectors": 13
+        },
+        "recovered": {
+          "cases": 128,
+          "state_preserving_layout_refreshes": 1176,
+          "vectors": 16
+        }
+      },
+      "core_oracle": {
+        "arithmetic_oracle_cases": 60000,
+        "divider_edge_pairs": 121,
+        "output": "calculator core: 60,000 arithmetic + 30,000 divider oracle cases and decimal/recovery sequences passed",
+        "random_divider_oracle_cases": 30000
+      },
+      "input_counts": {
+        "cancelled_gestures": 232,
+        "held_confirm_frames": 2056
+      },
+      "negative_controls": [
+        {
+          "detected": true,
+          "name": "wrong-key-dispatch",
+          "returncode": -6,
+          "scope": "temporary production-controller mutation; repository untouched",
+          "source_sha256": "55bc6a2ef4e708e815b0fda50d0ef43825bfcd15901afaf2bbc40fca6dba8596"
+        },
+        {
+          "detected": true,
+          "name": "reset-on-handoff",
+          "returncode": -6,
+          "scope": "temporary production-controller mutation; repository untouched",
+          "source_sha256": "b2ed2f37a1d483e6660293b392810909c3ddd8c2347dc87aacd861590ecf58cb"
+        }
+      ],
+      "paired_refresh_cycles": 2056,
+      "report": "parity-normal/results.json",
+      "status": "passed"
+    },
+    "sanitized": {
+      "all_cases": 232,
+      "closure": "parity-sanitized/dependencies.json",
+      "cohorts": {
+        "additional_core_sequences": {
+          "cases": 104,
+          "state_preserving_layout_refreshes": 880,
+          "vectors": 13
+        },
+        "recovered": {
+          "cases": 128,
+          "state_preserving_layout_refreshes": 1176,
+          "vectors": 16
+        }
+      },
+      "core_oracle": {
+        "arithmetic_oracle_cases": 60000,
+        "divider_edge_pairs": 121,
+        "output": "calculator core: 60,000 arithmetic + 30,000 divider oracle cases and decimal/recovery sequences passed",
+        "random_divider_oracle_cases": 30000
+      },
+      "input_counts": {
+        "cancelled_gestures": 232,
+        "held_confirm_frames": 2056
+      },
+      "negative_controls": [
+        {
+          "detected": true,
+          "name": "wrong-key-dispatch",
+          "returncode": -6,
+          "scope": "temporary production-controller mutation; repository untouched",
+          "source_sha256": "55bc6a2ef4e708e815b0fda50d0ef43825bfcd15901afaf2bbc40fca6dba8596"
+        },
+        {
+          "detected": true,
+          "name": "reset-on-handoff",
+          "returncode": -6,
+          "scope": "temporary production-controller mutation; repository untouched",
+          "source_sha256": "b2ed2f37a1d483e6660293b392810909c3ddd8c2347dc87aacd861590ecf58cb"
+        }
+      ],
+      "paired_refresh_cycles": 2056,
+      "report": "parity-sanitized/results.json",
+      "status": "passed"
+    }
+  },
+  "provenance_correction": {
+    "actual_original_mode": "normal: results.json sanitize=false and no -fsanitize flags in the compiler closure",
+    "corrected_command": [
+      "python3",
+      "scripts/test_calculator_runtime.py",
+      "--runtime",
+      "../Runtime",
+      "--system-apps",
+      "../System",
+      "--output",
+      "../evidence/runtime-asan-ubsan",
+      "--sanitize"
+    ],
+    "corrected_output_directory": "runtime-asan-ubsan",
+    "corrected_status": "passed: sanitize=true, seven cases, all 19 translation units instrumented",
+    "excluded_from_sanitizer_counts": true,
+    "excluded_receipts": "observations/excluded-runtime-repeat-normal/",
+    "original_output_directory": "runtime-sanitized",
+    "reason": "The initial command omitted --sanitize despite the output-directory name.",
+    "retention_rule": "Original receipts were not edited or relabeled as sanitizer evidence; corrected results are retained separately."
+  },
+  "remaining_device_qualification": {
+    "items": [
+      "Installed product and selected provider admission",
+      "Physical display timing, ghosting and orientation",
+      "Physical touch/button timing and held-input behavior",
+      "On-device resident-controls handoff and application lifecycle",
+      "Badge ABI/provider admission remains unknown without a receipt"
+    ],
+    "status": "not performed"
+  },
+  "schema": "riscrte.calculator-profile-parity-qualification/1",
+  "shared_builder_contract": {
+    "command": [
+      "python3",
+      "scripts/test_shared_scene_apps.py"
+    ],
+    "log": "shared-builder.log",
+    "source_sha256": "96b7a24cf5525dbf794052e331ad061f725f848e8aa34c8cf7c95a9bafb1ec49",
+    "status": "passed",
+    "tests": 16
+  },
+  "source_validation": "source-input-verification.json",
+  "tested_source": {
+    "branch": "collapse/utilities-recent-20261115",
+    "changed_paths": [
+      ".github/workflows/shared-scene-apps.yml",
+      "test/shared_calculator/profile_parity/scene_host.c",
+      "test/shared_calculator/profile_parity/scene_witness.h",
+      "tests/CALCULATOR_PROFILE_PARITY.md",
+      "tests/calculator_profile_parity.c",
+      "tests/test_calculator_profile_parity.py"
+    ],
+    "commit": "7aea093af2c799573ba4561a9d21943929863be3",
+    "merge_parents": [
+      "8b4693ca14b94dd4b24ebb601585f73fd5b7ea43",
+      "042be24c273f6c2b085016c6e184d2975f89e34a"
+    ],
+    "pull_request": 126,
+    "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+    "scope": "Frozen source commit before evidence-only documentation; both final parity runs report a clean checkout.",
+    "tree": "6a7910769f987d7bbd687e8f79e63535e89f66ae"
+  }
+}

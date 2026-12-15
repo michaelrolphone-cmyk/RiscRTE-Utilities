@@ -1,0 +1,1 @@
+parity: /workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/test/shared_calculator/profile_parity/scene_host.c:37: calculator_parity_observe: Assertion `!memcmp(&frame_model.navigation_path, &logical_model.navigation_path, sizeof(logical_model.navigation_path))' failed.
