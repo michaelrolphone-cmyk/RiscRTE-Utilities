@@ -3,7 +3,7 @@ on:
   push:
     branches: [work/viewer-shared-elf-20261102, collapse/utilities-recent-20261115]
   pull_request:
-    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'lib/CanvasApp/include/CanvasApp.h', 'test/canvas/viewer*', 'tests/test_viewer_input_recovery.py', 'scripts/*viewer*', 'docs/viewer-retained-inputs.json', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
+    paths: ['Apps/model_viewer*', 'lib/ViewerCanvas/**', 'lib/CanvasApp/include/CanvasApp.h', 'test/canvas/viewer*', 'tests/test_viewer_input_recovery.py', 'tests/test_viewer_boot_encoding.py', 'scripts/*viewer*', 'docs/viewer-retained-inputs.json', 'docs/VIEWER_SHARED_DELIVERY.md', '.github/workflows/shared-viewer.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -112,7 +112,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install pyelftools==0.32
       - name: Check original input recovery guards
-        run: python -m unittest discover -s tests -p test_viewer_input_recovery.py -v
+        run: |
+          python -m unittest discover -s tests -p test_viewer_input_recovery.py -v
+          python -m unittest discover -s tests -p test_viewer_boot_encoding.py -v
       - name: Recover exact original product inputs from the prior owning run
         env:
           GH_TOKEN: ${{ github.token }}

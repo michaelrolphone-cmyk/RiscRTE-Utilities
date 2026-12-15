@@ -16,6 +16,14 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def file_sha(p):
  with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def encode(v): return (json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+def boot_bytes(boot):
+ # Only remove insignificant JSON whitespace. Keep the canonical serializer
+ # for the human-readable evidence and full app/provider manifests.
+ wire=json.dumps(boot,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+ if encode(json.loads(wire))!=encode(boot):
+  raise ValueError('Boot serialization changed policy or value types')
+ return wire
+
 def safe(n):
  p=PurePosixPath(n)
  if not n or p.is_absolute() or '..' in p.parts or '\\' in n: raise ValueError('Unsafe path: '+n)
@@ -104,7 +112,9 @@ def run(inputs,tools,viewer,provider,output):
   if route:nextsd[route]=canonical
   after['viewer-canvas/driver.elf']=driver
   after['viewer-canvas/manifest.json']=encode(provider_manifest)
-  after['boot.json']=encode(nextboot)
+  after['boot.json']=boot_bytes(nextboot)
+  pretty_size=len(encode(nextboot))
+  print(f"{lane} boot.json {pretty_size} -> {len(after['boot.json'])} bytes, raw Viewer {len(canonical)} bytes",flush=True)
   for k,v in boot.items():
    if k not in ('drivers','app_capabilities') and nextboot[k]!=v:raise ValueError('Unrelated boot mutation')
   if nextboot['drivers'][:-1]!=boot['drivers']:raise ValueError('Existing provider mutation')
@@ -129,7 +139,7 @@ def run(inputs,tools,viewer,provider,output):
      zi=zipfile.ZipInfo(n,date_time=(1980,1,1,0,0,0));zi.compress_type=zipfile.ZIP_DEFLATED;z.writestr(zi,b)
    if unzip(d/'sd-apps.zip')!=nextsd:raise ValueError('SD readback differs')
   if locate(after,nextsd)[0]!=canonical:raise ValueError('Product Viewer bytes differ')
-  results[lane]={'original_sha256':sha(blob),'original_version':oldmanifest['version'],'viewer_sha256':sha(canonical),'viewer_bytes':len(canonical),'canvas_sha256':sha(driver),'changed_internal':sorted(changed),'changed_sd':[route] if route else [],'original_policy':row,'new_policy':nextrow,'provider_binding':binding,'provider_manifest':provider_manifest,'packing':packing,'unrelated_files_policies_namespaces_data_unchanged':True}
+  results[lane]={'original_sha256':sha(blob),'original_version':oldmanifest['version'],'viewer_sha256':sha(canonical),'viewer_bytes':len(canonical),'canvas_sha256':sha(driver),'changed_internal':sorted(changed),'changed_sd':[route] if route else [],'original_policy':row,'new_policy':nextrow,'provider_binding':binding,'provider_manifest':provider_manifest,'packing':packing,'boot_bytes':len(after['boot.json']),'boot_pretty_bytes':pretty_size,'unrelated_files_policies_namespaces_data_unchanged':True}
  receipt={'schema':1,'inputs':INPUTS,'tools':TOOLS,'canonical_sha256':sha(canonical),'canonical_bytes':len(canonical),'full_sidecar_identical':True,'store_rebuild_repeat_identical':True,'products':results,'target_instructions_executed':False,'hardware_tested':False}
  (output/'receipt.json').write_bytes(encode(receipt));print(json.dumps(receipt,indent=2),flush=True)
 if __name__=='__main__':
