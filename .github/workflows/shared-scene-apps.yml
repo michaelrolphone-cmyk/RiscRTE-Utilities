@@ -1,7 +1,7 @@
 name: Shared scene application delivery
 on:
   pull_request:
-    paths: ['Apps/*scene*', 'scripts/**', 'test/shared_calculator/**', 'test/shared_stopwatch/**', 'test/scene/**', 'utilities-manifest.json', '.github/workflows/shared-scene-apps.yml']
+    paths: ['Apps/*scene*', 'Apps/calculator_core.h', 'scripts/**', 'tests/*calculator*', 'test/shared_calculator/**', 'test/shared_stopwatch/**', 'test/scene/**', 'utilities-manifest.json', '.github/workflows/shared-scene-apps.yml']
   workflow_dispatch:
     inputs:
       system_revision:
@@ -64,6 +64,7 @@ jobs:
             python Utilities/scripts/test_stopwatch_scene.py --include stopwatch-runtime-$mode/sdk/include --output stopwatch-controller-$mode $san 2>&1 | tee evidence/stopwatch-controller-$mode.log
             python Utilities/scripts/test_stopwatch_provider.py --system-apps System --include stopwatch-runtime-$mode/sdk/include --output stopwatch-provider-$mode $san 2>&1 | tee evidence/stopwatch-provider-$mode.log
             python Utilities/scripts/test_calculator_scene.py --include runtime-$mode/sdk/include --output controller-$mode $san 2>&1 | tee evidence/controller-$mode.log
+            python Utilities/tests/test_calculator_profile_parity.py --runtime Runtime --system-apps System --output calculator-parity-$mode $san 2>&1 | tee evidence/calculator-parity-$mode.log
             python Utilities/scripts/test_current_scene_release.py --runtime Runtime --system-apps System --output alarms-runtime-$mode $san 2>&1 | tee evidence/alarms-runtime-$mode.log
             python Utilities/scripts/test_alarms_resident.py --include alarms-runtime-$mode/sdk/include --output alarms-resident-$mode $san 2>&1 | tee evidence/alarms-resident-$mode.log
             python Utilities/scripts/test_alarms_atomic_runtime.py --runtime WaveRuntime --system-apps System --output alarms-atomic-runtime-$mode $san 2>&1 | tee evidence/alarms-atomic-runtime-$mode.log
@@ -98,4 +99,7 @@ jobs:
             runtime-*/*/boot.json
             runtime-*/*/frame-first.raw
             runtime-*/*/frame-latest.raw
+            calculator-parity-*/results.json
+            calculator-parity-*/dependencies.json
+            calculator-parity-*/logs/
           retention-days: 30
