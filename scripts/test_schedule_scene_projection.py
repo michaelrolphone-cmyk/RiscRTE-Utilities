@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Generic policy projection guards, not device execution."""
-import copy,unittest
+import copy,json,unittest
+from pathlib import Path
 from project_schedule_scene import project
 class Projection(unittest.TestCase):
  def fixture(self,version=1):
   key='timer_cfg' if version==1 else 'timer_utc_cfg'
-  app={'type':'application','architecture':'xtensa-esp32s3','entry':'app_main','id':'countdown','file_name':'countdown.elf','requires':[],'optional':[{'capability':c,'api':1} for c in ('ui.scene','countdown.control','storage.app-data')]}
-  scheduler={'manifest':'scheduler.json','key_value':[{'key':key,'namespace':3,'access':'read-write'},{'key':'occurrence','namespace':4,'access':'read-write'}]}
+  app={'type':'application','architecture':'xtensa-esp32s3','entry':'app_main','id':'countdown','file_name':'countdown.elf','requires':[],'optional':[{'capability':c,'api':1} for c in ('ui.scene','countdown.control','storage.app-data','storage.key-value')]}
+  scheduler={'manifest':'scheduler.json','key_value':[{'key':key,'namespace':3,'access':'read'},{'key':'occurrence','namespace':4,'access':'read-write'}]}
   boot={'drivers':[scheduler,{'manifest':'scene.json'}],'app_capabilities':[{'manifest':'countdown.json','grants':[{'capability':'storage.key-value','api':1,'instance_id':3}],'image_source':{'path':'Apps/countdown/countdown.elf','volume_instance':12},'retained_metadata':True},{'manifest':'other.json','grants':[]}]}
   manifests={'countdown.json':dict(app,icon='old-icon'),'scheduler.json':{'provides':[{'capability':'alarm.service','api':version}]},'scene.json':{'provides':[{'capability':'ui.scene','api':1}]}}
   controls={k:{'type':'driver','driver_abi':2,'architecture':'xtensa-esp32s3','file_name':'driver.elf','id':'countdown-control-'+k,'provides':[{'capability':'countdown.control','api':1}],'requires':[{'capability':'storage.key-value.bound','api':1},{'capability':'alarm.service','api':v},{'capability':'rtc.clock' if v==1 else 'platform.realtime','api':2 if v==1 else 1}]} for k,v in [('raw',1),('utc',2)]}
@@ -16,6 +17,57 @@ class Projection(unittest.TestCase):
   for version in (1,2):
    a=self.fixture(version);original=copy.deepcopy(a);p=self.call(a)
    self.assertEqual(a,original);self.assertEqual(p['preserved_scheduler'],a[0]['drivers'][0]);self.assertEqual(p['app']['image_source'],a[0]['app_capabilities'][0]['image_source']);self.assertEqual(p['app']['manifest']['icon'],'old-icon');self.assertEqual(p['control']['driver']['key_value'][0]['namespace'],3)
+ def test_real_countdown_preserves_raw_and_utc_storage_across_routes(self):
+  repo=Path(__file__).resolve().parents[1]
+  for version,mode,key in [(1,'raw','timer_cfg'),(2,'utc','timer_utc_cfg')]:
+   for volume in (None,12,9):
+    with self.subTest(clock=mode,volume=volume):
+     args=self.fixture(version)
+     args[2]=json.loads((repo/'Apps/countdown_scene.json').read_text())
+     args[3][mode]=json.loads((repo/'Services/countdown_control'/(mode+'.json')).read_text())
+     policy=args[0]['app_capabilities'][0]
+     if volume is None:del policy['image_source']
+     else:policy['image_source']['volume_instance']=volume
+     if volume==9:policy['catalog_authority']=True
+     policy['grants'].extend([
+      {'capability':'storage.key-value','api':1,'instance_id':1},
+      {'capability':'storage.key-value.atomic','api':1,'instance_id':3},
+      {'capability':'storage.shared-data','api':1,'instance_id':11,'file':'retained.dat'}])
+     saved=copy.deepcopy(policy['grants'])
+     policy['grants'].append({'capability':'display.output','api':1,'instance_id':5})
+     before=copy.deepcopy(args)
+     result=self.call(args)
+     self.assertEqual(before,args)
+     projected=result['boot']['app_capabilities'][0]
+     self.assertEqual(projected['grants'][3:],saved)
+     self.assertEqual([g['capability'] for g in projected['grants'][:3]],
+                      ['ui.scene','countdown.control','storage.app-data'])
+     self.assertEqual(projected.get('image_source'),policy.get('image_source'))
+     self.assertEqual(projected.get('catalog_authority'),policy.get('catalog_authority'))
+     self.assertEqual(result['control']['driver']['key_value'],
+                      [{'key':key,'namespace':3,'access':'read-write'}])
+     self.assertEqual(result['control']['manifest']['id'],'countdown-control-'+mode)
+     projected['grants'][3]['instance_id']=42
+     self.assertEqual(before,args)
+ def test_missing_preservation_declaration(self):
+  a=self.fixture();a[2]['optional'].pop()
+  with self.assertRaisesRegex(ValueError,'key-value contract'):self.call(a)
+ def test_existing_writer_requires_review(self):
+  a=self.fixture();a[0]['drivers'][0]['key_value'][0]['access']='read-write'
+  with self.assertRaisesRegex(ValueError,'writer'):self.call(a)
+ def test_duplicate_and_malformed_authority(self):
+  for change in ('duplicate','boolean','wrong-api','wrong-owner','undeclared'):
+   a=self.fixture();grants=a[0]['app_capabilities'][0]['grants']
+   if change=='duplicate':grants.append(dict(grants[0]))
+   if change=='boolean':grants[0]['api']=True
+   if change=='wrong-api':grants[0]['api']=2
+   if change=='wrong-owner':a[1]['countdown.json']['id']=a[2]['id']='unrelated'
+   if change=='undeclared':grants.append(dict(grants[0],capability='storage.key-value.atomic'))
+   with self.assertRaises(ValueError):self.call(a)
+ def test_stale_allocation_inventory(self):
+  a=self.fixture()
+  a[0]['app_capabilities'][1]['grants']=[{'capability':'storage.app-data','api':1,'instance_id':66}]
+  with self.assertRaisesRegex(ValueError,'already in use'):self.call(a)
  def test_invalid_namespace(self):
   for n in (0,-1,True,3,65,0x80000000):
    a=self.fixture();a[4]=n

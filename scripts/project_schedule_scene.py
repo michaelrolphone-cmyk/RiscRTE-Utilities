@@ -29,6 +29,8 @@ def project(boot, manifests, app_manifest, control_manifests, namespace, used_na
     old=manifests[app_path]
     for key in ('type','architecture','entry','id','file_name'):
         if old.get(key)!=app_manifest.get(key):raise ValueError('Application execution identity differs')
+    if old.get('id') != app_id or app_manifest.get('file_name') != app_id+'.elf':
+        raise ValueError('Schedule application path and identity differ')
     if any(g.get('capability')=='storage.app-data' for g in oldrow['grants']):
         raise ValueError('Existing draft namespace must be reconciled, not reallocated')
     def offered(row,cap):return [v for v in manifests[row['manifest']].get('provides',[]) if v.get('capability')==cap]
@@ -46,7 +48,11 @@ def project(boot, manifests, app_manifest, control_manifests, namespace, used_na
     if required['api']!=version:raise ValueError('Control/scheduler API mismatch')
     key=config_keys[mode]
     binding=one(scheduler.get('key_value',[]),lambda row:row['key']==key,'Existing schedule config')
-    if not any(g.get('capability')=='storage.key-value' and g.get('instance_id')==binding['namespace'] for g in oldrow['grants']):
+    if type(binding.get('namespace')) is not int or not 1 <= binding['namespace'] <= 0x7fffffff:
+        raise ValueError('Invalid schedule namespace')
+    if not any(g.get('capability')=='storage.key-value' and type(g.get('api')) is int and g['api']==1
+               and type(g.get('instance_id')) is int and g['instance_id']==binding['namespace']
+               for g in oldrow['grants']):
         raise ValueError('New control would access previously unauthorized data')
     if control_path in manifests or any(offered(row,control_capability) for row in boot['drivers']):
         raise ValueError('Existing control needs explicit reconciliation')
@@ -56,6 +62,33 @@ def project(boot, manifests, app_manifest, control_manifests, namespace, used_na
     grants=[{'capability':'ui.scene','api':1,'instance_id':scene.get('instance_id',0)},
             {'capability':control_capability,'api':1,'instance_id':0},
             {'capability':'storage.app-data','api':1,'instance_id':namespace}]
+    # Retain persistent grants independently of direct UI capabilities.
+    # A new control provider cannot inherit its consumer's private authority.
+    # Alarms has a separate preference-store transition. Only select this
+    # preservation path for a manifest that declares direct KV access.
+    direct = any(d['capability']=='storage.key-value'
+                 for field in ('requires','optional') for d in app_manifest.get(field,[]))
+    if app_id=='countdown' and not direct:
+        raise ValueError('Countdown must retain its declared key-value contract')
+    if direct:
+        for prior in oldrow['grants']:
+            if prior['capability'] not in ('storage.key-value','storage.key-value.atomic',
+                                          'storage.shared-data','storage.preferences'):
+                continue
+            if type(prior.get('api')) is not int or type(prior.get('instance_id')) is not int:
+                raise ValueError('Malformed persistent grant')
+            if prior in grants:
+                raise ValueError('Duplicate persistent grant')
+            grants.append(copy.deepcopy(prior))
+        for other in boot['app_capabilities']:
+            if any(g['capability']=='storage.app-data' and g.get('instance_id')==namespace
+                   for g in other['grants']):
+                raise ValueError('Private draft namespace already in use')
+        for driver in boot['drivers']:
+            for item in driver.get('key_value',[]):
+                if (item.get('key')==key and item.get('namespace')==binding['namespace']
+                        and item.get('access')!='read'):
+                    raise ValueError('Existing schedule key writer requires reconciliation')
     selected={(g['capability'],g['api']) for g in grants}
     required={(d['capability'],d['api']) for d in app_manifest.get('requires',[])}
     declared=required|{(d['capability'],d['api']) for d in app_manifest.get('optional',[])}
