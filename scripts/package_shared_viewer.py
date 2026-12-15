@@ -2,8 +2,6 @@
 """Shared Viewer product reconstruction preserving unrelated bytes and authority."""
 import argparse, hashlib, io, json, sys, zipfile
 from pathlib import Path, PurePosixPath
-from elftools.elf.elffile import ELFFile
-from elftools.elf.relocation import RelocationSection
 INPUTS = {
  'watch.zip':'3a5aadb0eeb5c4b37640d606978162b5c0484893aada661baca4ca39a12d66f2',
  'wave.zip':'aae8665d9240bd49dbdae89f250525ccea6cabc44215133248ee1a2c7b19d1d6',
@@ -35,6 +33,8 @@ def unzip(source):
   for n in names: safe(n)
   return {n:z.read(n) for n in names if not n.endswith('/')}
 def loaded(data):
+ from elftools.elf.elffile import ELFFile
+ from elftools.elf.relocation import RelocationSection
  e=ELFFile(io.BytesIO(data))
  if e.elfclass!=32 or not e.little_endian or e['e_machine']!='EM_XTENSA' or e['e_type']!='ET_DYN': raise ValueError('Not an Xtensa module')
  names=[s.name for s in e.iter_sections()]
