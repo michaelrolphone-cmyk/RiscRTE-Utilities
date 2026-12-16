@@ -53,6 +53,7 @@ def inventory(root=ROOT):
             raise ValueError('Shared apps cannot carry device compiler profiles')
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', row['id']) or row['id'] in ids or row['file_name'] in files or row['file_name']=='build.elf' or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*\.elf', row['file_name']):
             raise ValueError('Duplicate or unsafe shared app identity')
+        selection_manifests(manifest, row.get('selection_optional'))
         ids.add(row['id']); files.add(row['file_name'])
         for source in row['sources']:
             local_path(root, source)
@@ -81,7 +82,32 @@ def stage_capability_headers(rows, system, include):
             if not dest.exists():
                 shutil.copyfile(source, dest)
 
-def distribute(package, manifest, output):
+def selection_manifests(manifest, profiles=None):
+    """Overlay declarations, never identity, binary contents or compiler inputs."""
+    if profiles is None:
+        return dict.fromkeys(TARGETS, manifest)
+    if not isinstance(profiles, dict) or set(profiles) != set(TARGETS):
+        raise ValueError('Capability projections must name every selection exactly once')
+    result = {}
+    existing = manifest.get('requires', []) + manifest.get('optional', [])
+    for target, optional in profiles.items():
+        if not isinstance(optional, list) or not optional:
+            raise ValueError('Empty or malformed selection declarations')
+        seen = {item['capability'] for item in existing}
+        for item in optional:
+            if (not isinstance(item, dict) or set(item) != {'capability', 'api'}
+                or not isinstance(item['capability'], str)
+                or not re.fullmatch(r'[a-z][a-z0-9.-]*', item['capability'])
+                or type(item['api']) is not int or not 1 <= item['api'] <= 65535):
+                raise ValueError('Malformed selection declaration')
+            if item['capability'] in seen:
+                raise ValueError('Selection repeats a capability')
+            seen.add(item['capability'])
+        result[target] = {**manifest, 'optional': manifest.get('optional', []) + optional}
+    return result
+
+
+def distribute(package, manifest, output, profiles=None):
     """Copy the single compiled module; validate complete content at each destination."""
     original = package/manifest['file_name']
     sidecar = package/original.with_suffix('.json').name
@@ -89,11 +115,15 @@ def distribute(package, manifest, output):
         raise ValueError('Built manifest differs from selected app manifest')
     expected = digest(original)
     result = {}
-    for target in TARGETS:
+    for target, selected in selection_manifests(manifest, profiles).items():
         dest = output/'selections'/target/manifest['id']
         dest.mkdir(parents=True, exist_ok=False)
         shutil.copyfile(original, dest/original.name)
-        shutil.copyfile(package/original.with_suffix('.json').name, dest/original.with_suffix('.json').name)
+        target_sidecar = dest/sidecar.name
+        if profiles is None:
+            shutil.copyfile(sidecar, target_sidecar)
+        else:
+            target_sidecar.write_text(json.dumps(selected, indent=2, sort_keys=True)+'\n')
         actual = digest(dest/original.name)
         if actual != expected or (dest/original.name).read_bytes() != original.read_bytes():
             raise ValueError('Shared ELF bytes changed during selection')
@@ -159,7 +189,7 @@ def run(runtime, system, output, selected_app=None):
                 built['reproducibility'] = {'sha256': repeated['sha256'], 'size_bytes': repeated['size_bytes'], 'matches': True}
                 if digest(package/manifest['file_name']) != built['sha256']:
                     raise ValueError('Builder receipt differs from actual ELF')
-                built['selections'] = distribute(package, manifest, output)
+                built['selections'] = distribute(package, manifest, output, row.get('selection_optional'))
                 if any(value['sha256'] != built['sha256'] for value in built['selections'].values()):
                     raise ValueError('Selection differs from build receipt')
                 results.append(built)

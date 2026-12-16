@@ -42,4 +42,46 @@ class SharedApps(unittest.TestCase):
   out=self.root/'out';result=distribute(package,self.manifest,out)
   self.assertEqual(set(result),{'x4','twatch','waveshare'});self.assertEqual(len({v['sha256'] for v in result.values()}),1)
   for value in result.values():self.assertEqual((out/value['path']).read_bytes(),(package/'app.elf').read_bytes())
+class SelectionManifests(unittest.TestCase):
+    def test_countdown_declarations_and_identical_bytes(self):
+        import build_shared_scene_apps as build
+        import json
+        import tempfile
+        from pathlib import Path
+        row = next(row for row in build.inventory() if row['id'] == 'countdown')
+        manifest = json.loads((build.ROOT/row['manifest_path']).read_text())
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch)
+            image = output/manifest['file_name']
+            image.write_bytes(b'one ELF for all deployments')
+            image.with_suffix('.json').write_text(json.dumps(manifest))
+            result = build.distribute(output, manifest, output, row['selection_optional'])
+            self.assertEqual(len({x['sha256'] for x in result.values()}), 1)
+            for target, selected in result.items():
+                path = output/selected['path']
+                self.assertEqual(path.read_bytes(), image.read_bytes())
+                actual = json.loads(path.with_suffix('.json').read_text())
+                extra = {(d['capability'], d['api']) for d in actual['optional']
+                         if d not in manifest['optional']}
+                expected = ({('alarm.service', 2), ('runtime.realtime', 1)}
+                            if target == 'x4' else {('alarm.service', 1), ('rtc.clock', 2)})
+                self.assertEqual(extra, expected)
+                self.assertEqual({k:v for k,v in actual.items() if k != 'optional'},
+                                 {k:v for k,v in manifest.items() if k != 'optional'})
+
+    def test_rejects_incomplete_duplicate_or_malformed_projection(self):
+        import build_shared_scene_apps as build
+        manifest = {'optional': [{'capability': 'ui.scene', 'api': 1}]}
+        valid = [{'capability': 'alarm.service', 'api': 1}]
+        for invalid in ([], valid + valid, [{'capability': 'ui.scene', 'api': 2}],
+                        [{'capability': 'rtc.clock', 'api': True}],
+                        [{'capability': 'rtc.clock', 'api': 2, 'instance_id': 8}]):
+            selections = dict.fromkeys(build.TARGETS, valid)
+            selections['x4'] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                build.selection_manifests(manifest, selections)
+        with self.assertRaises(ValueError):
+            build.selection_manifests(manifest, {'x4': valid})
+
+
 if __name__=='__main__':unittest.main()

@@ -1,7 +1,7 @@
 name: Shared Countdown qualification
 on:
   pull_request:
-    paths: ['Apps/countdown_scene.*', 'Services/countdown_control/**', 'lib/Alarm/include/CountdownControlV1.h', 'scripts/*countdown*', 'scripts/project_schedule_scene.py', 'scripts/test_schedule_scene_projection.py', 'test/shared_countdown/**', 'test/scene/countdown*', 'utilities-manifest.json', '.github/workflows/countdown-scene.yml']
+    paths: ['Apps/countdown*', 'Apps/CountdownApp*.h', 'scripts/build_shared_scene_apps.py', 'scripts/test_shared_scene_apps.py', 'Services/countdown_control/**', 'lib/Alarm/include/CountdownControlV1.h', 'scripts/*countdown*', 'scripts/project_schedule_scene.py', 'scripts/test_schedule_scene_projection.py', 'test/shared_countdown/**', 'test/scene/countdown*', 'utilities-manifest.json', '.github/workflows/countdown-scene.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
           set -euo pipefail
           mkdir evidence
           for source in Utilities Runtime System; do printf '%s %s\n' "$source" "$(git -C "$source" rev-parse HEAD)"; done | tee evidence/source-heads.txt
+          python Utilities/scripts/test_shared_scene_apps.py 2>&1 | tee evidence/selection.log
           python Utilities/scripts/test_schedule_scene_projection.py 2>&1 | tee evidence/projection.log
           for mode in normal sanitized; do
             san=""; if [ "$mode" = sanitized ]; then san="--sanitize"; fi

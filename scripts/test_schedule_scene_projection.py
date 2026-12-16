@@ -2,7 +2,8 @@
 """Generic policy projection guards, not device execution."""
 import copy,json,unittest
 from pathlib import Path
-from project_schedule_scene import project
+from project_schedule_scene import project, project_app_owned
+from build_shared_scene_apps import inventory, selection_manifests
 class Projection(unittest.TestCase):
  def fixture(self,version=1):
   key='timer_cfg' if version==1 else 'timer_utc_cfg'
@@ -19,36 +20,49 @@ class Projection(unittest.TestCase):
    self.assertEqual(a,original);self.assertEqual(p['preserved_scheduler'],a[0]['drivers'][0]);self.assertEqual(p['app']['image_source'],a[0]['app_capabilities'][0]['image_source']);self.assertEqual(p['app']['manifest']['icon'],'old-icon');self.assertEqual(p['control']['driver']['key_value'][0]['namespace'],3)
  def test_real_countdown_preserves_raw_and_utc_storage_across_routes(self):
   repo=Path(__file__).resolve().parents[1]
-  for version,mode,key in [(1,'raw','timer_cfg'),(2,'utc','timer_utc_cfg')]:
+  item=next(row for row in inventory() if row['id']=='countdown')
+  profiles=selection_manifests(json.loads((repo/item['manifest_path']).read_text()),item['selection_optional'])
+  for version,mode,target in [(1,'raw','twatch'),(1,'raw','waveshare'),(2,'utc','x4')]:
    for volume in (None,12,9):
-    with self.subTest(clock=mode,volume=volume):
-     args=self.fixture(version)
-     args[2]=json.loads((repo/'Apps/countdown_scene.json').read_text())
-     args[3][mode]=json.loads((repo/'Services/countdown_control'/(mode+'.json')).read_text())
-     policy=args[0]['app_capabilities'][0]
-     if volume is None:del policy['image_source']
-     else:policy['image_source']['volume_instance']=volume
-     if volume==9:policy['catalog_authority']=True
+    with self.subTest(clock=mode,target=target,volume=volume):
+     boot,manifests,_,_,namespace,used=self.fixture(version)
+     policy=boot['app_capabilities'][0]
+     if volume is None: del policy['image_source']
+     else: policy['image_source']['volume_instance']=volume
+     if volume==9: policy['catalog_authority']=True
+     clock='rtc.clock' if version==1 else 'runtime.realtime'
+     clock_api=2 if version==1 else 1
+     clock_id=8 if version==1 else 0
+     if version==1:
+      boot['drivers'].append({'manifest':'clock.json','instance_id':clock_id})
+      manifests['clock.json']={'provides':[{'capability':clock,'api':clock_api}]}
      policy['grants'].extend([
       {'capability':'storage.key-value','api':1,'instance_id':1},
       {'capability':'storage.key-value.atomic','api':1,'instance_id':3},
-      {'capability':'storage.shared-data','api':1,'instance_id':11,'file':'retained.dat'}])
+      {'capability':'storage.shared-data','api':1,'instance_id':11,'file':'retained.dat'},
+      {'capability':'alarm.service','api':version,'instance_id':0},
+      {'capability':clock,'api':clock_api,'instance_id':clock_id}])
      saved=copy.deepcopy(policy['grants'])
      policy['grants'].append({'capability':'display.output','api':1,'instance_id':5})
-     before=copy.deepcopy(args)
-     result=self.call(args)
-     self.assertEqual(before,args)
+     before=copy.deepcopy(boot)
+     keys={'raw':'timer_cfg','utc':'timer_utc_cfg'}
+     result=project_app_owned(boot,manifests,profiles[target],namespace,used,config_keys=keys)
+     self.assertEqual(before,boot)
+     self.assertEqual(result['boot']['drivers'],boot['drivers'])
+     self.assertEqual(result['clock_binding'],mode)
+     self.assertEqual(result['preserved_scheduler'],boot['drivers'][0])
      projected=result['boot']['app_capabilities'][0]
-     self.assertEqual(projected['grants'][3:],saved)
-     self.assertEqual([g['capability'] for g in projected['grants'][:3]],
-                      ['ui.scene','countdown.control','storage.app-data'])
+     self.assertEqual(projected['grants'][2:],saved)
+     self.assertEqual([g['capability'] for g in projected['grants'][:2]],['ui.scene','storage.app-data'])
      self.assertEqual(projected.get('image_source'),policy.get('image_source'))
      self.assertEqual(projected.get('catalog_authority'),policy.get('catalog_authority'))
-     self.assertEqual(result['control']['driver']['key_value'],
-                      [{'key':key,'namespace':3,'access':'read-write'}])
-     self.assertEqual(result['control']['manifest']['id'],'countdown-control-'+mode)
-     projected['grants'][3]['instance_id']=42
-     self.assertEqual(before,args)
+     self.assertEqual(result['app'].get('sd_manifest'),'Apps/countdown/manifest.json' if volume else None)
+     for kind in ('storage.key-value','alarm.service',clock):
+      rejected=copy.deepcopy(boot)
+      r=rejected['app_capabilities'][0]
+      r['grants']=[g for g in r['grants'] if g['capability']!=kind]
+      with self.assertRaises(ValueError):
+       project_app_owned(rejected,manifests,profiles[target],namespace,used,config_keys=keys)
  def test_missing_preservation_declaration(self):
   a=self.fixture();a[2]['optional'].pop()
   with self.assertRaisesRegex(ValueError,'key-value contract'):self.call(a)

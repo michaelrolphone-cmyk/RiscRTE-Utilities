@@ -17,7 +17,10 @@ def link_replace(source, destination):
     return destination
 
 def run(runtime: Path, system: Path, output: Path, sanitize: bool, headless_only: bool = False, scheduler_source: Path | None = None) -> None:
-    tracked = [ROOT/'Apps/countdown_scene.c', ROOT/'Services/countdown_control/control.c',
+    countdown_sources = [ROOT/'Apps/countdown_scene.c', ROOT/'Apps/countdown_raw_core.c',
+                         ROOT/'Apps/countdown_utc_core.c', *time_sources(system)]
+    tracked = [*(Path(x) for x in countdown_sources if Path(x).is_file()), ROOT/'Apps/CountdownAppControl.h', ROOT/'Apps/CountdownAppStore.h',
+               ROOT/'Services/countdown_control/control.c',
                ROOT/'Services/alarm_service/service.c', Path(__file__)]
     for directory in (ROOT/'lib/Alarm',ROOT/'test/shared_countdown',runtime/'src',
                       runtime/'lib/ArduinoJson/src',runtime/'include',runtime/'test/drivers/stubs',
@@ -50,7 +53,7 @@ def run(runtime: Path, system: Path, output: Path, sanitize: bool, headless_only
                         *map(str, sources), '-o', str(destination)], check=True)
     common = output/'common'
     common.mkdir(exist_ok=True)
-    build(common/'countdown.elf', [ROOT/'Apps/countdown_scene.c', ROOT/'test/shared_countdown/hooks.c'])
+    build(common/'countdown.elf', [*countdown_sources, ROOT/'test/shared_countdown/hooks.c'])
     build(common/'scene-host.elf', [system/'Services/scene_host/host.c'])
     for index,(name,capability,api) in enumerate((('display','display.output',1),('touch','input.touch.raw',1),('navigation','input.navigation',1))):
         build(common/(name+'.elf'),[ROOT/'test/shared_countdown/provider.c'],[f'-DPROVIDER_INDEX={index}',f'-DPROVIDER_ID="{name}"',f'-DPROVIDER_CAP="{capability}"',f'-DPROVIDER_API={api}'])

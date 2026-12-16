@@ -7,6 +7,7 @@
 #include "RiscSceneStateV1.h"
 #include "RiscAppDataV1.h"
 #include "CountdownControlV1.h"
+#include "CountdownAppControl.h"
 #include <limits.h>
 #include <stdio.h>
 #include <string.h>
@@ -38,7 +39,8 @@ static bool configure_scene(void);
 static bool handoff(uint32_t reason);
 static const countdown_control_api_v1 *control;
 static const risc_app_data_v1 *storage;
-static risc_runtime_capability_v1 grants[3];
+static risc_runtime_capability_v1 grants[5];
+static countdown_app_control_v1 owned_control;
 static unsigned acquired;
 static uint64_t session,last_event;
 static bool terminal,recovery,storage_known,storage_present,force_read,command_not_attempted,explicit_refresh;
@@ -308,22 +310,32 @@ static bool handle_event(const risc_scene_event_v1 *e){
     }
     return false;
 }
+static bool acquire_named(const char *name,uint32_t version,uint64_t id){
+    if(acquired>=sizeof(grants)/sizeof(grants[0]))return false;
+    grants[acquired]=(risc_runtime_capability_v1){.struct_size=sizeof(grants[acquired])};
+    bool ok=runtime->acquire(name,version,id,&grants[acquired]);
+    if(!context_alive()||!ok)return false;
+    ++acquired;return true;
+}
 static bool open_dependencies(void){
-    const char *names[]={RISC_SCENE_CAPABILITY,COUNTDOWN_CONTROL_CAPABILITY,RISC_APP_DATA_CAPABILITY};
-    for(unsigned i=0;i<3;i++){
-        grants[i]=(risc_runtime_capability_v1){.struct_size=sizeof(grants[i])};
-        /* Zero selects the sole explicitly authorized service/namespace. */
-        bool ok=runtime->acquire(names[i],1,0,&grants[i]);
-        if(!context_alive()||!ok)return false;
-        ++acquired;
-    }
-    scene=grants[0].api;control=grants[1].api;storage=grants[2].api;
-    return scene&&scene->api_version==1&&scene->struct_size>=sizeof(*scene)&&scene->open&&scene->update&&scene->next&&scene->navigate&&scene->snapshot&&scene->close&&
-        control&&control->api_version==1&&control->struct_size>=sizeof(*control)&&control->read&&control->step&&control->prepare&&control->apply&&control->dismiss&&
-        storage&&storage->api_version==1&&storage->struct_size>=sizeof(*storage)&&storage->stat&&storage->read&&storage->replace;
+    if(!acquire_named(RISC_SCENE_CAPABILITY,1,0)||
+       !acquire_named(RISC_APP_DATA_CAPABILITY,1,0)||
+       !acquire_named("storage.key-value",1,3))return false;
+    bool utc=acquire_named("alarm.service",2,0);
+    if(!context_alive()||(!utc&&!acquire_named("alarm.service",1,0)))return false;
+    if(!acquire_named(utc?"runtime.realtime":"rtc.clock",utc?1u:2u,utc?0u:8u))return false;
+    scene=grants[0].api;storage=grants[1].api;
+    if(!scene||scene->api_version!=1||scene->struct_size<sizeof(*scene)||!scene->open||
+       !scene->update||!scene->next||!scene->navigate||!scene->snapshot||!scene->close||
+       !storage||storage->api_version!=1||storage->struct_size<sizeof(*storage)||
+       !storage->stat||!storage->read||!storage->replace)return false;
+    control=countdown_app_control_open(&owned_control,utc,grants[2].api,grants[4].api,grants[3].api);
+    return control&&control->api_version==1&&control->struct_size>=sizeof(*control)&&
+       control->read&&control->step&&control->prepare&&control->apply&&control->dismiss;
 }
 static void close_dependencies(void){
-    if(terminal)return;
+    if(terminal||!context_alive())return;
+    if(!countdown_app_control_close(&owned_control)){retain();return;}
     while(acquired){bool ok=runtime->release(&grants[--acquired]);if(!context_alive())return;if(!ok){retain();return;}}
 }
 static bool close_scene(void){

@@ -30,7 +30,34 @@ static unsigned preparations,applies,dismissals;static int32_t apply_rc;static u
 static int32_t prepare_status(void*c,uint32_t a,uint32_t b,uint32_t d,countdown_control_command_v1*o){(void)c;preparations++;prepared_op=a;prepared_value=b;prepared_expected=d;*o=(countdown_control_command_v1){.struct_size=sizeof(*o)};for(unsigned i=0;i<sizeof(o->bytes);i++)o->bytes[i]=(uint8_t)(i+a);return 0;}
 static int32_t apply_status(void*c,const countdown_control_command_v1*q){(void)c;assert(state.pending&&present&&writes);applies++;applied_command=*q;if(apply_replaces)replaced=true;return apply_rc;}
 static int32_t dismiss_status(void*c,const countdown_control_occurrence_v1*q){(void)c;assert(q->generation);dismissals++;return 0;}
-static bool acquire_api(const char*n,uint32_t v,uint64_t id,risc_runtime_capability_v1*g){assert(v==1&&id==0);g->slot=1;g->generation=1;g->api=!strcmp(n,RISC_SCENE_CAPABILITY)?(void*)&ui:!strcmp(n,COUNTDOWN_CONTROL_CAPABILITY)?(void*)&service:(void*)&data_api;return true;}
+static bool native_clock;
+static int32_t owner_get(void*c,const char*k,void*b,uint32_t n,uint32_t*out){(void)c;(void)k;(void)b;(void)n;*out=0;return RISC_KEY_VALUE_NOT_FOUND;}
+static int32_t owner_put(void*c,const char*k,const void*b,uint32_t n){(void)c;(void)k;(void)b;(void)n;return RISC_KEY_VALUE_OK;}
+static const risc_key_value_v1 owner_store={1,sizeof(owner_store),NULL,owner_get,owner_put};
+static bool core_start(const risc_provider_dependency_v1*d,size_t n){
+    assert(n==3 && !strcmp(d[0].capability_id,RISC_BOUND_KEY_VALUE_CAPABILITY));
+    assert(d[1].api_version==(native_clock?2u:1u) && d[1].api==&service);
+    assert(!strcmp(d[2].capability_id,native_clock?"platform.realtime":"rtc.clock"));
+    assert(d[2].api_version==(native_clock?1u:2u));return true;
+}
+static bool core_quiesce(void){return true;}
+static void core_stop(void){}
+static const risc_driver_v2 core={2,sizeof(core),"scene fixture",COUNTDOWN_CONTROL_CAPABILITY,1,&service,core_start,core_stop,core_quiesce};
+const risc_driver_v2 *countdown_app_raw_engine(uint32_t abi){assert(abi==2&&!native_clock);return &core;}
+const risc_driver_v2 *countdown_app_utc_engine(uint32_t abi){assert(abi==2&&native_clock);return &core;}
+static bool acquire_api(const char*n,uint32_t v,uint64_t id,risc_runtime_capability_v1*g){
+    g->slot=1;g->generation=1;
+    if(!strcmp(n,RISC_SCENE_CAPABILITY)){assert(v==1&&id==0);g->api=&ui;}
+    else if(!strcmp(n,RISC_APP_DATA_CAPABILITY)){assert(v==1&&id==0);g->api=&data_api;}
+    else if(!strcmp(n,"storage.key-value")){assert(v==1&&id==3);g->api=&owner_store;}
+    else if(!strcmp(n,"alarm.service")){
+        assert(id==0&&(v==1||v==2));if(v==2&&!native_clock)return false;
+        assert(v==(native_clock?2u:1u));g->api=&service;
+    }else if(!strcmp(n,"runtime.realtime")){assert(native_clock&&v==1&&id==0);g->api=&service;}
+    else if(!strcmp(n,"rtc.clock")){assert(!native_clock&&v==2&&id==8);g->api=&service;}
+    else {assert(!"unexpected grant");return false;}
+    return true;
+}
 static bool release_api(risc_runtime_capability_v1*g){releases++;*g=(risc_runtime_capability_v1){.struct_size=sizeof(*g)};return true;}
 static bool replaced_bad_bind(risc_resident_client_v1*c){replaced=true;other=rt;c->api_version=0;return true;}
 static void setup(void){
@@ -61,7 +88,8 @@ int main(void){
  CASE(recovery=true;present=true;length=17;memset(bytes,0x5a,length);assert(!handoff(RISC_RESIDENT_CHECKPOINT_CONTROLS)&&!writes&&recovery&&length==17);for(unsigned i=0;i<length;i++)assert(bytes[i]==0x5a));
  CASE(state.pending=1;state.pending_result=COUNTDOWN_CONTROL_UNCERTAIN;memset(state.command.bytes,0xa7,sizeof(state.command.bytes));assert(!handoff(RISC_RESIDENT_CHECKPOINT_CONTROLS));uint8_t payload[PAYLOAD_SIZE];size_t n=0;risc_scene_navigation_v1 nav;assert(risc_scene_state_decode(bytes,length,CHECKPOINT_SCHEMA,&nav,payload,sizeof(payload),&n));assert(risc_scene_get32(payload+12)==1);for(unsigned i=24;i<PAYLOAD_SIZE;i++)assert(payload[i]==0xa7);fresh_model();assert(load_checkpoint()&&state.pending&&state.pending_result==COUNTDOWN_CONTROL_UNCERTAIN);for(unsigned i=0;i<sizeof(state.command.bytes);i++)assert(state.command.bytes[i]==0xa7));
  CASE(write_fail=true;ready_route(OVERVIEW);event(0,0,0,RISC_SCENE_SUSPEND_EVENT);assert(configures==1&&!closes&&writes==1&&session==7));
- CASE(app_main();assert(loop_polls==4&&updates==1&&releases==3&&closes==1&&writes==1));
+ CASE(app_main();assert(loop_polls==4&&updates==1&&releases==5&&closes==1&&writes==1));
+ CASE(native_clock=true;app_main();assert(loop_polls==4&&updates==1&&releases==5&&closes==1&&writes==1);native_clock=false);
  CASE(rt.resident_shell=replaced_bad_bind;app_main();assert(terminal&&!retains&&!opens&&!writes&&!releases));
  CASE(fresh_model();assert(state.duration_seconds==300&&!state.duration_dirty&&!state.pending));
  CASE(status.duration_seconds=600;status.remaining_seconds=42;status.flags=COUNTDOWN_CONTROL_ENABLED|COUNTDOWN_CONTROL_CLOCK_VALID;state.duration_dirty=0;declare();assert(!strcmp(getnode(1)->text,"00:00:42"));state.duration_dirty=1;state.duration_seconds=359999;declare();assert(!strcmp(getnode(1)->text,"99:59:59")&&!preparations&&!applies);status.flags&=~COUNTDOWN_CONTROL_CLOCK_VALID;state.duration_dirty=0;declare();assert(!strcmp(getnode(1)->text,"99:59:59")));

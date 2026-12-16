@@ -437,14 +437,54 @@
       "version": "0.2.3",
       "file_name": "countdown.elf",
       "runtime_profile": "shared-scene-v1",
+      "selection_optional": {
+        "x4": [
+          {
+            "capability": "alarm.service",
+            "api": 2
+          },
+          {
+            "capability": "runtime.realtime",
+            "api": 1
+          }
+        ],
+        "twatch": [
+          {
+            "capability": "alarm.service",
+            "api": 1
+          },
+          {
+            "capability": "rtc.clock",
+            "api": 2
+          }
+        ],
+        "waveshare": [
+          {
+            "capability": "alarm.service",
+            "api": 1
+          },
+          {
+            "capability": "rtc.clock",
+            "api": 2
+          }
+        ]
+      },
       "manifest_path": "Apps/countdown_scene.json",
       "sources": [
-        "Apps/countdown_scene.c"
+        "Apps/countdown_scene.c",
+        "Apps/countdown_raw_core.c",
+        "Apps/countdown_utc_core.c"
       ],
       "exports": [
         "app_main",
         "risc_resident_app_descriptor_v1"
-      ]
+      ],
+      "system_sources": [
+        "lib/PortableApps/src/PortableTimeZone.c",
+        "lib/PortableApps/src/PortableTimeZoneCatalog.c",
+        "lib/PortableApps/src/PortableTimeZonePreference.c"
+      ],
+      "compiler_support": true
     },
     {
       "id": "battery",

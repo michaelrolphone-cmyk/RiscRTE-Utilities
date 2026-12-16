@@ -13,10 +13,6 @@
     },
     {
       "api": 1,
-      "capability": "countdown.control"
-    },
-    {
-      "api": 1,
       "capability": "storage.app-data"
     },
     {
