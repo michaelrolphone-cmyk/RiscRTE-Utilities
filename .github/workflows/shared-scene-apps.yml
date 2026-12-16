@@ -69,12 +69,20 @@ jobs:
             python Utilities/scripts/test_alarms_resident.py --include alarms-runtime-$mode/sdk/include --output alarms-resident-$mode $san 2>&1 | tee evidence/alarms-resident-$mode.log
             python Utilities/scripts/test_alarms_atomic_runtime.py --runtime WaveRuntime --system-apps System --output alarms-atomic-runtime-$mode $san 2>&1 | tee evidence/alarms-atomic-runtime-$mode.log
           done
+      # Keep the host regression pins unchanged; this builder supports linked archives.
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: ${{ inputs.system_revision || '47721f8a8b643633c9facefac71490aeb4d4b524' }}
+          path: SystemTarget
+          persist-credentials: false
       - name: Target ELF and identical device selections
         run: |
           set -euo pipefail
+          git -C SystemTarget rev-parse HEAD | tee evidence/target-system-head.txt
           bash Utilities/scripts/install_badge_catalog_toolchain.sh "$RUNNER_TEMP/shared-toolchain" 2>&1 | tee evidence/compiler.log
           export NATIVE_APP_CC="$RUNNER_TEMP/shared-toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc"
-          python Utilities/scripts/build_shared_scene_apps.py --runtime Runtime --system-apps System --app calculator --app stopwatch --app alarms --app countdown --app battery --output target-apps 2>&1 | tee evidence/target-apps.log
+          python Utilities/scripts/build_shared_scene_apps.py --runtime Runtime --system-apps SystemTarget --app calculator --app stopwatch --app alarms --app countdown --app battery --output target-apps 2>&1 | tee evidence/target-apps.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

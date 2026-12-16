@@ -42,12 +42,20 @@ jobs:
             python Utilities/scripts/test_countdown_runtime.py --runtime Runtime --system-apps System --output countdown-runtime-$mode $san 2>&1 | tee evidence/runtime-$mode.log
             python Utilities/scripts/test_countdown_scene.py --include countdown-runtime-$mode/sdk/include --output scene-$mode $san 2>&1 | tee evidence/scene-$mode.log
           done
+      # Keep the host regression pins unchanged; this builder supports linked archives.
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 47721f8a8b643633c9facefac71490aeb4d4b524
+          path: SystemTarget
+          persist-credentials: false
       - name: Canonical target modules and reproducibility
         run: |
           set -euo pipefail
+          git -C SystemTarget rev-parse HEAD | tee evidence/target-system-head.txt
           bash Utilities/scripts/install_badge_catalog_toolchain.sh "$RUNNER_TEMP/shared-toolchain" 2>&1 | tee evidence/compiler.log
           export NATIVE_APP_CC="$RUNNER_TEMP/shared-toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc"
-          python Utilities/scripts/build_shared_scene_apps.py --runtime Runtime --system-apps System --app calculator --app stopwatch --app alarms --app countdown --app battery --output target-apps 2>&1 | tee evidence/target-apps.log
+          python Utilities/scripts/build_shared_scene_apps.py --runtime Runtime --system-apps SystemTarget --app calculator --app stopwatch --app alarms --app countdown --app battery --output target-apps 2>&1 | tee evidence/target-apps.log
           python Utilities/scripts/build_countdown_control.py --runtime Runtime --system-apps System --output target-controls 2>&1 | tee evidence/target-controls.log
       - uses: actions/upload-artifact@v4
         if: always()
