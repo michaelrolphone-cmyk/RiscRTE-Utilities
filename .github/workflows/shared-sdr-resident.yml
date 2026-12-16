@@ -5,6 +5,8 @@ on:
       - 'Apps/waterfall.c'
       - 'Apps/rf_*.inc'
       - 'Apps/rf_*.h'
+      - 'Apps/context_fingerprint_app.inc'
+      - 'Services/contexts/**'
       - 'Apps/shared_sdr/**'
       - 'test/native_apps/rf_*'
       - 'test/native_apps/sdr_optional_custody_test.c'
@@ -63,6 +65,12 @@ jobs:
           ref: 6e82fdcaec0b73ed700d2104cfb4d94f011c19d4
           path: .dependencies/Watch
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-Drivers
+          ref: aac1cb342696e96345d4546e2c69023834c6c8d4
+          path: .dependencies/ContextsDrivers
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -92,6 +100,13 @@ jobs:
           python scripts/test_resident_sdr_canvas.py
           --shared build/resident-waterfall/native/first
           --canvas-system .dependencies/CanvasSystem --output build/resident-waterfall/host
+      - name: Full Contexts startup, checkpoint and retained cleanup
+        run: >-
+          python scripts/test_resident_sdr_contexts_startup.py
+          --shared build/resident-waterfall/native/first
+          --system-apps .dependencies/InstalledSystem
+          --driver-sdk .dependencies/ContextsDrivers/sdk/driver
+          --watch .dependencies/Watch --output build/resident-waterfall/contexts
       - name: Actual Runtime dispatch and policy contracts
         run: |
           set -euo pipefail
@@ -115,5 +130,7 @@ jobs:
             build/resident-waterfall/host/*.log
             build/resident-waterfall/host/*/run.log
             build/resident-waterfall/host/*/actions.txt
+            build/resident-waterfall/contexts/evidence.json
+            build/resident-waterfall/contexts/*.log
             build/resident-waterfall/runtime/
           if-no-files-found: error

@@ -1,3 +1,6 @@
+#if defined(PORTABLE_RF_SHARED_CANVAS) && defined(PORTABLE_NATIVE_CUSTODY_FENCE)
+#include "PortableNativeCustody.h"
+#endif
 /* Shared by the watch and paper RF app and by the audio Spectrogram. The
  * fourth app-data file keeps temporal profiles independent of legacy records. */
 #include "../lib/ContextFingerprint/include/ContextFingerprintStore.h"
@@ -140,7 +143,13 @@ static void cfa_restore(void){
     if(!portable_fingerprint_clock(runtime,&cfa_utc)){event_files.retained=true;return;}
     cfa_learning_kind=cfa_learning_samples=0;cfa_learning_saved=false;cfa_manual_name[0]=0;cfa_filter_load();
 #ifdef PORTABLE_CONTEXTS_CLIENT
-    if(!portable_contexts_models_save()){cfa_failed=true;notify("SHARED MODELS / RETRY SAVE");return;}
+    if(!portable_contexts_models_save()){
+        cfa_failed=true;
+#if defined(PORTABLE_RF_SHARED_CANVAS) && defined(PORTABLE_NATIVE_CUSTODY_FENCE)
+        if(portable_adapter_retained()){event_files.retained=true;return;}
+#endif
+        notify("SHARED MODELS / RETRY SAVE");return;
+    }
 #endif
     cfa_begin();cfa_load();
 }
