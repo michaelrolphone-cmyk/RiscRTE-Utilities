@@ -293,7 +293,18 @@ static void freq_text(unsigned hz,char out[20]){snprintf(out,20,"%u.%03u MHz",hz
 static void short_freq(unsigned hz,char out[20]){snprintf(out,20,"%u.%u",hz/1000000u,(hz%1000000u)/100000u);}
 
 static bool optional_contact(void){return app->struct_size>=offsetof(t5_app_api_v1,touch_contact)+sizeof(app->touch_contact)&&app->touch_contact;}
-static void notify(const char *s){toast_message=s;toast_until=app->millis()+4200u;dirty=urgent_draw=true;}
+#if defined(PORTABLE_RF_SHARED_CANVAS) && defined(PORTABLE_NATIVE_CUSTODY_FENCE)
+#include "PortableNativeCustody.h"
+#endif
+static void notify(const char *s){
+#if defined(PORTABLE_RF_SHARED_CANVAS) && defined(PORTABLE_NATIVE_CUSTODY_FENCE)
+ if(portable_adapter_retained()){
+  if(rf_bulk)event_files.retained=true;
+  return;
+ }
+#endif
+ toast_message=s;toast_until=app->millis()+4200u;dirty=urgent_draw=true;
+}
 
 static bool acquire_storage(void);
 static void set_page(unsigned next);
