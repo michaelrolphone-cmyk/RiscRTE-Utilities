@@ -25,16 +25,21 @@ def run(runtime,system,output,sanitize=False):
  call([cxx,*san,'-std=c++17','-O0' if sanitize else '-O1','-Wall','-Wextra','-Werror','-Wno-missing-field-initializers','-rdynamic','-I'+str(include),*['-I'+str(runtime/p) for p in ('src','lib/ArduinoJson/src','test/drivers/stubs','test')],*[str(runtime/'src'/p) for p in sources],str(fixture/'runtime_test.cpp'),str(output/'hardware.o'),'-ldl','-o',str(executable)])
  env=dict(os.environ);env.setdefault('ASAN_OPTIONS','detect_leaks=0');results=[]
  app_hash=hashlib.sha256((common/'calculator.elf').read_bytes()).hexdigest()
- for name,width,height,fmt in (('paper',800,480,1),('watch',240,240,5),('amoled',410,502,5)):
+ for name,width,height,fmt in (('paper',800,480,1),('watch',240,240,5),('amoled',410,502,5),('badge-round',466,466,5)):
+  metrics_env={k:v for k,v in env.items() if k!='ALARM_SCENE_SAFE_INSET'}
+  if name=='badge-round':
+   # Round-display fixture only: 69 px is a conservative square inset,
+   # not a measurement of the physical Badge panel or touch calibration.
+   metrics_env['ALARM_SCENE_SAFE_INSET']='69'
   stage=output/name;shutil.copytree(common,stage)
   build(stage/'scene-presentation-profile.elf',[system/'Services/scene_profile/profile.c'],['-DSCENE_PROFILE_PAPER=1'] if fmt==1 else [])
   for mode in (('demand','retained-providers','no-ui') if name=='watch' else ('demand','retained-providers')):
    target=output/(name+'-'+mode);shutil.copytree(stage,target)
    assert hashlib.sha256((target/'calculator.elf').read_bytes()).hexdigest()==app_hash
-   result=subprocess.run([str(executable),str(target),str(width),str(height),str(fmt),mode],env=env,text=True,capture_output=True)
+   result=subprocess.run([str(executable),str(target),str(width),str(height),str(fmt),mode],env=metrics_env,text=True,capture_output=True)
    (target/'runtime.log').write_text(result.stdout+result.stderr);print(result.stdout,end='');print(result.stderr,end='')
    result.check_returncode();assert 'actual Runtime Calculator' in result.stdout and 'actual-unloads=2' in result.stdout
-   results.append({'profile':name,'width':width,'height':height,'format':fmt,'activation':mode,'app_sha256':app_hash,'passed':True})
+   results.append({'profile':name,'width':width,'height':height,'format':fmt,'activation':mode,'round_fixture_inset_px':69 if name=='badge-round' else None,'app_sha256':app_hash,'passed':True})
  (output/'results.json').write_text(json.dumps({'cases':results,'scope':'host Runtime, ELF loader, real scene provider and app; physical doubles','sanitize':sanitize,'hardware':'not tested'},indent=2)+'\n')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
