@@ -126,8 +126,54 @@ def run(command, folder, name, timeout=240):
                           stderr=subprocess.STDOUT, timeout=timeout)
     (folder/(name+'.log')).write_text(proc.stdout)
     if proc.returncode:
+        # Keep exact output in the artifact and a bounded copy in the job log.
+        # repr makes embedded control characters inert in hosted CI.
+        print(f'{folder.name}/{name} (exit {proc.returncode}):', file=sys.stderr, flush=True)
+        for line in proc.stdout[-12000:].splitlines():
+            print('  | '+repr(line), file=sys.stderr, flush=True)
         raise RuntimeError(name+' failed ('+str(proc.returncode)+'); see '+str(folder/(name+'.log')))
     return proc.stdout
+
+
+_LEGACY_LD_ABORT = frozenset((
+    'collect2: fatal error: ld terminated with signal 6 [Aborted], core dumped',
+    'compilation terminated.',
+    'double free or corruption (out)',
+))
+
+
+def retained_link(command, dest, elf, retry_legacy_abort=False):
+    """Recover only the measured legacy ld host crash, not a failed target check."""
+    name = 'retained-recipe-build'
+    limit = 3 if retry_legacy_abort else 1
+    attempts = []
+    for index in range(1, limit + 1):
+        # Never consume the initial probe or a failed attempt as the final ELF.
+        elf.unlink(missing_ok=True)
+        label = f'{name}-attempt-{index}'
+        proc = subprocess.run(command, text=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, timeout=240)
+        raw = proc.stdout
+        (dest/(label+'.log')).write_text(raw)
+        (dest/(name+'.log')).write_text(raw)
+        write_json(dest/(name+'-command.json'), list(map(str, command)))
+        lines = raw.strip().splitlines()
+        abort = proc.returncode == 1 and len(lines) == 3 and set(lines) == _LEGACY_LD_ABORT
+        record = {'attempt': index, 'exit_code': proc.returncode,
+                  'legacy_linker_abort': abort, 'log': label+'.log',
+                  'log_sha256': sha((dest/(label+'.log')).read_bytes())}
+        attempts.append(record)
+        write_json(dest/'link-attempts.json', {'command': list(map(str, command)),
+                                              'attempts': attempts})
+        print(f'{dest.name}/{label}: exit {proc.returncode}; legacy ld abort={abort}', flush=True)
+        if proc.returncode == 0:
+            if not elf.is_file():
+                raise RuntimeError('Retained link exited cleanly without a fresh ELF')
+            return
+        for line in raw[-12000:].splitlines():
+            print('  | '+repr(line), file=sys.stderr, flush=True)
+        if not abort or index == limit:
+            raise RuntimeError(name+' failed ('+str(proc.returncode)+'); see '+str(dest/(label+'.log')))
 
 
 def main(args):
@@ -265,6 +311,7 @@ def main(args):
          str(roots['runtime']/'lib/elf_loader/src/esp_elf_validate.c'),
          str(baseline/'test/native_apps/validate_test.c'),'-o',str(validator)],out,'build-validator')
     records = []
+    exact_legacy = None
     consumed_current = set()
     for mode in ['baseline','legacy']+(['native'] if args.native_ui else []):
         dest = out/mode;dest.mkdir()
@@ -291,7 +338,7 @@ def main(args):
         helpers = []
         command = [cc,*compile_flags,*prep,*map(str,sources),
                    '-Wl,--version-script='+str(mapping),'-lgcc','-o',str(elf)]
-        run(command,dest,'retained-recipe-build')
+        retained_link(command, dest, elf, args.retry_legacy_linker_abort)
         write_json(dest/'command.json',command)
         listing = run([readelf,'--dyn-syms','--wide',str(elf)],dest,'dynamic-symbols')
         imports,exports = symbols(listing)
@@ -340,7 +387,15 @@ def main(args):
                         'source_sha256':closure,'command_sha256':sha((dest/'command.json').read_bytes()),
                         'structural_loader_admission':'passed','target_instructions_executed':False})
         print(mode+': target ELF, imports, exports and pinned Runtime loader admission passed',flush=True)
-    exact_legacy = (out/'baseline/audio_spectrum.elf').read_bytes()==(out/'legacy/audio_spectrum.elf').read_bytes()
+        if mode == 'legacy':
+            baseline_bytes = (out/'baseline/audio_spectrum.elf').read_bytes()
+            exact_legacy = baseline_bytes == data
+            write_json(out/'legacy-binary-parity.json', {
+                'utilities_commit': source_commit, 'pinned_baseline': BASE,
+                'baseline_elf_sha256': sha(baseline_bytes), 'legacy_elf_sha256': sha(data),
+                'byte_equal': exact_legacy,
+            })
+            print(f'Selector-off binary parity (independent of native): {exact_legacy}', flush=True)
     retained = None
     if args.retained_archive:
         archive = args.retained_archive.resolve()
@@ -397,6 +452,8 @@ if __name__=='__main__':
     p.add_argument('--output-dir',type=Path,required=True)
     p.add_argument('--retained-archive',type=Path)
     p.add_argument('--native-ui',action='store_true')
+    p.add_argument('--retry-legacy-linker-abort', action='store_true',
+                   help='Retain up to three identical links for the exact known host ld abort only')
     p.add_argument('--native-manifest',type=Path,help='Optional separate versioned native manifest; never writes release inputs')
     a=p.parse_args()
     try:

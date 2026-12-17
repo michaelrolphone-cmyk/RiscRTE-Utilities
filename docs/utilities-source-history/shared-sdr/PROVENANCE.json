@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "source_pr": 123,
+  "source_head": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+  "source_base": "6b2047500905f8f45087cb49989103a926fc5c63",
+  "replacement_parent": "418fc63d77cb906b437dbdd42e030fd72b80d1f3",
+  "scope": "Dormant exact historical source only. No selected SDR, Spectrum, Contexts or Waterfall behavior changed by this archival commit.",
+  "files": [
+    {
+      "path": ".github/workflows/native-spectrum.yml",
+      "sha": "854e5affe914841d3e5710bc62063768cbb8f965",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/.github/workflows/native-spectrum.yml"
+    },
+    {
+      "path": ".github/workflows/rf-shared-input.yml",
+      "sha": "fc8552b0ce4de98be776f056d601c3b4d0962464",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/.github/workflows/rf-shared-input.yml"
+    },
+    {
+      "path": ".github/workflows/shared-sdr.yml",
+      "sha": "4a59189dd4dd16f21ac22b470b97df5435fc21d8",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/.github/workflows/shared-sdr.yml"
+    },
+    {
+      "path": ".github/workflows/watch-spectrum-shared-input.yml",
+      "sha": "b28580a1942ec6b68f7aa9faffbf45238e45c595",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/.github/workflows/watch-spectrum-shared-input.yml"
+    },
+    {
+      "path": "Apps/context_fingerprint_app.inc",
+      "sha": "1872c35cb6c4a536756f2f8ffe09f5805b8d2314",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/context_fingerprint_app.inc"
+    },
+    {
+      "path": "Apps/context_signal_library.inc",
+      "sha": "9d3c0a6beecfb3eaa9c74493d369c18277bc6d9e",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/context_signal_library.inc"
+    },
+    {
+      "path": "Apps/rf_application.inc",
+      "sha": "6c7dfc05722f179a360237c52044ec1efc12da47",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/rf_application.inc"
+    },
+    {
+      "path": "Apps/rf_controls.inc",
+      "sha": "f7c78917a60cc122484049d8f1fedb04585c7b71",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/rf_controls.inc"
+    },
+    {
+      "path": "Apps/rf_signature_app.inc",
+      "sha": "25c23a29dac597798f685b7dd884c12b86f2471f",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/rf_signature_app.inc"
+    },
+    {
+      "path": "Apps/rf_temporal_app.inc",
+      "sha": "0732a47661fb85167abb22654e352cf6023c7cd7",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/rf_temporal_app.inc"
+    },
+    {
+      "path": "Apps/shared_sdr/AlarmServiceFacadeV2.h",
+      "sha": "c022b6494b26b14fb6fa8750b39f7ab188823da7",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/AlarmServiceFacadeV2.h"
+    },
+    {
+      "path": "Apps/shared_sdr/PortableAlarmClient.h",
+      "sha": "ebf6bf2c18caf663d74c9b3218abc5c96a92d373",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/PortableAlarmClient.h"
+    },
+    {
+      "path": "Apps/shared_sdr/PortableAlarmTerminalClient.h",
+      "sha": "ed760da53d6f109040534f0c93ddbedccc5fbe41",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/PortableAlarmTerminalClient.h"
+    },
+    {
+      "path": "Apps/shared_sdr/lifecycle_recipe.json",
+      "sha": "52f90af75ef6b6133ab95ae8f1987eeb30753726",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/lifecycle_recipe.json"
+    },
+    {
+      "path": "Apps/shared_sdr/materialize_adapter.py",
+      "sha": "2113cd931af1820dfc0f307fed90de1a0fd87f9c",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/materialize_adapter.py"
+    },
+    {
+      "path": "Apps/shared_sdr/materialize_lifecycle.py",
+      "sha": "3ac50d1fdab2067c1f8c595dec4eb6ff1141e9d6",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/materialize_lifecycle.py"
+    },
+    {
+      "path": "Apps/shared_sdr/materialize_sleep.py",
+      "sha": "1bb09a09c2fdb8bad890782a91d0260b9cf10deb",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/materialize_sleep.py"
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas.h",
+      "sha": "85405a64fee13f8562abbd0a1f2fa14ec95c65b7",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/rf_capability_canvas.h"
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_adapter.inc",
+      "sha": "6a4660d2686d128ad94a6c388625f48c55b41904",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/rf_capability_canvas_adapter.inc"
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_adapter_test.c",
+      "sha": "81dcf452c7364763447431a7e35fe9278dcb48f3",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/rf_capability_canvas_adapter_test.c"
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_test.c",
+      "sha": "df15ef6ee1cd2a57136aec4f5a07743e82c3b59b",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/rf_capability_canvas_test.c"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_alarm_facade_test.c",
+      "sha": "64632b8451607a42a1e96874a195bf9b51672a4b",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/sdr_alarm_facade_test.c"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_controls_dispatch.inc",
+      "sha": "ad6a5b7b0ae7ffa3a2e88f85462a1489797c804a",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/sdr_controls_dispatch.inc"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_controls_dispatch_test.c",
+      "sha": "443b20c53dadc5f9d7f67ac9f8d9e912acc1d4d9",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/sdr_controls_dispatch_test.c"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_optional_acquire.h",
+      "sha": "5906c8ba925b7abfc687ddbb431b4d5a0f5a26c7",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/sdr_optional_acquire.h"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_resident_select.inc",
+      "sha": "1ce0b8d8d3f07fa47ce2f739ce86f9f7cd5a6900",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/sdr_resident_select.inc"
+    },
+    {
+      "path": "Apps/shared_sdr/sdr_resident_select_test.c",
+      "sha": "b7fa6a7dca6a38c70ee6577e36170b1a534a6b9d",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/shared_sdr/sdr_resident_select_test.c"
+    },
+    {
+      "path": "Apps/shared_sdr/shared_sdr_catalog_probe.h",
+      "sha": "d276b04e8f1d7e2ab29cd00336efb4cf1cdc82fe",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/shared_sdr_catalog_probe.h"
+    },
+    {
+      "path": "Apps/shared_sdr/shared_sdr_elf_admission.cpp",
+      "sha": "923d4281c94ee7cebec487853b3c628de94dadf2",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/shared_sdr_elf_admission.cpp"
+    },
+    {
+      "path": "Apps/shared_sdr/sleep_recipe.json",
+      "sha": "6a0571df5fd3683e3cade3a3b6995541ea036e1d",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/sleep_recipe.json"
+    },
+    {
+      "path": "Apps/shared_sdr/waterfall.json",
+      "sha": "1504d51cd2aee2961da371b9b68ff459a9ade847",
+      "mode": "100644",
+      "placement": "Apps/shared_sdr/waterfall.json"
+    },
+    {
+      "path": "Apps/waterfall.json",
+      "sha": "f80ad02875e9ecd65dec946b7fcc4c74173c655c",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/Apps/waterfall.json"
+    },
+    {
+      "path": "docs/WATERFALL_STARTUP_STORAGE.md",
+      "sha": "88efc42a72e2ca4e10350dbfaa8088ca42178e89",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/docs/WATERFALL_STARTUP_STORAGE.md"
+    },
+    {
+      "path": "docs/rf-native-canvas.md",
+      "sha": "6b8bfc3b11924fcc6932e392d1ba16322169da62",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/docs/rf-native-canvas.md"
+    },
+    {
+      "path": "docs/rf-native-qualification.json",
+      "sha": "1ce5edae9a59926b066ed0ba4d4af2abe65bcabb",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/docs/rf-native-qualification.json"
+    },
+    {
+      "path": "docs/shared-sdr/baseline.json",
+      "sha": "9d97070c656f2f543eace2f2deba1ef65376d144",
+      "mode": "100644",
+      "placement": "docs/shared-sdr/baseline.json"
+    },
+    {
+      "path": "docs/shared-sdr/host-canvas-qualification.md",
+      "sha": "4f7d019600aa50d6252c66e81cd35baf8e1c4580",
+      "mode": "100644",
+      "placement": "docs/shared-sdr/host-canvas-qualification.md"
+    },
+    {
+      "path": "docs/shared-sdr/product-qualification.md",
+      "sha": "4cd7958efe95ec28b6ac4f6c1d07dd82a0a61e62",
+      "mode": "100644",
+      "placement": "docs/shared-sdr/product-qualification.md"
+    },
+    {
+      "path": "scripts/assemble_shared_sdr_products.py",
+      "sha": "f2e550bf8c2bc7f5703a9f0323270e89796c5f9a",
+      "mode": "100644",
+      "placement": "scripts/assemble_shared_sdr_products.py"
+    },
+    {
+      "path": "scripts/build_native_spectrum_qualification.py",
+      "sha": "5ef6f0ccf5f8876dbcc580b2777d6e3586eb2222",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/build_native_spectrum_qualification.py"
+    },
+    {
+      "path": "scripts/build_shared_sdr.py",
+      "sha": "cfb3f04897c931c30ffe573c451187a97226b4de",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/build_shared_sdr.py"
+    },
+    {
+      "path": "scripts/inspect_shared_sdr_baseline.py",
+      "sha": "b3c6e1619c09dd17045cdc937ad5dc832f1df425",
+      "mode": "100644",
+      "placement": "scripts/inspect_shared_sdr_baseline.py"
+    },
+    {
+      "path": "scripts/native_spectrum_target_reference.py",
+      "sha": "c9b4f72c03227d5957c31baa51042ecf7ad8fd93",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/native_spectrum_target_reference.py"
+    },
+    {
+      "path": "scripts/prepare_native_spectrum_release.py",
+      "sha": "7ff8cc88305553ec7ad508b0145403185c01b92d",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/prepare_native_spectrum_release.py"
+    },
+    {
+      "path": "scripts/qualify_shared_sdr_products.py",
+      "sha": "fefb634b249f9ba215f05918dd232c0a5407b85f",
+      "mode": "100644",
+      "placement": "scripts/qualify_shared_sdr_products.py"
+    },
+    {
+      "path": "scripts/shared_input_parity_reference.py",
+      "sha": "d994a92595bb136c51709f37bdec32fcfbff599e",
+      "mode": "100644",
+      "placement": "scripts/shared_input_parity_reference.py"
+    },
+    {
+      "path": "scripts/shared_sdr_products.py",
+      "sha": "9b3c4e31945e816f234e8f5a4b353ae17b9e3d33",
+      "mode": "100644",
+      "placement": "scripts/shared_sdr_products.py"
+    },
+    {
+      "path": "scripts/test_rf_application.py",
+      "sha": "310857e61026e9c1092c1029ab0e9ab1fed9dc53",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_application.py"
+    },
+    {
+      "path": "scripts/test_rf_deployed_startup.py",
+      "sha": "00d5fa39e037c83b153fc52eb31f76276d5d7b89",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_deployed_startup.py"
+    },
+    {
+      "path": "scripts/test_rf_legacy_canvas.py",
+      "sha": "481b95eaac6543e459b8dc1b2bcac807d9363cea",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_legacy_canvas.py"
+    },
+    {
+      "path": "scripts/test_rf_native_canvas.py",
+      "sha": "a9a2cafa832cf7a7754484b7575ddce02de4281e",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_native_canvas.py"
+    },
+    {
+      "path": "scripts/test_rf_shared_input.py",
+      "sha": "10cf225a156b47fc687c31e78564207e77f601b6",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_shared_input.py"
+    },
+    {
+      "path": "scripts/test_rf_shared_input_safety.py",
+      "sha": "0e83f926f0b5bc1a58bb24aa15cbe8f218d2f1f6",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_rf_shared_input_safety.py"
+    },
+    {
+      "path": "scripts/test_shared_sdr_canvas.py",
+      "sha": "a5b659c376641f26f7a67134266a7a828147fcf1",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_shared_sdr_canvas.py"
+    },
+    {
+      "path": "scripts/test_shared_sdr_products.py",
+      "sha": "895295de150509cb0addec55123ca7eed3c45e6c",
+      "mode": "100644",
+      "placement": "scripts/test_shared_sdr_products.py"
+    },
+    {
+      "path": "scripts/test_spectrum_native_contract.py",
+      "sha": "03ab5a97ca2ba3a91d91e9bfb79088ad5c3d00f3",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_spectrum_native_contract.py"
+    },
+    {
+      "path": "scripts/test_spectrum_shared_input_safety.py",
+      "sha": "78034cf7811193b405d8422808c5b1b9279a20e5",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/scripts/test_spectrum_shared_input_safety.py"
+    },
+    {
+      "path": "test/native_apps/audio_spectrum_test.c",
+      "sha": "32f6e6e7d4251917f496dea40297c8215a8acc74",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/audio_spectrum_test.c"
+    },
+    {
+      "path": "test/native_apps/rf_deployed_startup_adapter.c",
+      "sha": "0b2d2d8c93363a9ce2e455668af5b40be449c495",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_deployed_startup_adapter.c"
+    },
+    {
+      "path": "test/native_apps/rf_deployed_startup_service.c",
+      "sha": "4888e1e8e961723696bc350eef8f7214efcf51e5",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_deployed_startup_service.c"
+    },
+    {
+      "path": "test/native_apps/rf_deployed_startup_test.c",
+      "sha": "4bf6a447b489ace22dc4c9296684c2e3a9354d22",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_deployed_startup_test.c"
+    },
+    {
+      "path": "test/native_apps/rf_renderer_test.c",
+      "sha": "26d1f3820cd56f8072095144f6f1c0f5ec7bb363",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_renderer_test.c"
+    },
+    {
+      "path": "test/native_apps/rf_shared_canvas_declarations.inc",
+      "sha": "f7d04f4845ab73507d3266c48846f51acd31d28b",
+      "mode": "100644",
+      "placement": "test/native_apps/rf_shared_canvas_declarations.inc"
+    },
+    {
+      "path": "test/native_apps/rf_shared_canvas_main.inc",
+      "sha": "7aef11eb3cbad28bfb3690bd52149474fe2552ef",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_shared_canvas_main.inc"
+    },
+    {
+      "path": "test/native_apps/rf_shared_canvas_peripherals.inc",
+      "sha": "8149b0927753091bf77a2650799d7f6b96388f92",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_shared_canvas_peripherals.inc"
+    },
+    {
+      "path": "test/native_apps/rf_shared_input_safety_test.c",
+      "sha": "168b2551490ea9ef534d0a3616299c10bcbbc9de",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_shared_input_safety_test.c"
+    },
+    {
+      "path": "test/native_apps/rf_startup_contexts_test.c",
+      "sha": "e70816f94b9ce442e0c3118bff91f3bd52355920",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_startup_contexts_test.c"
+    },
+    {
+      "path": "test/native_apps/rf_startup_dirty_checkpoint_test.c",
+      "sha": "c47f5646013791f4882e3d60a35469f13a9dc9fe",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/rf_startup_dirty_checkpoint_test.c"
+    },
+    {
+      "path": "test/native_apps/sdr_optional_custody_test.c",
+      "sha": "0ad5a492b1d8e8eeb81ce82fd949e047c7198f7b",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/sdr_optional_custody_test.c"
+    },
+    {
+      "path": "test/native_apps/spectrum_keyboard_test.c",
+      "sha": "36d7d0c64a82024eb1448f72403fec29db3f7074",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/native_apps/spectrum_keyboard_test.c"
+    },
+    {
+      "path": "test/rf_shared_input/renderer.c",
+      "sha": "e4b4768c7c19b7f916b5d302cc9e8373cc6adc0e",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/rf_shared_input/renderer.c"
+    },
+    {
+      "path": "test/shared_input_parity/README.md",
+      "sha": "43a4437cbfc2d44cdb781006be285add68cef96e",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/test/shared_input_parity/README.md"
+    },
+    {
+      "path": "test/shared_input_parity/evolution-v1.json",
+      "sha": "60471f6de51a01eacf82c4a1a2cc8c288c84e5c1",
+      "mode": "100644",
+      "placement": "test/shared_input_parity/evolution-v1.json"
+    },
+    {
+      "path": "tests/test_native_spectrum_release.py",
+      "sha": "987132a027a70c912ab7586071c6d5bf9cbd8800",
+      "mode": "100644",
+      "placement": "docs/utilities-source-history/shared-sdr/source/tests/test_native_spectrum_release.py"
+    },
+    {
+      "path": "tests/test_shared_input_parity_reference.py",
+      "sha": "f577fabe0e4f6433366b096683e909c1ba4a300c",
+      "mode": "100644",
+      "placement": "tests/test_shared_input_parity_reference.py"
+    }
+  ],
+  "qualification": {
+    "pr_run": 41995358270,
+    "push_run": 41995347542,
+    "source_artifacts": [
+      13400466976,
+      13399742710,
+      13399349205,
+      13399124130
+    ],
+    "physical_tested": false
+  }
+}

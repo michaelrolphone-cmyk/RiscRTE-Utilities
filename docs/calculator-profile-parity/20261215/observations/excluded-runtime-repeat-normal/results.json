@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "profile": "paper",
+      "width": 800,
+      "height": 480,
+      "format": 1,
+      "activation": "demand",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "paper",
+      "width": 800,
+      "height": 480,
+      "format": 1,
+      "activation": "retained-providers",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "demand",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "retained-providers",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "watch",
+      "width": 240,
+      "height": 240,
+      "format": 5,
+      "activation": "no-ui",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "format": 5,
+      "activation": "demand",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    },
+    {
+      "profile": "amoled",
+      "width": 410,
+      "height": 502,
+      "format": 5,
+      "activation": "retained-providers",
+      "app_sha256": "18a1aad093e3cc2a4e8f8449788182a551938239e8ea169b15c8f0a600d6882e",
+      "passed": true
+    }
+  ],
+  "scope": "host Runtime, ELF loader, real scene provider and app; physical doubles",
+  "sanitize": false,
+  "hardware": "not tested"
+}

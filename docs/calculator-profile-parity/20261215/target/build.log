@@ -1,0 +1,2 @@
+Native ELF structural validation tests passed
+Built reproducible shared app ELFs; three selections reuse identical bytes.

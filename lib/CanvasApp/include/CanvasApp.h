@@ -22,3 +22,9 @@ void canvas_model_select(unsigned);
 unsigned canvas_model_count(void);
 const char *canvas_model_name(unsigned);
 void canvas_retain(const char*);
+#ifdef VIEWER_RESIDENT_CLIENT
+/* Explicit application boundary, outside parsing/rendering/provider calls.
+ * A positive result cancels inherited input after a focus transfer; negative
+ * requests clean return (or terminal custody). Model state stays with Viewer. */
+int canvas_checkpoint(bool controller_active);
+#endif

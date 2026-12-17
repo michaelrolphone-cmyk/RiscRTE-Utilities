@@ -1,0 +1,55 @@
+{
+  "runtime": "712ecc3f894dba99d9c9638941778a82f5856b97",
+  "hardware_tested": false,
+  "target_execution": false,
+  "runs": [
+    {
+      "name": "run_resident_shell_test",
+      "command": [
+        "bash",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/run_resident_shell_test.sh"
+      ],
+      "sanitized": false,
+      "returncode": 0,
+      "seconds": 11.872533096000552,
+      "stdout": "Resident shell: normal PASS\nResident shell: wake-host PASS\nResident shell: streams PASS\nResident shell: stream-retained PASS\nResident shell: busy PASS\nResident shell: exit PASS\nResident shell: home PASS\nResident shell: file-open PASS\nResident shell: descriptor PASS\nResident shell: init-failure PASS\nResident shell: load-failure PASS\nResident shell: context-oom PASS\nResident shell: inventory-oom PASS\nResident shell: names-oom PASS\nResident shell: child-retained PASS\nResident shell: callback-retained PASS\nResident shell: fini-retained PASS\nResident shell: native-retained PASS\nResident shell: invalid-callback PASS\nResident shell: provider-retained PASS\nResident shell: release-retained PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident shell: failure-callback-retained PASS\nResident shell: prelaunch-retained PASS\nResident shell: register-retained PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "run_resident_shell_test-san",
+      "command": [
+        "bash",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/run_resident_shell_test.sh"
+      ],
+      "sanitized": true,
+      "returncode": 0,
+      "seconds": 26.805367533001117,
+      "stdout": "Resident shell: normal PASS\nResident shell: wake-host PASS\nResident shell: streams PASS\nResident shell: stream-retained PASS\nResident shell: busy PASS\nResident shell: exit PASS\nResident shell: home PASS\nResident shell: file-open PASS\nResident shell: descriptor PASS\nResident shell: init-failure PASS\nResident shell: load-failure PASS\nResident shell: context-oom PASS\nResident shell: inventory-oom PASS\nResident shell: names-oom PASS\nResident shell: child-retained PASS\nResident shell: callback-retained PASS\nResident shell: fini-retained PASS\nResident shell: native-retained PASS\nResident shell: invalid-callback PASS\nResident shell: provider-retained PASS\nResident shell: release-retained PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident policy refusal PASS\nResident shell: failure-callback-retained PASS\nResident shell: prelaunch-retained PASS\nResident shell: register-retained PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "run_resident_policy_test",
+      "command": [
+        "bash",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/run_resident_policy_test.sh"
+      ],
+      "sanitized": false,
+      "returncode": 0,
+      "seconds": 15.921834068001772,
+      "stdout": "Resident .89 Runtime/Graph/ELF policy: flags PASS\nResident .89 Runtime/Graph/ELF policy: invalid PASS\nResident .89 Runtime/Graph/ELF policy: handshake PASS\nResident .89 Runtime/Graph/ELF policy: aliases PASS\nResident .89 Runtime/Graph/ELF policy: graph-busy PASS\nResident .89 Runtime/Graph/ELF policy: cleanup-isolation PASS\nResident .89 Runtime/Graph/ELF policy: chain-isolation PASS\nResident .89 Runtime/Graph/ELF policy: exit PASS\nResident .89 Runtime/Graph/ELF policy: home PASS\nResident .89 Runtime/Graph/ELF policy: old-semantics PASS\nResident .89 Runtime/Graph/ELF policy: deep-gate PASS\nResident .89 Runtime/Graph/ELF policy: malformed-controls PASS\nResident .89 Runtime/Graph/ELF policy: malformed-policy PASS\nResident .89 Runtime/Graph/ELF policy: malformed-inhibited PASS\nResident .89 Runtime/Graph/ELF policy: malformed-busy PASS\nResident .89 Runtime/Graph/ELF policy: malformed-exit PASS\nResident .89 Runtime/Graph/ELF policy: malformed-failed PASS\nResident .89 Runtime/Graph/ELF policy: malformed-exit-request PASS\nResident .89 Runtime/Graph/ELF policy: malformed-bits PASS\nResident .89 Runtime/Graph/ELF policy: malformed-size PASS\nResident .89 Runtime/Graph/ELF policy: malformed-busy-redraw PASS\nResident .89 Runtime/Graph/ELF policy: retained-callback PASS\nResident .89 Runtime/Graph/ELF policy: retained-restoration PASS\nResident .89 Runtime/Graph/ELF policy: retained-stream PASS\nResident .89 Runtime/Graph/ELF policy: retained-unsafe-poll PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "run_resident_policy_test-san",
+      "command": [
+        "bash",
+        "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/source/Runtime/test/run_resident_policy_test.sh"
+      ],
+      "sanitized": true,
+      "returncode": 0,
+      "seconds": 26.85975607200089,
+      "stdout": "Resident .89 Runtime/Graph/ELF policy: flags PASS\nResident .89 Runtime/Graph/ELF policy: invalid PASS\nResident .89 Runtime/Graph/ELF policy: handshake PASS\nResident .89 Runtime/Graph/ELF policy: aliases PASS\nResident .89 Runtime/Graph/ELF policy: graph-busy PASS\nResident .89 Runtime/Graph/ELF policy: cleanup-isolation PASS\nResident .89 Runtime/Graph/ELF policy: chain-isolation PASS\nResident .89 Runtime/Graph/ELF policy: exit PASS\nResident .89 Runtime/Graph/ELF policy: home PASS\nResident .89 Runtime/Graph/ELF policy: old-semantics PASS\nResident .89 Runtime/Graph/ELF policy: deep-gate PASS\nResident .89 Runtime/Graph/ELF policy: malformed-controls PASS\nResident .89 Runtime/Graph/ELF policy: malformed-policy PASS\nResident .89 Runtime/Graph/ELF policy: malformed-inhibited PASS\nResident .89 Runtime/Graph/ELF policy: malformed-busy PASS\nResident .89 Runtime/Graph/ELF policy: malformed-exit PASS\nResident .89 Runtime/Graph/ELF policy: malformed-failed PASS\nResident .89 Runtime/Graph/ELF policy: malformed-exit-request PASS\nResident .89 Runtime/Graph/ELF policy: malformed-bits PASS\nResident .89 Runtime/Graph/ELF policy: malformed-size PASS\nResident .89 Runtime/Graph/ELF policy: malformed-busy-redraw PASS\nResident .89 Runtime/Graph/ELF policy: retained-callback PASS\nResident .89 Runtime/Graph/ELF policy: retained-restoration PASS\nResident .89 Runtime/Graph/ELF policy: retained-stream PASS\nResident .89 Runtime/Graph/ELF policy: retained-unsafe-poll PASS\n",
+      "stderr": ""
+    }
+  ]
+}

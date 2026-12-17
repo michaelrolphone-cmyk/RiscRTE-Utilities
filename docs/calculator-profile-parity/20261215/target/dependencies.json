@@ -1,0 +1,237 @@
+{
+  "inputs": {
+    "Runtime/lib/elf_loader/include/private/elf_types.h": "13a6aa3f2977c9da9d83ed7101a6deed9c01e96d0c614be3f84963be0c1a3eda",
+    "Runtime/lib/elf_loader/include/private/esp_elf_data_layout.h": "54bbab2ca18a95c92741da93c169605752914941f61955b694e8cbb301bcfc1e",
+    "Runtime/lib/elf_loader/src/esp_elf_validate.c": "eae1709151f3daeff27ed4644926cbb3cca6dae661dc2a18c93c622a97540131",
+    "Utilities/Apps/calculator_core.h": "4305637776ed430867b35f88c21f63a330fcc7a641c3efb878a348af12430e7b",
+    "Utilities/Apps/calculator_scene.c": "fbec11f984eca5e339d2e3d0766ae249d191c07da00d022735c0dd5b15cec963",
+    "Utilities/test/native_apps/stubs/sdkconfig.h": "d18f0fce9e3255f9b1f5f934c5441b0685edd310375c68745c61ec0ce275e4ae",
+    "Utilities/test/native_apps/validate_test.c": "1fcb4274a6b8df77fd5c31dee8ee7dfb929c7fd62a634071a19cd6c9697b42a2",
+    "generated-sdk/include/RiscResidentShellV1.h": "1a84715c03fcc7fae7f75cb72c0daf875e761567dda5d1b39ec0dc8b14fba8bd",
+    "generated-sdk/include/RiscRuntimeV1.h": "f1b59491473b268722306ce63a97228f90487493e13aa4f470b1ce0c864d4565",
+    "generated-sdk/include/RiscSceneComponentsV1.h": "763cd3595cee36ea6f399aefad0eb75e5b0c8cadc11c286e480bc7ccc87b84ce",
+    "generated-sdk/include/RiscSceneKeypadV1.h": "9e3e78ee6c87503f7e07a583369bb88f0c75327308e2c60e3eef9c8115016d34",
+    "generated-sdk/include/RiscSceneLifecycleV1.h": "52a3d5dcfc6a9be8d598e0c93bf9bf6c6f824674280ef03ee0c0043a01eb31f5",
+    "generated-sdk/include/RiscSceneResidentV1.h": "145ef678f3330e4fab85430395b5799dde8dd05ce056f7b2f02ad5a9f58d0414",
+    "generated-sdk/include/RiscSceneV1.h": "11d99e7e2cb1b598c53fba42ca19681bf4a68cc90e223cc8a7fbe391ff7d3b24"
+  },
+  "system_inputs": {
+    "/usr/include/assert.h": "2889066c81efc417e8d3e11d76dba9ba2373d44b8bee805e97b8d9bd70834749",
+    "/usr/include/features-time64.h": "89036fa88ac19881ddfb07d4e65beb620a083d770cbf1c925f148c9ea1ce5a63",
+    "/usr/include/features.h": "20c5358da5ab2353b26bda1b36e66400290fbd2b16d30a6a21dc16f4f22ab280",
+    "/usr/include/stdc-predef.h": "82975831ea2d1f95b60225f37ddd6130225f0c3de2318674cb178fea661ad87b",
+    "/usr/include/stdint.h": "38751c3803361248b73bba3d8b48aa7015ccb94c2c31f247f587b157c4ee344a",
+    "/usr/include/stdio.h": "e5094b40bd7ab3bea3a4e80a4071069882c2e9a4488ff2b1b03174352a0db0b1",
+    "/usr/include/stdlib.h": "999cb2acafbb64984f99ee410a42dfd79815de184a0312d7c136e31795a952d2",
+    "/usr/include/string.h": "2829e08094d8e97155e863a0aa5ea37cf09d4ffcd6ce86e572571276c2e21a8a",
+    "/usr/include/unistd.h": "aee91ddee895a880d42e86506a7da85f8766690003f3c66eb1895d13de10d1ba",
+    "/usr/include/x86_64-linux-gnu/bits/confname.h": "6ce8f12a1e5f43905079b49528ab4a0b26cf6bdac64cee572e7e3be9b9d6d0e1",
+    "/usr/include/x86_64-linux-gnu/bits/floatn-common.h": "a8a1a20b3e3c9811b348f9f7c4a3825d0eae6b27615991d1ca50dd1338e32a00",
+    "/usr/include/x86_64-linux-gnu/bits/floatn.h": "959a6fafb663ca665daa89066124c126291603e14d727d8a1d59823e9fd92451",
+    "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h": "06256b79e2535489e5dce8c21854d3b0bd72d5479a3d013170f09261defc0a4f",
+    "/usr/include/x86_64-linux-gnu/bits/long-double.h": "30f74e9207fbbbe7fafb7b5e3e54124997abc44549506c514f2adae054ee3d56",
+    "/usr/include/x86_64-linux-gnu/bits/posix_opt.h": "578156ff9f7525a65a01c40ff99e143612ef626acaa329b13721473387642bbb",
+    "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h": "88f639a4e588077b6edfad36b3bb045f0cc052b5f9d194f8e706ee27cd846f67",
+    "/usr/include/x86_64-linux-gnu/bits/stdint-least.h": "f2f6cc431ef00e9182f7367cd06fb1130740c41a1f4dd1c61f146a1e761a4474",
+    "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h": "8ce3858074e8073db1eed4d25d69b3c14d41e826fa2351c5fc5246bb546161f8",
+    "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h": "436ad57abe906d460631967c822c0622dc100da1e1bd3e0fa8879b6f7f2c6654",
+    "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h": "fdd6c94e471e2aa2e03bae449f993392a6593044490fc82601b77d7116381201",
+    "/usr/include/x86_64-linux-gnu/bits/time64.h": "b0c5f25ce84037dda2c42408543a4616e129d70d6ebf10bd3ecc8b756466582a",
+    "/usr/include/x86_64-linux-gnu/bits/timesize.h": "d949eed9646ca5916b338e1f02ffaf31a4c62907738805aba4ffa329a365f8f2",
+    "/usr/include/x86_64-linux-gnu/bits/types.h": "74d92766725404961cc2908de587aeaf24a5a8ef49a0103c5d3fb9f9fe9dead0",
+    "/usr/include/x86_64-linux-gnu/bits/types/FILE.h": "37515f78be386f2edad4746f2947c928f480728c56d9a94e25302ebbdaef3c96",
+    "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h": "26c909942e8a6bc82725e9c402f393aed9e32d94190257ddf71e1b5f819b4e5e",
+    "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h": "8afae3abf006beb39fd9d4d4bae38745cdf08a91e6217ddf25833c8d4b04751b",
+    "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h": "603e58ab31ed75b7e0ab09a2ca94e99955f7fbc63310466321ce27c906227eb4",
+    "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h": "c561df72d5b987ccbd022059fdb1bcb6899c3e94b403997a0576ef3e1afb0f94",
+    "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h": "dcd64d184855b245e5c7acf21910a0aaca590f1faf094e400da5d30551d11eb0",
+    "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h": "5b1e0312496e150398e71409ffd203e00cdff92365772ffa6aa4a198c3b8ea53",
+    "/usr/include/x86_64-linux-gnu/bits/types/time_t.h": "d1cc45e24a80009117f61ee4ae9cae5d12f69f38d691e0a933f989f7a1d27bb0",
+    "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h": "d96a2452da0d933941273d11d1048ea525f033306892835b0a7a0999b13853aa",
+    "/usr/include/x86_64-linux-gnu/bits/typesizes.h": "49656ffcee2a7091ae16f8ad737c63c1d3e06ecdb84c3fa1c6f65b0b6784262a",
+    "/usr/include/x86_64-linux-gnu/bits/unistd_ext.h": "bd6de799b64036885d60171cd13b9dbb760451090176855ab2fe19499e5092e6",
+    "/usr/include/x86_64-linux-gnu/bits/wchar.h": "169453a3eb0c5e504b513fb3bad0bda7780bb84c7139c501e3deeb75ac731f35",
+    "/usr/include/x86_64-linux-gnu/bits/wordsize.h": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb",
+    "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h": "0b6ab3e2ed3ba79b30fe6ba81a68fc41f57965b8d56662763633431b703c9289",
+    "/usr/include/x86_64-linux-gnu/gnu/stubs.h": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e",
+    "/usr/include/x86_64-linux-gnu/sys/cdefs.h": "69a3c3625bac01b58ab781d02c7800592b5082c4ea962a456260dcf288216f68",
+    "/usr/include/x86_64-linux-gnu/sys/types.h": "3134ee1a8359f7d4d69e40db42b70f94c10f1e9e40b9925454bccbf7608d5ced",
+    "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdarg.h": "7ead4a2428691baf94bec3fd2db8984dbb1c5f597edf0f9bc3068fb43dad22f7",
+    "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdbool.h": "7b9c438a5b2f082a560a72da8d752da51062cc6f84d1c4acec45ff0a68e8d037",
+    "/usr/lib/gcc/x86_64-linux-gnu/14/include/stddef.h": "c93f57f1538121cdbc27b59a47f1ed82b078d40e404b46481c83bafadd5deada",
+    "/usr/lib/gcc/x86_64-linux-gnu/14/include/stdint.h": "86a7914ab7d6a18465a6fb9a7b54f945cad604fdbf3ca0d10e4e0254e0037911",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/limits.h": "c1db59d8d8a54dbc7e7dbc5ce2f25fd0451f8e01794e7964a15a3e6cc17566d3",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/stdarg.h": "3014f1490722369be2ab7e10a3bd88a53435083fea5fc30fb8b6f87520684bb7",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/stdbool.h": "85c7055c3c43090548b29d09a38cfd967ed1b4f23be98a7b52bde66b2122e653",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/stddef.h": "472a84e536689fc48e861b2415b229742e133d09bbf1c8fd8e0fe89ab5712f04",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/stdint-gcc.h": "3293e221caf804316d3305d3512f09e51916a4a6da2c21d0fa0d176ca8fc4b67",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/stdint.h": "64ab730bb09eba38f01a62174fb8371ef281778ac33f141a6fa4217a9b39466a",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include/syslimits.h": "9409a59233daef9339a757c58b3dd1cee980a65f1ef2590040fe5e106222a4bc",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/_ansi.h": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/_newlib_version.h": "f4c14dfb59c9eb36181455ef077c4ec7a0571ed64f79947094ac1cd9a96d3fae",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/assert.h": "76d2c321e49e268077d5e6f14e3da71b8f1e28ced650fe3cd403261b3d09923f",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/limits.h": "16b91bb4b4f7053ddfbbe6ec0925d901093499468151289d5c224d718ec25e44",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/machine/_default_types.h": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/machine/_types.h": "44544ecbbc10c8aa58ca2da6d0617ffeee5af847af24515ab108c8218d6d92c8",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/machine/ieeefp.h": "ec1e7f9f068ef40e2ec360681a4bbc7e2f3f1e3bb9e141a254a1f1ccdc4af195",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/newlib.h": "e491b311050982cec07fe789e7b0f8056e712f84bc88fe2196ee43436721d0e6",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/stdio.h": "c900e320b44518e1a214792b8caf7cffa683fda7bae2cb70714bdcd8087fe2f8",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/string.h": "79722fe25a7d01447fee06a0b8efe7535c1b891568730ba154a139c59c068ffc",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/_types.h": "1abe39aca5104bafbde2e0219e7cdc3e96129b22ce1ef5cd58b66d8d147d3fb7",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/cdefs.h": "9dcd9f554b32c40791b8f081f34c83767c61c0bc567b4a486066edda39812f3e",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/config.h": "81b78e0c38c110ababfa02fc3e726f361c1d71d2c60c2d74ef373e330eba70f9",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/features.h": "37d81f420dbc2e31a8900d6a62888501d120e7978addb6942159382b21fd69b3",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/lock.h": "f5cad9196ce745967fd2673e085b5c03df7887d4d11d7544aff05ff6679be6b8",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/reent.h": "1631214a7fb5c26f8b6ce1c1d317af9863afd8109a811dc72f9ec1afd2c0789b",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/stdio.h": "bd987ea6fed5d31d8a4e7d183a7d988e981ecca3cffce76ee482fcb0bf65594b",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/string.h": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589",
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include/sys/syslimits.h": "780971936dd4b8f3b192669e693430c204a72c7fb05e7a1db67d48f02cd9aec4"
+  },
+  "compiler_provenance": {
+    "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc": {
+      "sha256": "f556eb8b42ff8c0bb748243afa391a216b3482b7d3724e5c2aa6870952b76b74",
+      "version": "xtensa-esp-elf-gcc (crosstool-NG esp-15.2.0_20251204) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "standard_roots": [
+        "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include",
+        "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/15.2.0/include-fixed",
+        "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/xtensa-esp-elf/include"
+      ]
+    },
+    "/usr/bin/x86_64-linux-gnu-gcc-14": {
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "standard_roots": [
+        "/usr/lib/gcc/x86_64-linux-gnu/14/include",
+        "/usr/local/include",
+        "/usr/include/x86_64-linux-gnu",
+        "/usr/include",
+        "/usr/lib/python3/dist-packages/mpi4py/include/mpi4py"
+      ]
+    }
+  },
+  "translation_units": [
+    {
+      "source": "/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/Apps/calculator_scene.c",
+      "compile_prefix": [
+        "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+        "-std=c11",
+        "-Os",
+        "-fPIC",
+        "-mtext-section-literals",
+        "-mlongcalls",
+        "-fvisibility=hidden",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-nostartfiles",
+        "-shared",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/tmp/shared-scene-sdk-e0k7p8q2/include"
+      ],
+      "dependencies": [
+        "Utilities/Apps/calculator_core.h",
+        "Utilities/Apps/calculator_scene.c",
+        "generated-sdk/include/RiscResidentShellV1.h",
+        "generated-sdk/include/RiscRuntimeV1.h",
+        "generated-sdk/include/RiscSceneComponentsV1.h",
+        "generated-sdk/include/RiscSceneKeypadV1.h",
+        "generated-sdk/include/RiscSceneLifecycleV1.h",
+        "generated-sdk/include/RiscSceneResidentV1.h",
+        "generated-sdk/include/RiscSceneV1.h"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/Apps/calculator_scene.c",
+      "compile_prefix": [
+        "/workspace/scratch/f4a7efb34e48/toolchain/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc",
+        "-std=c11",
+        "-Os",
+        "-fPIC",
+        "-mtext-section-literals",
+        "-mlongcalls",
+        "-fvisibility=hidden",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-nostartfiles",
+        "-shared",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/tmp/shared-scene-sdk-e0k7p8q2/include"
+      ],
+      "dependencies": [
+        "Utilities/Apps/calculator_core.h",
+        "Utilities/Apps/calculator_scene.c",
+        "generated-sdk/include/RiscResidentShellV1.h",
+        "generated-sdk/include/RiscRuntimeV1.h",
+        "generated-sdk/include/RiscSceneComponentsV1.h",
+        "generated-sdk/include/RiscSceneKeypadV1.h",
+        "generated-sdk/include/RiscSceneLifecycleV1.h",
+        "generated-sdk/include/RiscSceneResidentV1.h",
+        "generated-sdk/include/RiscSceneV1.h"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/f4a7efb34e48/Runtime/lib/elf_loader/src/esp_elf_validate.c",
+      "compile_prefix": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/test/native_apps/stubs",
+        "-I/workspace/scratch/f4a7efb34e48/Runtime/lib/elf_loader/include"
+      ],
+      "dependencies": [
+        "Runtime/lib/elf_loader/include/private/elf_types.h",
+        "Runtime/lib/elf_loader/include/private/esp_elf_data_layout.h",
+        "Runtime/lib/elf_loader/src/esp_elf_validate.c",
+        "Utilities/test/native_apps/stubs/sdkconfig.h"
+      ]
+    },
+    {
+      "source": "/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/test/native_apps/validate_test.c",
+      "compile_prefix": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/test/native_apps/stubs",
+        "-I/workspace/scratch/f4a7efb34e48/Runtime/lib/elf_loader/include"
+      ],
+      "dependencies": [
+        "Runtime/lib/elf_loader/include/private/elf_types.h",
+        "Utilities/test/native_apps/stubs/sdkconfig.h",
+        "Utilities/test/native_apps/validate_test.c"
+      ]
+    }
+  ],
+  "generated_origins": {
+    "generated-sdk/include/RiscRuntimeV1.h": [
+      "Runtime/sdk/app/RiscRuntimeV1.h"
+    ],
+    "generated-sdk/include/RiscSceneKeypadV1.h": [
+      "System/sdk/app/RiscSceneKeypadV1.h"
+    ],
+    "generated-sdk/include/RiscSceneComponentsV1.h": [
+      "System/sdk/app/RiscSceneComponentsV1.h"
+    ],
+    "generated-sdk/include/RiscSceneLifecycleV1.h": [
+      "System/sdk/app/RiscSceneLifecycleV1.h"
+    ],
+    "generated-sdk/include/RiscSceneV1.h": [
+      "System/sdk/app/RiscSceneV1.h"
+    ],
+    "generated-sdk/include/RiscSceneResidentV1.h": [
+      "System/sdk/app/RiscSceneResidentV1.h"
+    ],
+    "generated-sdk/include/RiscResidentShellV1.h": [
+      "Runtime/sdk/app/RiscResidentShellV1.h"
+    ]
+  },
+  "scanner_sha256": "052791db31998d517d4236ea240eb260d251e999d7d533afda17655c2173ecb2"
+}

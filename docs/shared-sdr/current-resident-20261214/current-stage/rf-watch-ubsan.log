@@ -1,0 +1,2 @@
+PASS: RF shared capture discard confirms first, fences retained custody, and closes only after clean confirmation.
+RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.

@@ -1,0 +1,825 @@
+{
+  "schema": 1,
+  "logs": {
+    "host/required-binding-san-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/required-binding-san-compile.log",
+      "text": ""
+    },
+    "host/required-binding.log": {
+      "sha256": "b1f76b6e3fc04e0abdc7594fc80a4a2034e2b8c9eeab73d178fe710450014c97",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/required-binding.log",
+      "text": "SDR resident selection: legacy, admission, malformed and retained cases PASS\n"
+    },
+    "host/custody-san.log": {
+      "sha256": "5d24f1c4358000c37503bad249fc1a704398be011f6a6ae3f138b74118af39d6",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/custody-san.log",
+      "text": "PASS: generated custody exact optional absence, dirty grants, authority loss and release failures\n"
+    },
+    "host/2.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/2.log",
+      "text": ""
+    },
+    "host/3.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/3.log",
+      "text": ""
+    },
+    "host/required-binding-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/required-binding-compile.log",
+      "text": ""
+    },
+    "host/4.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/4.log",
+      "text": ""
+    },
+    "host/historical-binding-san-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/historical-binding-san-compile.log",
+      "text": ""
+    },
+    "host/custody-san-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/custody-san-compile.log",
+      "text": ""
+    },
+    "host/required-binding-san.log": {
+      "sha256": "b1f76b6e3fc04e0abdc7594fc80a4a2034e2b8c9eeab73d178fe710450014c97",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/required-binding-san.log",
+      "text": "SDR resident selection: legacy, admission, malformed and retained cases PASS\n"
+    },
+    "host/historical-binding-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/historical-binding-compile.log",
+      "text": ""
+    },
+    "host/resident-canvas-link.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/resident-canvas-link.log",
+      "text": ""
+    },
+    "host/custody.log": {
+      "sha256": "5d24f1c4358000c37503bad249fc1a704398be011f6a6ae3f138b74118af39d6",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/custody.log",
+      "text": "PASS: generated custody exact optional absence, dirty grants, authority loss and release failures\n"
+    },
+    "host/4-san.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/4-san.log",
+      "text": ""
+    },
+    "host/historical-binding-san.log": {
+      "sha256": "b1f76b6e3fc04e0abdc7594fc80a4a2034e2b8c9eeab73d178fe710450014c97",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/historical-binding-san.log",
+      "text": "SDR resident selection: legacy, admission, malformed and retained cases PASS\n"
+    },
+    "host/2-san.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/2-san.log",
+      "text": ""
+    },
+    "host/historical-binding.log": {
+      "sha256": "b1f76b6e3fc04e0abdc7594fc80a4a2034e2b8c9eeab73d178fe710450014c97",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/historical-binding.log",
+      "text": "SDR resident selection: legacy, admission, malformed and retained cases PASS\n"
+    },
+    "host/resident-canvas-san-link.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/resident-canvas-san-link.log",
+      "text": ""
+    },
+    "host/custody-compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/custody-compile.log",
+      "text": ""
+    },
+    "host/3-san.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/3-san.log",
+      "text": ""
+    },
+    "host/geometry-48-san/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-48-san/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-51/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-51/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-1-san/run.log": {
+      "sha256": "ce8e38dd7cf2ff070f8775ff49f8f55754127f9748076a856088a1b09c61880c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-1-san/run.log",
+      "text": "resident-canvas admitted=1 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-16-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-16-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-49-san/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-49-san/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-17-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-17-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-denied-san/run.log": {
+      "sha256": "4ab5324a110ca6f7bcb0a6eaadd794ecd69548d406b3657456c1bff784cf8ff4",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-denied-san/run.log",
+      "text": "resident terminal custody preserved\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-52-san/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-52-san/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-3-san/run.log": {
+      "sha256": "c0727df9939e0a2561739badf4bf726ded42971224798d1fa24a43e960924274",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-3-san/run.log",
+      "text": "resident terminal custody preserved\nHost Runtime retained invocation after capability=board.battery version=1 instance=0\n"
+    },
+    "host/geometry-21-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-21-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/root-back-route-san/run.log": {
+      "sha256": "235b0c78b5095efa6a3171bc5c18a59aa902d55c83d2b99b5deb206778d8b5fd",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/root-back-route-san/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=1\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-18-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-18-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-27/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-27/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-27-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-27-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-30/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-30/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-30-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-30-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-5/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-5/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-51-san/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-51-san/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-15-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-15-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/broadcast-pause-refused/run.log": {
+      "sha256": "682620a07f70042fc47cb6cfe1e904ab87a610bb817973f8f290ed0e32ea020e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/broadcast-pause-refused/run.log",
+      "text": "resident configured broadcast pause-refused retained before frame\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-10/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-10/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-17/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-17/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/resident-home/run.log": {
+      "sha256": "5899c88dd5318bc1039802e759ee93e52b813926134b5115dba85ddcf355037b",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/resident-home/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-53-san/run.log": {
+      "sha256": "7c37dc35a11293da370fce934e44089a2ce837977ea2c41c31be21d09b20775e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-53-san/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=25 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-25/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-25/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-23/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-23/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-19-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-19-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-38/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-38/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-46/run.log": {
+      "sha256": "28b61f98f9efc587c0d488e4d2ec7e0dce21a71f5017a3b24e148d7632424b77",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-46/run.log",
+      "text": "resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-unknown-retained/run.log": {
+      "sha256": "4ab5324a110ca6f7bcb0a6eaadd794ecd69548d406b3657456c1bff784cf8ff4",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-unknown-retained/run.log",
+      "text": "resident terminal custody preserved\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-7/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-7/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-busy-return-san/run.log": {
+      "sha256": "af371b6307cd5970064b3cbf187d2868976d45302187d5693447a8c23c4c89fd",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-busy-return-san/run.log",
+      "text": "resident-canvas admitted=1 checks=7 frames=14 gaps=0 geometry=0 controls=2 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-22-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-22-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-24-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-24-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-39/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-39/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-36-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-36-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-31/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-31/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-43/run.log": {
+      "sha256": "28b61f98f9efc587c0d488e4d2ec7e0dce21a71f5017a3b24e148d7632424b77",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-43/run.log",
+      "text": "resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-16/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-16/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-54-san/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-54-san/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-47/run.log": {
+      "sha256": "63232d7b11e3203349c0dc631fd99d1008981795c198705b9b80594172b7a302",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-47/run.log",
+      "text": "resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-42/run.log": {
+      "sha256": "dc3f33f309215d14ff51d1b7eeab9f54a7e3a891291d67d669cc74303ec93e68",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-42/run.log",
+      "text": "resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-34-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-34-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-26/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-26/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-20-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-20-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-12/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-12/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-38-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-38-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-busy-return/run.log": {
+      "sha256": "af371b6307cd5970064b3cbf187d2868976d45302187d5693447a8c23c4c89fd",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-busy-return/run.log",
+      "text": "resident-canvas admitted=1 checks=7 frames=14 gaps=0 geometry=0 controls=2 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-20/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-20/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-pending-frame-san/run.log": {
+      "sha256": "97e152d9d233c4a404d8afbd0058e5fa1f32bb720a8749b5706c4b67fb513428",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-pending-frame-san/run.log",
+      "text": "resident-canvas admitted=1 checks=5 frames=8 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/capture-retry-policy-san/run.log": {
+      "sha256": "dbeba39fceb39d869814cc3b4d94fd6baad8f49303233a564c6d9ba90337b56c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/capture-retry-policy-san/run.log",
+      "text": "resident-canvas admitted=1 checks=19 frames=11 gaps=0 geometry=0 controls=0 policies=1 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR capture rc=4 pairs=256\nSDR retry rc=4 retry=1/3 wait_ms=250 ok=4 faults=2\nSDR capture rc=0 pairs=256\nSDR recovered rc=0 retry=1/3 wait_ms=250 ok=5 faults=2\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-10-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-10-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-42-san/run.log": {
+      "sha256": "dc3f33f309215d14ff51d1b7eeab9f54a7e3a891291d67d669cc74303ec93e68",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-42-san/run.log",
+      "text": "resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-8/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-8/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-5-san/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-5-san/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-24/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-24/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-32-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-32-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-33-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-33-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-55-san/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-55-san/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-13-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-13-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-53/run.log": {
+      "sha256": "7c37dc35a11293da370fce934e44089a2ce837977ea2c41c31be21d09b20775e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-53/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=25 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-45/run.log": {
+      "sha256": "dc3f33f309215d14ff51d1b7eeab9f54a7e3a891291d67d669cc74303ec93e68",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-45/run.log",
+      "text": "resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-9-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-9-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-6-san/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-6-san/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-exit-san/run.log": {
+      "sha256": "083f8bb3404704b2c85a75dc42ad33feb7e1285988d81ea4fa3633e22fb2e85e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-exit-san/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-41/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-41/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-14-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-14-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-pending-frame/run.log": {
+      "sha256": "97e152d9d233c4a404d8afbd0058e5fa1f32bb720a8749b5706c4b67fb513428",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-pending-frame/run.log",
+      "text": "resident-canvas admitted=1 checks=5 frames=8 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-33/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-33/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-35/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-35/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-52/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-52/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-2/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-2/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-12-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-12-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-29/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-29/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-37/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-37/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-40-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-40-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-2-san/run.log": {
+      "sha256": "c0727df9939e0a2561739badf4bf726ded42971224798d1fa24a43e960924274",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-2-san/run.log",
+      "text": "resident terminal custody preserved\nHost Runtime retained invocation after capability=board.battery version=1 instance=0\n"
+    },
+    "host/geometry-6/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-6/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-39-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-39-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/capture-retry-policy/run.log": {
+      "sha256": "dbeba39fceb39d869814cc3b4d94fd6baad8f49303233a564c6d9ba90337b56c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/capture-retry-policy/run.log",
+      "text": "resident-canvas admitted=1 checks=19 frames=11 gaps=0 geometry=0 controls=0 policies=1 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR capture rc=4 pairs=256\nSDR retry rc=4 retry=1/3 wait_ms=250 ok=4 faults=2\nSDR capture rc=0 pairs=256\nSDR recovered rc=0 retry=1/3 wait_ms=250 ok=5 faults=2\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-15/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-15/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/unreadable-policy/run.log": {
+      "sha256": "acc765ded6d8c7ab3eaa8ff2545d01a4757a20065bdf6cdb143432b00c94444c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/unreadable-policy/run.log",
+      "text": "resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR app exit\n"
+    },
+    "host/geometry-28/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-28/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-8-san/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-8-san/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/resident-home-san/run.log": {
+      "sha256": "5899c88dd5318bc1039802e759ee93e52b813926134b5115dba85ddcf355037b",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/resident-home-san/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-3/run.log": {
+      "sha256": "c0727df9939e0a2561739badf4bf726ded42971224798d1fa24a43e960924274",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-3/run.log",
+      "text": "resident terminal custody preserved\nHost Runtime retained invocation after capability=board.battery version=1 instance=0\n"
+    },
+    "host/geometry-11/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-11/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-19/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-19/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-return/run.log": {
+      "sha256": "1b0fdb8be4fbf092be7406d618e69b0357e3ab07f46800f839c30727509d4645",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-return/run.log",
+      "text": "resident-canvas admitted=1 checks=7 frames=13 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-43-san/run.log": {
+      "sha256": "28b61f98f9efc587c0d488e4d2ec7e0dce21a71f5017a3b24e148d7632424b77",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-43-san/run.log",
+      "text": "resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-34/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-34/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-1/run.log": {
+      "sha256": "ce8e38dd7cf2ff070f8775ff49f8f55754127f9748076a856088a1b09c61880c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-1/run.log",
+      "text": "resident-canvas admitted=1 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-2-san/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-2-san/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-49/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-49/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-0-san/run.log": {
+      "sha256": "f726d17f93b62b0602b673fa1e82aba35ed730b2685203787d394a9ce038e745",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-0-san/run.log",
+      "text": "resident-canvas admitted=1 checks=15 frames=24 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-35-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-35-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-54/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-54/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-48/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-48/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-37-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-37-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-14/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-14/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-18/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-18/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/broadcast-pause-refused-san/run.log": {
+      "sha256": "682620a07f70042fc47cb6cfe1e904ab87a610bb817973f8f290ed0e32ea020e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/broadcast-pause-refused-san/run.log",
+      "text": "resident configured broadcast pause-refused retained before frame\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-3-san/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-3-san/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-32/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-32/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-4/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-4/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-36/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-36/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-21/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-21/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-4-san/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-4-san/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/bind-2/run.log": {
+      "sha256": "c0727df9939e0a2561739badf4bf726ded42971224798d1fa24a43e960924274",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/bind-2/run.log",
+      "text": "resident terminal custody preserved\nHost Runtime retained invocation after capability=board.battery version=1 instance=0\n"
+    },
+    "host/geometry-22/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-22/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-55/run.log": {
+      "sha256": "2ca1fa32acb536dc48fd1b0f3d44eb7097cb6891adc780c158e163b43a14f173",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-55/run.log",
+      "text": "resident-canvas admitted=0 checks=0 frames=0 gaps=0 geometry=0 controls=0 policies=0 launches=0\n"
+    },
+    "host/geometry-1/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-1/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-23-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-23-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-unknown-retained-san/run.log": {
+      "sha256": "4ab5324a110ca6f7bcb0a6eaadd794ecd69548d406b3657456c1bff784cf8ff4",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-unknown-retained-san/run.log",
+      "text": "resident terminal custody preserved\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-7-san/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-7-san/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-47-san/run.log": {
+      "sha256": "63232d7b11e3203349c0dc631fd99d1008981795c198705b9b80594172b7a302",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-47-san/run.log",
+      "text": "resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/controls-return-san/run.log": {
+      "sha256": "1b0fdb8be4fbf092be7406d618e69b0357e3ab07f46800f839c30727509d4645",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-return-san/run.log",
+      "text": "resident-canvas admitted=1 checks=7 frames=13 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/broadcast-acquire-denied-san/run.log": {
+      "sha256": "f5a85325bbf1dbb376b4dae1c19f5f7e8d719c8bc0380703fb4fb9efbcd6ccc3",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/broadcast-acquire-denied-san/run.log",
+      "text": "resident configured broadcast acquire-denied retained before frame\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-0/run.log": {
+      "sha256": "f726d17f93b62b0602b673fa1e82aba35ed730b2685203787d394a9ce038e745",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-0/run.log",
+      "text": "resident-canvas admitted=1 checks=15 frames=24 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/broadcast-acquire-denied/run.log": {
+      "sha256": "f5a85325bbf1dbb376b4dae1c19f5f7e8d719c8bc0380703fb4fb9efbcd6ccc3",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/broadcast-acquire-denied/run.log",
+      "text": "resident configured broadcast acquire-denied retained before frame\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/controls-exit/run.log": {
+      "sha256": "083f8bb3404704b2c85a75dc42ad33feb7e1285988d81ea4fa3633e22fb2e85e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-exit/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=1 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-29-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-29-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-46-san/run.log": {
+      "sha256": "28b61f98f9efc587c0d488e4d2ec7e0dce21a71f5017a3b24e148d7632424b77",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-46-san/run.log",
+      "text": "resident-canvas admitted=1 checks=10 frames=24 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-25-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-25-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-3/run.log": {
+      "sha256": "dfb0698b1df4adda7a58d1defb6ce909662bc3080914db4b2c54dc644bde2a51",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-3/run.log",
+      "text": "resident-canvas admitted=1 checks=29 frames=30 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-31-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-31-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-11-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-11-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-9/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-9/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-45-san/run.log": {
+      "sha256": "dc3f33f309215d14ff51d1b7eeab9f54a7e3a891291d67d669cc74303ec93e68",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-45-san/run.log",
+      "text": "resident-canvas admitted=1 checks=27 frames=30 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-13/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-13/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-40/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-40/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/absent-radio-san/run.log": {
+      "sha256": "c443c2a350ec0216ed0d32f91c6ed84eaa50f4a42f2e418d8ed3b66d1728c02e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/absent-radio-san/run.log",
+      "text": "resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=0\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR app exit\n"
+    },
+    "host/geometry-50-san/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-50-san/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-44/run.log": {
+      "sha256": "63232d7b11e3203349c0dc631fd99d1008981795c198705b9b80594172b7a302",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-44/run.log",
+      "text": "resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-1-san/run.log": {
+      "sha256": "52ab3350b29398f34cefa9d71d28b7ee55d85fb8bba7a4147d8d93f59eb0b9f0",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-1-san/run.log",
+      "text": "resident-canvas admitted=1 checks=20 frames=26 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-41-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-41-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-28-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-28-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-26-san/run.log": {
+      "sha256": "b84afd1493dc96edf1f53e5ffd5fbf12b71710658a7535a4bc44c1a26fe9fd7d",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-26-san/run.log",
+      "text": "resident-canvas admitted=1 checks=23 frames=28 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/absent-radio/run.log": {
+      "sha256": "c443c2a350ec0216ed0d32f91c6ed84eaa50f4a42f2e418d8ed3b66d1728c02e",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/absent-radio/run.log",
+      "text": "resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=0\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR app exit\n"
+    },
+    "host/root-back-route/run.log": {
+      "sha256": "235b0c78b5095efa6a3171bc5c18a59aa902d55c83d2b99b5deb206778d8b5fd",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/root-back-route/run.log",
+      "text": "resident-canvas admitted=1 checks=2 frames=6 gaps=0 geometry=0 controls=0 policies=0 launches=1\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/unreadable-policy-san/run.log": {
+      "sha256": "acc765ded6d8c7ab3eaa8ff2545d01a4757a20065bdf6cdb143432b00c94444c",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/unreadable-policy-san/run.log",
+      "text": "resident-canvas admitted=1 checks=3 frames=2 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR app exit\n"
+    },
+    "host/controls-denied/run.log": {
+      "sha256": "4ab5324a110ca6f7bcb0a6eaadd794ecd69548d406b3657456c1bff784cf8ff4",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/controls-denied/run.log",
+      "text": "resident terminal custody preserved\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nHost Runtime retained invocation after capability=telemetry.broadcast version=1 instance=0\n"
+    },
+    "host/geometry-44-san/run.log": {
+      "sha256": "63232d7b11e3203349c0dc631fd99d1008981795c198705b9b80594172b7a302",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-44-san/run.log",
+      "text": "resident-canvas admitted=1 checks=14 frames=17 gaps=0 geometry=2 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    },
+    "host/geometry-50/run.log": {
+      "sha256": "8652c1adcf018918b5f01589b728d01640e58e34e6ce6909e106793c317e8362",
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/geometry-50/run.log",
+      "text": "resident-canvas admitted=1 checks=18 frames=26 gaps=0 geometry=0 controls=0 policies=0 launches=0\nSDR app enter\nSDR startup stage=preferences phase=begin\nSDR startup stage=preferences phase=end elapsed_ms=0\nSDR startup stage=signatures phase=begin\nSDR startup stage=signatures phase=end elapsed_ms=0\nSDR startup stage=events phase=begin\nSDR startup stage=events phase=end elapsed_ms=0\nSDR startup stage=fingerprints phase=begin\nSDR startup stage=fingerprints phase=end elapsed_ms=0\nSDR startup stage=dsp phase=begin\nSDR startup stage=dsp phase=end elapsed_ms=0\nSDR startup stage=receiver phase=begin\nSDR acquire begin\nSDR acquire ok=1\nSDR startup stage=receiver phase=end elapsed_ms=0\nSDR startup ready\nSDR capture begin\nSDR stage=host-coherent\nSDR capture rc=0 pairs=256\nSDR cleanup ok=1\nSDR app exit\n"
+    }
+  }
+}

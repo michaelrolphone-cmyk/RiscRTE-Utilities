@@ -1,0 +1,3435 @@
+--- reviewed
++++ predecessor
+@@ -7969,183 +7969,6 @@
+ 1
+ ;
+ }
+-typedef
+-int
+-__gwchar_t
+-;
+-typedef
+-struct
+-{
+-long
+-int
+-quot
+-;
+-long
+-int
+-rem
+-;
+-}
+-imaxdiv_t
+-;
+-extern
+-intmax_t
+-imaxabs
+-(
+-intmax_t
+-__n
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-__attribute__
+-(
+-(
+-__const__
+-)
+-)
+-;
+-extern
+-imaxdiv_t
+-imaxdiv
+-(
+-intmax_t
+-__numer
+-,
+-intmax_t
+-__denom
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-__attribute__
+-(
+-(
+-__const__
+-)
+-)
+-;
+-extern
+-intmax_t
+-strtoimax
+-(
+-const
+-char
+-*
+-__restrict
+-__nptr
+-,
+-char
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-uintmax_t
+-strtoumax
+-(
+-const
+-char
+-*
+-__restrict
+-__nptr
+-,
+-char
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-intmax_t
+-wcstoimax
+-(
+-const
+-__gwchar_t
+-*
+-__restrict
+-__nptr
+-,
+-__gwchar_t
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+-extern
+-uintmax_t
+-wcstoumax
+-(
+-const
+-__gwchar_t
+-*
+-__restrict
+-__nptr
+-,
+-__gwchar_t
+-*
+-*
+-__restrict
+-__endptr
+-,
+-int
+-__base
+-)
+-__attribute__
+-(
+-(
+-__nothrow__
+-,
+-__leaf__
+-)
+-)
+-;
+ static
+ inline
+ _Bool
+@@ -35742,18 +35565,6 @@
+ ui_height
+ =
+ 240
+-,
+-rf_plot_width
+-=
+-228
+-,
+-rf_plot_height
+-=
+-166
+-;
+-static
+-_Bool
+-rf_native_canvas
+ ;
+ static
+ const
+@@ -35939,7 +35750,7 @@
+ uint8_t
+ history
+ [
+-228u
++228
+ ]
+ [
+ 438
+@@ -36136,7 +35947,7 @@
+ uint32_t
+ history_times
+ [
+-228u
++228
+ ]
+ ;
+ static
+@@ -36478,126 +36289,6 @@
+ }
+ static
+ _Bool
+-native_plot_page
+-(
+-void
+-)
+-{
+-return
+-rf_native_canvas
+-&&
+-page
+-==
+-PAGE_MAIN
+-&&
+-started
+-&&
+-view
+-<
+-2
+-;
+-}
+-static
+-int
+-plot_screen_width
+-(
+-void
+-)
+-{
+-return
+-rf_native_canvas
+-?
+-app
+-->
+-screen_width
+-(
+-)
+-:
+-240
+-;
+-}
+-static
+-int
+-plot_screen_height
+-(
+-void
+-)
+-{
+-return
+-rf_native_canvas
+-?
+-app
+-->
+-screen_height
+-(
+-)
+-:
+-ui_height
+-;
+-}
+-static
+-int
+-header_x
+-(
+-int
+-x
+-)
+-{
+-return
+-native_plot_page
+-(
+-)
+-?
+-(
+-x
+->=
+-188
+-?
+-plot_screen_width
+-(
+-)
+--
+-240
+-+
+-x
+-:
+-x
+-*
+-(
+-plot_screen_width
+-(
+-)
+--
+-55
+-)
+-/
+-185
+-)
+-:
+-x
+-;
+-}
+-static
+-int
+-footer_y
+-(
+-void
+-)
+-{
+-return
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_height
+-(
+-)
+-:
+-ui_height
+-;
+-}
+-static
+-_Bool
+ ui_stretched
+ (
+ void
+@@ -36645,91 +36336,12 @@
+ }
+ static
+ int
+-native_page_height
+-(
+-void
+-)
+-{
+-return
+-page
+-==
+-PAGE_CONTROLS
+-?
+-ui_height
+-:
+-240
+-;
+-}
+-static
+-int
+-native_edge
+-(
+-int
+-value
+-,
+-int
+-physical
+-,
+-int
+-logical
+-)
+-{
+-return
+-value
+->=
+-0
+-?
+-(
+-value
+-*
+-physical
+-+
+-logical
+--
+-1
+-)
+-/
+-logical
+-:
+-value
+-*
+-physical
+-/
+-logical
+-;
+-}
+-static
+-int
+ ui_x
+ (
+ int
+ x
+ )
+ {
+-if
+-(
+-rf_native_canvas
+-)
+-return
+-native_plot_page
+-(
+-)
+-?
+-x
+-:
+-native_edge
+-(
+-x
+-,
+-app
+-->
+-screen_width
+-(
+-)
+-,
+-240
+-)
+-;
+ return
+ x
+ *
+@@ -36764,32 +36376,6 @@
+ y
+ )
+ {
+-if
+-(
+-rf_native_canvas
+-)
+-return
+-native_plot_page
+-(
+-)
+-?
+-y
+-:
+-native_edge
+-(
+-y
+-,
+-app
+-->
+-screen_height
+-(
+-)
+-,
+-native_page_height
+-(
+-)
+-)
+-;
+ return
+ paper
+ ?
+@@ -36838,42 +36424,6 @@
+ x
+ )
+ {
+-if
+-(
+-rf_native_canvas
+-)
+-return
+-x
+-<
+-0
+-||
+-x
+->=
+-app
+-->
+-screen_width
+-(
+-)
+-?
+--
+-1
+-:
+-native_plot_page
+-(
+-)
+-?
+-x
+-:
+-x
+-*
+-240
+-/
+-app
+-->
+-screen_width
+-(
+-)
+-;
+ return
+ paper
+ ?
+@@ -36899,44 +36449,6 @@
+ y
+ )
+ {
+-if
+-(
+-rf_native_canvas
+-)
+-return
+-y
+-<
+-0
+-||
+-y
+->=
+-app
+-->
+-screen_height
+-(
+-)
+-?
+--
+-1
+-:
+-native_plot_page
+-(
+-)
+-?
+-y
+-:
+-y
+-*
+-native_page_height
+-(
+-)
+-/
+-app
+-->
+-screen_height
+-(
+-)
+-;
+ return
+ paper
+ ?
+@@ -40976,9 +40488,7 @@
+ status
+ )
+ ,
+-"%s ROOM %"
+-"u"
+-" / %u"
++"%s ROOM %u / %u"
+ ,
+ running
+ ?
+@@ -41411,9 +40921,7 @@
+ ->
+ kind
+ ?
+-"%s / %"
+-"u"
+-" FRAMES"
++"%s / %u FRAMES"
+ :
+ "TAP + TO CAPTURE"
+ ,
+@@ -41754,9 +41262,7 @@
+ detail
+ )
+ ,
+-"%"
+-"u"
+-" SAVED FRAMES"
++"%u SAVED FRAMES"
+ ,
+ s
+ ->
+@@ -45684,18 +45190,12 @@
+ event_initialized
+ &&
+ (
+-(
+ rf_bulk
+ ->
+ event_files
+ )
+ .
+ retained
+-||
+-event_data_scope
+-.
+-retained
+-)
+ ;
+ }
+ static
+@@ -50157,11 +49657,7 @@
+ caption
+ )
+ ,
+-"SHIFT %+d bands %"
+-"u"
+-" / %"
+-"u"
+-" MHz"
++"SHIFT %+d bands %u / %u MHz"
+ ,
+ shift
+ ,
+@@ -50472,9 +49968,7 @@
+ caption
+ )
+ ,
+-"SPAN %"
+-"u"
+-" ms / %u ONSETS"
++"SPAN %u ms / %u ONSETS"
+ ,
+ e
+ ->
+@@ -50509,11 +50003,7 @@
+ caption
+ )
+ ,
+-"RISE %"
+-"u"
+-" / FALL %"
+-"u"
+-" ms"
++"RISE %u / FALL %u ms"
+ ,
+ e
+ ->
+@@ -50548,9 +50038,7 @@
+ caption
+ )
+ ,
+-"PEAK %"
+-"u"
+-" MHz / %u BURSTS"
++"PEAK %u MHz / %u BURSTS"
+ ,
+ rf_coord_hz
+ (
+@@ -50974,9 +50462,7 @@
+ ->
+ id
+ ?
+-"%u %s / %"
+-"u"
+-" ms"
++"%u %s / %u ms"
+ :
+ "%u EMPTY"
+ ,
+@@ -51030,9 +50516,7 @@
+ caption
+ )
+ ,
+-"%s%"
+-"u"
+-" MHz / %u ONSETS"
++"%s%u MHz / %u ONSETS"
+ ,
+ e
+ ->
+@@ -76486,13 +75970,6 @@
+ =
+ 1
+ ;
+-if
+-(
+-!
+-temporal_retained
+-(
+-)
+-)
+ notify
+ (
+ "SHARED MODELS / RETRY SAVE"
+@@ -80898,10 +80375,7 @@
+ ;
+ i
+ <
+-(
+-unsigned
+-)
+-rf_plot_width
++228
+ ;
+ i
+ ++
+@@ -80926,7 +80400,11 @@
+ (
+ unsigned
+ )
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ ;
+ i
+ ++
+@@ -81650,7 +81128,7 @@
+ ,
+ spec_db
+ ,
+-rf_plot_width
++228
+ )
+ ;
+ rf_dsp_resample_values
+@@ -81668,7 +81146,11 @@
+ ,
+ fall_db
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ )
+ ;
+ for
+@@ -81680,10 +81162,7 @@
+ ;
+ i
+ <
+-(
+-unsigned
+-)
+-rf_plot_width
++228
+ ;
+ i
+ ++
+@@ -81744,86 +81223,36 @@
+ unsigned
+ )
+ (
+-rf_plot_height
+-<
+-438
+-?
+-rf_plot_height
+-:
+-438
++ui_height
++-
++74
+ )
+ ;
+ y
+ ++
+ )
+-{
+-unsigned
+-row
+-=
+-(
+-rf_plot_height
+-<
+-438
+-?
+-rf_plot_height
+-:
+-438
+-)
+->
+-1
+-?
++(
++rf_bulk
++->
++history
++)
++[
++history_next
++]
++[
+ y
+-*
+-(
+-unsigned
+-)
+-(
+-rf_plot_height
+--
+-1
+-)
+-/
+-(
+-unsigned
+-)
+-(
+-(
+-rf_plot_height
+-<
+-438
+-?
+-rf_plot_height
+-:
+-438
+-)
+--
+-1
+-)
+-:
+-0
+-;
+-(
+-rf_bulk
+-->
+-history
+-)
+-[
+-history_next
+-]
++]
++=
++(
++uint8_t
++)
++(
++(
++uint32_t
++)
++fall_levels
+ [
+ y
+-]
+-=
+-(
+-uint8_t
+-)
+-(
+-(
+-uint32_t
+-)
+-fall_levels
+-[
+-row
+ ]
+ *
+ 255
+@@ -81831,7 +81260,6 @@
+ 32767
+ )
+ ;
+-}
+ history_times
+ [
+ history_next
+@@ -81847,13 +81275,13 @@
+ 1
+ )
+ %
+-228u
++228
+ ;
+ if
+ (
+ history_count
+ <
+-228u
++228
+ )
+ history_count
+ ++
+@@ -83752,72 +83180,54 @@
+ void
+ )
+ {
+-int
+-offset
+-=
+-header_x
++round_rect
+ (
+ 213
+-)
+--
+-213
++,
++14
++,
++24
++,
++24
++,
++12
++,
++0x0e4f5cu
++)
+ ;
+ round_rect
+ (
+-213
+-+
+-offset
+-,
+-14
+-,
+-24
+-,
+-24
+-,
+-12
+-,
+-0x0e4f5cu
++214
++,
++15
++,
++22
++,
++22
++,
++11
++,
++0
+ )
+ ;
+ round_rect
+ (
+-214
+-+
+-offset
+-,
+-15
+-,
+-22
+-,
+-22
+-,
+-11
+-,
+-0
++220
++,
++21
++,
++10
++,
++10
++,
++5
++,
++0x19e3ffu
+ )
+ ;
+ round_rect
+ (
+-220
+-+
+-offset
+-,
+-21
+-,
+-10
+-,
+-10
+-,
+-5
+-,
+-0x19e3ffu
+-)
+-;
+-round_rect
+-(
+ 222
+-+
+-offset
+ ,
+ 23
+ ,
+@@ -83893,8 +83303,6 @@
+ fill
+ (
+ x
+-+
+-offset
+ ,
+ y
+ ,
+@@ -84050,20 +83458,9 @@
+ {
+ tab
+ (
+-header_x
+-(
+ 4
+-)
+-,
+-header_x
+-(
+-55
+-)
+--
+-header_x
+-(
+-4
+-)
++,
++51
+ ,
+ "SPEC"
+ ,
+@@ -84074,20 +83471,9 @@
+ ;
+ tab
+ (
+-header_x
+-(
+ 58
+-)
+-,
+-header_x
+-(
+-108
+-)
+--
+-header_x
+-(
+-58
+-)
++,
++50
+ ,
+ "FALL"
+ ,
+@@ -84098,20 +83484,9 @@
+ ;
+ tab
+ (
+-header_x
+-(
+ 111
+-)
+-,
+-header_x
+-(
+-185
+-)
+--
+-header_x
+-(
+-111
+-)
++,
++74
+ ,
+ "MONITOR"
+ ,
+@@ -84127,21 +83502,9 @@
+ 2
+ )
+ {
+-int
+-offset
+-=
+-header_x
++round_rect
+ (
+ 188
+-)
+--
+-188
+-;
+-round_rect
+-(
+-188
+-+
+-offset
+ ,
+ 14
+ ,
+@@ -84170,8 +83533,6 @@
+ round_rect
+ (
+ 189
+-+
+-offset
+ ,
+ 15
+ ,
+@@ -84198,14 +83559,10 @@
+ line
+ (
+ 193
+-+
+-offset
+ ,
+ 20
+ ,
+ 201
+-+
+-offset
+ ,
+ 20
+ ,
+@@ -84215,14 +83572,10 @@
+ line
+ (
+ 201
+-+
+-offset
+ ,
+ 20
+ ,
+ 206
+-+
+-offset
+ ,
+ 26
+ ,
+@@ -84232,14 +83585,10 @@
+ line
+ (
+ 206
+-+
+-offset
+ ,
+ 26
+ ,
+ 200
+-+
+-offset
+ ,
+ 32
+ ,
+@@ -84249,14 +83598,10 @@
+ line
+ (
+ 200
+-+
+-offset
+ ,
+ 32
+ ,
+ 193
+-+
+-offset
+ ,
+ 25
+ ,
+@@ -84266,14 +83611,10 @@
+ line
+ (
+ 193
+-+
+-offset
+ ,
+ 25
+ ,
+ 193
+-+
+-offset
+ ,
+ 20
+ ,
+@@ -84283,8 +83624,6 @@
+ fill
+ (
+ 195
+-+
+-offset
+ ,
+ 22
+ ,
+@@ -84333,9 +83672,13 @@
+ =
+ waterfall
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ ;
+ for
+ (
+@@ -84427,7 +83770,7 @@
+ ;
+ x
+ <
+-rf_plot_width
++228
+ ;
+ x
+ +=
+@@ -84474,7 +83817,11 @@
+ ,
+ 0
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 16
+ )
+@@ -84507,7 +83854,11 @@
+ ,
+ 1
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ ,
+ 0x12262bu
+ )
+@@ -84539,7 +83890,7 @@
+ ,
+ 0
+ ,
+-rf_plot_width
++228
+ -
+ tw
+ )
+@@ -84562,7 +83913,7 @@
+ int
+ end_left
+ =
+-rf_plot_width
++228
+ -
+ text_width
+ (
+@@ -84606,7 +83957,11 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 16
+ ,
+@@ -84679,7 +84034,11 @@
+ =
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ (
+ db
+@@ -84687,7 +84046,11 @@
+ 90
+ )
+ *
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ /
+ 90
+ ;
+@@ -84729,14 +84092,22 @@
+ =
+ 46
+ +
+-rf_plot_height
++(
++ui_height
+ -
++74
++)
++-
+ (
+ int
+ )
+ pct
+ *
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ /
+ 100
+ ;
+@@ -84765,7 +84136,11 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -84781,7 +84156,7 @@
+ ,
+ y
+ ,
+-rf_plot_width
++228
+ ,
+ 1
+ ,
+@@ -84807,7 +84182,11 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 33
+ )
+@@ -84881,9 +84260,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ int
+@@ -84946,7 +84329,7 @@
+ ,
+ 112
+ ,
+-rf_plot_width
++228
+ -
+ 4
+ )
+@@ -84963,7 +84346,7 @@
+ ?
+ 6
+ +
+-rf_plot_width
++228
+ -
+ pill_w
+ -
+@@ -84981,7 +84364,7 @@
+ ,
+ 2
+ ,
+-rf_plot_width
++228
+ -
+ pill_w
+ -
+@@ -85012,7 +84395,11 @@
+ ,
+ 2
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 30
+ )
+@@ -85024,283 +84411,6 @@
+ }
+ static
+ void
+-draw_context_status
+-(
+-void
+-)
+-{
+-int
+-x
+-=
+-6
+-+
+-(
+-rf_native_canvas
+-?
+-2
+-:
+-5
+-)
+-,
+-y
+-=
+-46
+-+
+-rf_plot_height
+-+
+-(
+-rf_native_canvas
+-?
+-1
+-:
+--
+-55
+-)
+-;
+-int
+-width
+-=
+-rf_native_canvas
+-?
+-rf_plot_width
+--
+-4
+-:
+-218
+-;
+-char
+-detected
+-[
+-48
+-]
+-;
+-if
+-(
+-cfa_room
+-.
+-slot
+->=
+-0
+-)
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"ROOM %.16s %u%%"
+-,
+-cfa_name
+-(
+-CF_ROOM
+-,
+-"UNKNOWN"
+-)
+-,
+-(
+-unsigned
+-)
+-(
+-cfa_room
+-.
+-confidence
+-*
+-100.f
+-)
+-)
+-;
+-else
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"ROOM UNKNOWN"
+-)
+-;
+-fill
+-(
+-x
+-,
+-y
+-,
+-width
+-,
+-17
+-,
+-0
+-)
+-;
+-text
+-(
+-1
+-,
+-x
+-+
+-2
+-,
+-y
+-,
+-width
+--
+-4
+-,
+-detected
+-,
+-0xffffffu
+-)
+-;
+-_Bool
+-recognized
+-=
+-cfa_event
+-.
+-slot
+->=
+-0
+-;
+-if
+-(
+-recognized
+-)
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"EVENT %.16s %u%%"
+-,
+-cfa_name
+-(
+-CF_EVENT
+-,
+-"UNKNOWN"
+-)
+-,
+-(
+-unsigned
+-)
+-(
+-cfa_event
+-.
+-confidence
+-*
+-100.f
+-)
+-)
+-;
+-else
+-if
+-(
+-rf_native_canvas
+-&&
+-event_slot
+->=
+-0
+-&&
+-!
+-(
+-rf_bulk
+-->
+-event_match
+-)
+-.
+-complete
+-)
+-{
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"EVENT %.16s %u%%"
+-,
+-signatures
+-[
+-event_slot
+-]
+-.
+-name
+-,
+-event_confidence
+-)
+-;
+-recognized
+-=
+-1
+-;
+-}
+-else
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"EVENT UNKNOWN"
+-)
+-;
+-fill
+-(
+-x
+-,
+-y
+-+
+-18
+-,
+-width
+-,
+-17
+-,
+-0
+-)
+-;
+-text
+-(
+-1
+-,
+-x
+-+
+-2
+-,
+-y
+-+
+-18
+-,
+-width
+--
+-4
+-,
+-detected
+-,
+-recognized
+-?
+-0x3dff9au
+-:
+-0x6b8288u
+-)
+-;
+-}
+-static
+-void
+ draw_plot
+ (
+ void
+@@ -85315,94 +84425,68 @@
+ {
+ for
+ (
+-int
++unsigned
+ x
+ =
+ 0
+ ;
+ x
+ <
+-rf_plot_width
++history_count
+ ;
+ x
+ ++
+ )
+ {
+ unsigned
+-age
+-=
+-(
+-unsigned
+-)
+-(
+-rf_plot_width
+--
+-1
+--
+-x
+-)
+-*
+-228u
+-/
+-(
+-unsigned
+-)
+-rf_plot_width
+-;
+-if
+-(
+-age
+->=
+-history_count
+-)
+-continue
+-;
+-unsigned
+ source
+ =
+ (
+ history_next
+ +
+-228u
++228
+ -
+-1u
++history_count
+++
++x
++)
++%
++228
++;
++unsigned
++at
++=
++228
+ -
+-age
+-)
+-%
+-228u
++history_count
+++
++x
+ ;
+ unsigned
+ alpha
+ =
+-x
++at
+ <
+ 12
+ ?
+-(
+-unsigned
+-)
+-x
++at
+ *
+ 255
+ /
+ 12
+ :
+-x
++at
+ >
+-rf_plot_width
++228
+ -
+ 13
+ ?
+ (
+-unsigned
+-)
+-(
+-rf_plot_width
++228
+ -
+ 1
+ -
+-x
++at
+ )
+ *
+ 255
+@@ -85413,67 +84497,39 @@
+ ;
+ for
+ (
+-int
++unsigned
+ y
+ =
+ 0
+ ;
+ y
+ <
+-rf_plot_height
++(
++unsigned
++)
++(
++ui_height
++-
++74
++)
+ ;
+ y
+ ++
+ )
+-{
+-unsigned
+-row
+-=
+-rf_plot_height
+->
+-1
+-?
+-(
+-unsigned
+-)
+-y
+-*
+-(
+-unsigned
+-)
+-(
+-(
+-rf_plot_height
+-<
+-438
+-?
+-rf_plot_height
+-:
+-438
+-)
+--
+-1
+-)
+-/
+-(
+-unsigned
+-)
+-(
+-rf_plot_height
+--
+-1
+-)
+-:
+-0
+-;
+ fill
+ (
+ 6
+ +
+-x
++(
++int
++)
++at
+ ,
+ 46
+ +
++(
++int
++)
+ y
+ ,
+ 1
+@@ -85493,7 +84549,7 @@
+ source
+ ]
+ [
+-row
++y
+ ]
+ ]
+ ,
+@@ -85501,7 +84557,6 @@
+ )
+ )
+ ;
+-}
+ }
+ draw_axes
+ (
+@@ -85522,24 +84577,24 @@
+ (
+ history_next
+ +
+-228u
++228
+ -
+ history_count
+ )
+ %
+-228u
++228
+ ,
+ last
+ =
+ (
+ history_next
+ +
+-228u
++228
+ -
+ 1u
+ )
+ %
+-228u
++228
+ ;
+ uint32_t
+ elapsed
+@@ -85569,11 +84624,7 @@
+ span
+ )
+ ,
+-"%u BURSTS / %"
+-"u"
+-".%"
+-"u"
+-" s"
++"%u BURSTS / %u.%u s"
+ ,
+ history_count
+ ,
+@@ -85623,11 +84674,15 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 18
+ ,
+-rf_plot_width
++228
+ -
+ span_left
+ ,
+@@ -85648,11 +84703,15 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 18
+ ,
+-rf_plot_width
++228
+ -
+ span_left
+ -
+@@ -85697,7 +84756,11 @@
+ =
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ ,
+@@ -85714,7 +84777,7 @@
+ ;
+ x
+ <
+-rf_plot_width
++228
+ ;
+ x
+ ++
+@@ -85725,10 +84788,14 @@
+ =
+ 46
+ +
+-rf_plot_height
++(
++ui_height
+ -
+-1
++74
++)
+ -
++1
++-
+ (
+ int
+ )
+@@ -85742,7 +84809,11 @@
+ ]
+ *
+ (
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -85754,10 +84825,14 @@
+ =
+ 46
+ +
+-rf_plot_height
++(
++ui_height
+ -
+-1
++74
++)
+ -
++1
++-
+ (
+ int
+ )
+@@ -85771,7 +84846,11 @@
+ ]
+ *
+ (
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -85792,7 +84871,11 @@
+ <
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 17
+ ;
+@@ -85821,14 +84904,22 @@
+ (
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ fy
+ )
+ *
+ 140
+ /
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ )
+ )
+ ;
+@@ -85899,11 +84990,15 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 17
+ ,
+-rf_plot_width
++228
+ ,
+ 17
+ ,
+@@ -86007,9 +85102,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ uint32_t
+@@ -86046,9 +85145,13 @@
+ ==
+ 1
+ ?
+-rf_plot_width
++228
+ :
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 18
+ ;
+@@ -86148,7 +85251,11 @@
+ ,
+ 0
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -86165,7 +85272,11 @@
+ ,
+ 1
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ clamp_int
+ (
+@@ -86177,7 +85288,11 @@
+ ,
+ 0
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -86201,7 +85316,7 @@
+ ,
+ 0
+ ,
+-rf_plot_width
++228
+ -
+ 1
+ )
+@@ -86220,7 +85335,7 @@
+ ,
+ 1
+ ,
+-rf_plot_width
++228
+ -
+ clamp_int
+ (
+@@ -86232,7 +85347,7 @@
+ ,
+ 0
+ ,
+-rf_plot_width
++228
+ -
+ 1
+ )
+@@ -86268,7 +85383,11 @@
+ ,
+ 1
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 17
+ )
+@@ -86319,7 +85438,7 @@
+ ?
+ 6
+ +
+-rf_plot_width
++228
+ -
+ 8
+ -
+@@ -86331,7 +85450,7 @@
+ (
+ p
+ >
+-rf_plot_width
++228
+ -
+ 90
+ ?
+@@ -86347,7 +85466,7 @@
+ ,
+ 0
+ ,
+-rf_plot_width
++228
+ -
+ tw
+ )
+@@ -86392,9 +85511,6 @@
+ ;
+ if
+ (
+-!
+-rf_native_canvas
+-&&
+ event_slot
+ >=
+ 0
+@@ -86444,7 +85560,11 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 37
+ ,
+@@ -86465,7 +85585,11 @@
+ ,
+ 46
+ +
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 37
+ ,
+@@ -86477,8 +85601,216 @@
+ )
+ ;
+ }
+-draw_context_status
+-(
++char
++detected
++[
++48
++]
++;
++if
++(
++cfa_room
++.
++slot
++>=
++0
++)
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"ROOM %.16s %u%%"
++,
++cfa_name
++(
++CF_ROOM
++,
++"UNKNOWN"
++)
++,
++(
++unsigned
++)
++(
++cfa_room
++.
++confidence
++*
++100.f
++)
++)
++;
++else
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"ROOM UNKNOWN"
++)
++;
++fill
++(
++6
+++
++5
++,
++46
+++
++(
++ui_height
++-
++74
++)
++-
++55
++,
++218
++,
++17
++,
++0
++)
++;
++text
++(
++1
++,
++6
+++
++7
++,
++46
+++
++(
++ui_height
++-
++74
++)
++-
++55
++,
++214
++,
++detected
++,
++0xffffffu
++)
++;
++if
++(
++cfa_event
++.
++slot
++>=
++0
++)
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"EVENT %.16s %u%%"
++,
++cfa_name
++(
++CF_EVENT
++,
++"UNKNOWN"
++)
++,
++(
++unsigned
++)
++(
++cfa_event
++.
++confidence
++*
++100.f
++)
++)
++;
++else
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"EVENT UNKNOWN"
++)
++;
++fill
++(
++6
+++
++5
++,
++46
+++
++(
++ui_height
++-
++74
++)
++-
++37
++,
++218
++,
++17
++,
++0
++)
++;
++text
++(
++1
++,
++6
+++
++7
++,
++46
+++
++(
++ui_height
++-
++74
++)
++-
++37
++,
++214
++,
++detected
++,
++cfa_event
++.
++slot
++>=
++0
++?
++0x3dff9au
++:
++0x6b8288u
+ )
+ ;
+ if
+@@ -86528,9 +85860,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ char
+@@ -86558,7 +85894,7 @@
+ +
+ p
+ ,
+-rf_plot_width
++228
+ ,
+ 1
+ ,
+@@ -86576,7 +85912,11 @@
+ ,
+ 1
+ ,
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 18
+ ,
+@@ -86592,7 +85932,7 @@
+ ?
+ 6
+ +
+-rf_plot_width
++228
+ -
+ 9
+ :
+@@ -86612,10 +85952,14 @@
+ :
+ 46
+ +
+-rf_plot_height
++(
++ui_height
+ -
+-1
++74
++)
+ -
++1
++-
+ (
+ int
+ )
+@@ -86629,7 +85973,11 @@
+ ]
+ *
+ (
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ -
+ 1
+ )
+@@ -89107,9 +88455,7 @@
+ ,
+ 8
+ ,
+-footer_y
+-(
+-)
++ui_height
+ -
+ 22
+ ,
+@@ -89124,21 +88470,9 @@
+ (
+ 1
+ ,
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_width
+-(
+-)
+--
+-57
+-:
+ 183
+ ,
+-footer_y
+-(
+-)
++ui_height
+ -
+ 22
+ ,
+@@ -89173,9 +88507,7 @@
+ (
+ 150
+ ,
+-footer_y
+-(
+-)
++ui_height
+ -
+ 15
+ ,
+@@ -89337,7 +88669,6 @@
+ 0
+ ,
+ (
+-(
+ 13
+ *
+ 48
+@@ -89351,27 +88682,6 @@
+ -
+ 48
+ )
+-)
+->
+-0
+-?
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+-:
+-0
+ )
+ )
+ ;
+@@ -89649,11 +88959,7 @@
+ value
+ )
+ ,
+-"%"
+-"u"
+-".%"
+-"u"
+-"M"
++"%u.%uM"
+ ,
+ prefs
+ .
+@@ -89684,11 +88990,7 @@
+ value
+ )
+ ,
+-"%"
+-"u"
+-".%"
+-"u"
+-"M"
++"%u.%uM"
+ ,
+ dsp_config
+ .
+@@ -90150,9 +89452,7 @@
+ name
+ )
+ ,
+-"RF %"
+-"u"
+-"M / RECEIVER SETTINGS >"
++"RF %uM / RECEIVER SETTINGS >"
+ ,
+ sample_rate
+ /
+@@ -90219,7 +89519,43 @@
+ ,
+ thumb
+ =
+-(
++track
++*
++track
++/
++(
++13
++*
++48
++)
++;
++fill
++(
++236
++,
++48
++,
++2
++,
++track
++,
++0x12262bu
++)
++;
++fill
++(
++236
++,
++48
+++
++controls_scroll
++*
++(
++track
++-
++thumb
++)
++/
+ (
+ 13
+ *
+@@ -90234,146 +89570,6 @@
+ -
+ 48
+ )
+-)
+->
+-0
+-?
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+-:
+-0
+-)
+-?
+-track
+-*
+-track
+-/
+-(
+-13
+-*
+-48
+-)
+-:
+-track
+-;
+-fill
+-(
+-236
+-,
+-48
+-,
+-2
+-,
+-track
+-,
+-0x12262bu
+-)
+-;
+-fill
+-(
+-236
+-,
+-48
+-+
+-(
+-(
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+->
+-0
+-?
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+-:
+-0
+-)
+-?
+-controls_scroll
+-*
+-(
+-track
+--
+-thumb
+-)
+-/
+-(
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+->
+-0
+-?
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+-:
+-0
+-)
+-:
+-0
+ )
+ ,
+ 2
+@@ -91505,11 +90701,7 @@
+ ,
+ 32
+ ,
+-"%"
+-"u"
+-".%03"
+-"u"
+-" MHz"
++"%u.%03u MHz"
+ ,
+ i
+ ->
+@@ -91537,9 +90729,7 @@
+ ,
+ 32
+ ,
+-"%"
+-"u"
+-" MSa/s"
++"%u MSa/s"
+ ,
+ i
+ ->
+@@ -91559,9 +90749,7 @@
+ ,
+ 32
+ ,
+-"%"
+-"u"
+-" MHz"
++"%u MHz"
+ ,
+ i
+ ->
+@@ -91768,9 +90956,7 @@
+ ,
+ 32
+ ,
+-"%"
+-"u"
+-" RAW"
++"%u RAW"
+ ,
+ value
+ )
+@@ -92829,9 +92015,7 @@
+ started
+ )
+ return
+-footer_y
+-(
+-)
++ui_height
+ -
+ 42
+ ;
+@@ -95427,9 +94611,13 @@
+ ,
+ 46
+ ,
+-rf_plot_width
+-,
+-rf_plot_height
++228
++,
++(
++ui_height
++-
++74
++)
+ )
+ &&
+ !
+@@ -95497,9 +94685,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ contact_drag
+@@ -95537,9 +94729,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ cursor_visible
+@@ -95623,11 +94819,15 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
+ -
++74
++)
++-
+ 1
+ :
+-rf_plot_width
++228
+ -
+ 1
+ )
+@@ -95674,9 +94874,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ cursor_visible
+@@ -95821,7 +95025,6 @@
+ controls_scroll
+ =
+ (
+-(
+ 13
+ *
+ 48
+@@ -95835,27 +95038,6 @@
+ -
+ 48
+ )
+-)
+->
+-0
+-?
+-(
+-13
+-*
+-48
+--
+-(
+-(
+-ui_height
+--
+-46
+-)
+--
+-48
+-)
+-)
+-:
+-0
+ )
+ ;
+ notify
+@@ -96276,35 +95458,11 @@
+ ||
+ x
+ >=
+-(
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_width
+-(
+-)
+-:
+ 240
+-)
+ ||
+ y
+ >=
+ (
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_height
+-(
+-)
+-:
+-rf_native_canvas
+-?
+-native_page_height
+-(
+-)
+-:
+ ui_stretched
+ (
+ )
+@@ -97069,17 +96227,11 @@
+ (
+ x
+ >=
+-header_x
+-(
+ 4
+-)
+ &&
+ x
+ <
+-header_x
+-(
+ 55
+-)
+ )
+ {
+ view
+@@ -97100,17 +96252,11 @@
+ (
+ x
+ >=
+-header_x
+-(
+ 58
+-)
+ &&
+ x
+ <
+-header_x
+-(
+ 108
+-)
+ )
+ {
+ view
+@@ -97131,17 +96277,11 @@
+ (
+ x
+ >=
+-header_x
+-(
+ 111
+-)
+ &&
+ x
+ <
+-header_x
+-(
+ 185
+-)
+ )
+ {
+ view
+@@ -97162,17 +96302,11 @@
+ (
+ x
+ >=
+-header_x
+-(
+ 188
+-)
+ &&
+ x
+ <
+-header_x
+-(
+ 210
+-)
+ &&
+ view
+ !=
+@@ -97216,17 +96350,11 @@
+ (
+ x
+ >=
+-header_x
+-(
+ 213
+-)
+ &&
+ x
+ <
+-header_x
+-(
+ 240
+-)
+ )
+ {
+ list_scroll
+@@ -97609,9 +96737,13 @@
+ ,
+ 46
+ ,
+-rf_plot_width
+-,
+-rf_plot_height
++228
++,
++(
++ui_height
++-
++74
++)
+ )
+ )
+ {
+@@ -97647,9 +96779,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ if
+@@ -97691,9 +96827,13 @@
+ ==
+ 1
+ ?
+-rf_plot_height
++(
++ui_height
++-
++74
++)
+ :
+-rf_plot_width
++228
+ )
+ ;
+ }
+@@ -97709,17 +96849,13 @@
+ (
+ y
+ >=
+-footer_y
+-(
+-)
++ui_height
+ -
+ 24
+ &&
+ y
+ <
+-footer_y
+-(
+-)
++ui_height
+ )
+ {
+ if
+@@ -97730,19 +96866,7 @@
+ &&
+ x
+ <
+-(
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_width
+-(
+-)
+--
+-90
+-:
+ 150
+-)
+ )
+ *
+ toggle_requested
+@@ -97754,33 +96878,11 @@
+ (
+ x
+ >=
+-(
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_width
+-(
+-)
+--
+-86
+-:
+ 154
+-)
+ &&
+ x
+ <
+-(
+-native_plot_page
+-(
+-)
+-?
+-plot_screen_width
+-(
+-)
+-:
+ 240
+-)
+ )
+ {
+ if
+@@ -98779,9 +97881,7 @@
+ b
+ )
+ ,
+-"%"
+-"u"
+-" WINDOWS / %s"
++"%u WINDOWS / %s"
+ ,
+ p
+ ->
+@@ -100483,20 +99583,6 @@
+ (
+ )
+ ;
+-if
+-(
+-paper
+-&&
+-app
+-->
+-screen_width
+-(
+-)
+-<
+-240
+-)
+-return
+-;
+ ui_height
+ =
+ paper
+@@ -100528,62 +99614,6 @@
+ ui_height
+ >
+ 512
+-)
+-return
+-;
+-rf_native_canvas
+-=
+-0
+-;
+-rf_plot_width
+-=
+-rf_native_canvas
+-?
+-app
+-->
+-screen_width
+-(
+-)
+--
+-12
+-:
+-228
+-;
+-rf_plot_height
+-=
+-rf_native_canvas
+-?
+-app
+-->
+-screen_height
+-(
+-)
+--
+-74
+--
+-36
+-:
+-ui_height
+--
+-74
+-;
+-if
+-(
+-rf_plot_width
+-<
+-1
+-||
+-rf_plot_height
+-<
+-1
+-||
+-rf_plot_width
+->
+-228
+-||
+-rf_plot_height
+->
+-438
+ )
+ return
+ ;

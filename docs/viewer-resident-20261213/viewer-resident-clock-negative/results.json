@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "resident_source_commit": "ca8255f90d028554ccdcaafc927da30eadb8060e",
+  "resident_source_sha256": "6fabcaa62f82a3805b510917cf92e353717cc946c1de4ff991ef192a4fd41d59",
+  "tests_source_commit": "137c9a366574c3e3fbed73d2abeeb36dee9706a9",
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O2",
+    "-DCANVAS_KIND=1",
+    "-DVIEWER_RESIDENT_CLIENT=1",
+    "-DFX_NATIVE_HAS_VIEW_SCALE=1",
+    "-DVIEWER_NATIVE_APP_SOURCE=\"/workspace/scratch/54ebd8356555/utilities-viewer-resident/Apps/model_viewer.c\"",
+    "-I/workspace/scratch/54ebd8356555/validation/viewer-resident-clock-negative/sdk/include",
+    "-I/workspace/scratch/54ebd8356555/utilities-viewer-resident/Apps",
+    "-I/workspace/scratch/54ebd8356555/viewer-resident-system/Services/canvas_host",
+    "/workspace/scratch/54ebd8356555/validation/viewer-resident-clock-negative/probe.c",
+    "-o",
+    "/workspace/scratch/54ebd8356555/validation/viewer-resident-clock-negative/probe"
+  ],
+  "results": [
+    {
+      "case": "resident-drain-clock-failed",
+      "returncode": 3,
+      "output": "FAIL /workspace/scratch/54ebd8356555/utilities-viewer-resident/test/canvas/viewer_resident_fixture.inc:145: !alive&&retained&&fx_retained"
+    },
+    {
+      "case": "resident-close-clock-failed",
+      "returncode": 3,
+      "output": "FAIL /workspace/scratch/54ebd8356555/validation/viewer-resident-clock-negative/probe.c:201: ++fx_yields<30000"
+    }
+  ],
+  "pre_fix_rejected": true
+}
