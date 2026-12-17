@@ -76,7 +76,9 @@ static const twatch_haptic_api_v1 haptic={1,sizeof(haptic),NULL,effect,stop_outp
 static const twatch_audio_out_api_v1 audio={1,sizeof(audio),NULL,audio_open,audio_write,gain,stop_output,stop_output};
 static const risc_platform_clock_api_v1 clock_api={1,sizeof(clock_api),NULL,now,sleep_ms};
 static const risc_realtime_control_api_v1 realtime={1,sizeof(realtime),NULL,realtime_read,seed};
-static bool gauge_read(void*c,risc_battery_sample_v1*out){(void)c;++io_count;*out=(risc_battery_sample_v1){4000,70,PORTABLE_POWER_STATUS_VALID|PORTABLE_POWER_BATTERY_PRESENT};return true;}
+static unsigned gauge_reads;
+unsigned scene_test_gauge_reads(void){return gauge_reads;}
+static bool gauge_read(void*c,risc_battery_sample_v1*out){(void)c;++io_count;++gauge_reads;*out=(risc_battery_sample_v1){4000,70,PORTABLE_POWER_STATUS_VALID|PORTABLE_POWER_BATTERY_PRESENT};return true;}
 static const risc_battery_gauge_api_v1 gauge={1,sizeof(gauge),NULL,gauge_read};
 static bool radio_active;static unsigned radio_polls,max_radio_polls;
 static int32_t field(void*c,uint32_t i,risc_telemetry_field_v1*out){++io_count;(void)c;if(i)return 0;*out=(risc_telemetry_field_v1){1,RISC_TELEMETRY_BATTERY_PERCENT,"Battery"};return 1;}

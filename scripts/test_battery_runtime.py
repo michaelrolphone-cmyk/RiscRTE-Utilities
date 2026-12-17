@@ -99,11 +99,22 @@ def run(runtime: Path, system: Path, output: Path, sanitize: bool) -> None:
               fixture=output/f'{profile}-{contract}-{mode}'
               contract_env=dict(env)
               contract_env.pop('BATTERY_ATOMIC',None)
+              contract_env.pop('BATTERY_X4_POLICY',None)
               if contract=='atomic':contract_env['BATTERY_ATOMIC']='1'
               shutil.copytree(staging,fixture,dirs_exist_ok=True,copy_function=link_replace)
               assert hashlib.sha256((fixture/'battery.elf').read_bytes()).hexdigest()==app_hash
               subprocess.run([str(executable),str(fixture),str(native_width),str(native_height),mode],env=contract_env,check=True)
               results.append({'profile':profile,'activation':mode,'storage_contract':contract,'width':native_width,'height':native_height,'app_sha256':app_hash,'passed':True})
+    # Mirror the archived X4 instance IDs without using private product files.
+    # Reuse the paper geometry, app module, and exact atomic namespace fixture.
+    for mode in ('demand','retained-providers'):
+        fixture=output/f'x4-grants-atomic-{mode}'
+        shutil.copytree(output/'paper',fixture,dirs_exist_ok=True,copy_function=link_replace)
+        assert hashlib.sha256((fixture/'battery.elf').read_bytes()).hexdigest()==app_hash
+        subprocess.run([str(executable),str(fixture),'800','480',mode],
+                       env={**env,'BATTERY_ATOMIC':'1','BATTERY_X4_POLICY':'1'},check=True)
+        results.append({'profile':'x4-grants','activation':mode,'storage_contract':'atomic',
+                        'width':800,'height':480,'app_sha256':app_hash,'passed':True})
     assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in provenance.items()), 'Source changed during qualification'
     (output/'results.json').write_text(json.dumps({'cases':results,'sanitize':sanitize,'scope':'actual host Runtime/provider/app; physical devices doubled','hardware':'not tested'},indent=2)+'\n')
     print('Battery actual Runtime paths passed; hardware doubled, no physical acceptance.')
