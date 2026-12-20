@@ -1,5 +1,6 @@
 /* Cooperative room/event inference. Fingerprints are copied, adapt in memory,
  * and are checkpointed by the app owner after capture has stopped. */
+#define PORTABLE_BOUNDED_TEMPORAL 1
 #include "ContextsServiceV1.h"
 #include "source_profile.h"
 #include "AudioInputV1.h"

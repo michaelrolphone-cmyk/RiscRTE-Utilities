@@ -64,7 +64,7 @@ static void event_neural_save(void){
  portable_audio_capture_resume();dirty=true;
 }
 static void event_neural_tick(void){
-#ifdef PORTABLE_SPECTRUM_NATIVE_UI
+#if defined(PORTABLE_SPECTRUM_NATIVE_UI) || defined(PORTABLE_SPECTRUM_LEARNING_GUARD)
  /* Shared room/event capture keeps its intent while paused or awaiting Save.
   * Do not let candidate promotion borrow its microphone for checkpoint I/O. */
  if(shared_learning_active())return;

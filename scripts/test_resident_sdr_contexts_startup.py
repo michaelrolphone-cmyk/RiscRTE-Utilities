@@ -38,6 +38,8 @@ def main():
     for folder in (drivers, shared / "include"):
         for header in folder.glob("*.h"):
             shutil.copyfile(header, sdk / header.name)
+    if "-DPORTABLE_RF_LABELED_CAPTURE" in flags:
+        shutil.copytree(shared / "include/rf_identity", sdk / "rf_identity", dirs_exist_ok=True)
     shutil.copytree(shared / "time", output / "time", dirs_exist_ok=True)
     includes = ["-I" + str(path) for path in (
         sdk, ROOT / "Apps",

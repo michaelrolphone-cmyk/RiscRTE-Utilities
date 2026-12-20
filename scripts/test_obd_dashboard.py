@@ -25,10 +25,17 @@ def run(runtime,system,drivers,out,sanitize):
  exe=out/'elm-test';subprocess.run([cc,*flags,str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'Apps/obd_dashboard/dashboard.c'),str(ROOT/'test/obd/diagnostics_test.c'),'-o',str(exe)],check=True);subprocess.run([str(exe)],env=env,check=True)
  exe=out/'readiness-test';subprocess.run([cc,*flags,str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'test/obd/readiness_test.c'),'-o',str(exe)],check=True);subprocess.run([str(exe)],env=env,check=True)
  exe=out/'lifecycle-test';subprocess.run([cc,*flags,str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'Apps/obd_dashboard/dashboard.c'),str(ROOT/'test/obd/lifecycle_test.c'),'-o',str(exe)],check=True);subprocess.run([str(exe)],env=env,check=True);subprocess.run([str(exe),'channel-labels'],env=env,check=True)
- exe=out/'app-test';subprocess.run([cc,*flags,str(system/'test/scene/telemetry_probe.c'),str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'Apps/obd_dashboard/dashboard.c'),str(ROOT/'test/obd/app_test.c'),'-o',str(exe)],check=True)
+ for variant in (False,True):
+  exe=out/('selection-test' if not variant else 'selection-side-by-side-test')
+  extra=['-DOBD_SIDE_BY_SIDE_TEST'] if variant else []
+  subprocess.run([cc,*flags,*extra,str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'Apps/obd_dashboard/dashboard.c'),
+                  str(ROOT/'test/obd/ui_selection_test.c'),'-o',str(exe)],check=True)
+  subprocess.run([str(exe)],env=env,check=True)
+ exe=out/'app-test';subprocess.run([cc,*flags,'-I'+str(system),str(ROOT/'test/obd/ui_regression_probe.c'),str(ROOT/'Apps/obd_dashboard/elm.c'),str(ROOT/'Apps/obd_dashboard/dashboard.c'),str(ROOT/'test/obd/app_test.c'),'-o',str(exe)],check=True)
  receipts=[]
  for width,height in ((480,800),(240,240),(240,320),(800,480)):
-  for scenario in range(26):
+  # The two in-flight regression gestures use fixed X4 screen coordinates.
+  for scenario in range(28 if (width,height)==(480,800) else 26):
    frames=out/'frames'/f'{width}x{height}'/str(scenario);frames.mkdir(parents=True,exist_ok=True)
    subprocess.run([str(exe),str(scenario),str(frames),str(width),str(height)],env=env,check=True,timeout=60)
    receipts.append(dict(width=width,height=height,scenario=scenario,sanitized=sanitize,success=True))

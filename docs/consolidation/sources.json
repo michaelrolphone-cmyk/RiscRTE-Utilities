@@ -1,0 +1,165 @@
+{
+  "main": "7dbeca01e4830606152347f775b5cf80331a2ec6",
+  "pull_requests": [
+    {
+      "pr": 41,
+      "title": "Add a truthful visual-only alarm service profile",
+      "head": "23a4887f1eeb7b7ce867c0e243158b899e43f0f8",
+      "tree": "8ae276b96abe2a544d417a470dde0851b7a31b10",
+      "fork": "d7ffcb57e54afcf4267701ea7d3cbc83651b34b3",
+      "changes": 10
+    },
+    {
+      "pr": 44,
+      "title": "Integrate X4 paper utilities and sensor Scanner",
+      "head": "bb81ab0cdc137e1b2fddcfbe191880c1c6e649ad",
+      "tree": "99d5b8a4e7853399672da2eca1947912734e94dd",
+      "fork": "16e99383d1c1b352200995be09600784e1282af1",
+      "changes": 116
+    },
+    {
+      "pr": 45,
+      "title": "Add opt-in native UTC visual alarm profile and Points timezone hooks",
+      "head": "4be6383256d0742dd724538d720bd5b5d3802f89",
+      "tree": "d839a72862c0dcc043a37d118159736c8cb8917f",
+      "fork": "23a4887f1eeb7b7ce867c0e243158b899e43f0f8",
+      "changes": 34
+    },
+    {
+      "pr": 46,
+      "title": "Reconcile Alarm lineages with tagged API 2 and checked sleep tickets",
+      "head": "637e13b0bce62ad49b756bec2468a6271d163fc7",
+      "tree": "7b779a7fb8e086092ea3fe0b5454d8a9a1c7be78",
+      "fork": "bb81ab0cdc137e1b2fddcfbe191880c1c6e649ad",
+      "changes": 49
+    },
+    {
+      "pr": 49,
+      "title": "Add awake Contexts monitoring and Nova7 room presets",
+      "head": "830858ccaf3d61082395ea5cab0ae67838d0f640",
+      "tree": "3b41b10367734352965c0c1143a069d9a83673fe",
+      "fork": "9ea379d7886f1a177e93651c1909d57a471bcd88",
+      "changes": 35
+    },
+    {
+      "pr": 50,
+      "title": "Import bounded Contexts models and fence retained capture cleanup",
+      "head": "8e65a923bb7806e885b5da7900cde15214613819",
+      "tree": "d388a4d0d5f24312131f90a1c35b1e3080ccf79f",
+      "fork": "830858ccaf3d61082395ea5cab0ae67838d0f640",
+      "changes": 41
+    },
+    {
+      "pr": 51,
+      "title": "Add tap-drag and two-finger XY scrolling to Watch and X4 touchpads",
+      "head": "ac9a000715e6967078756c3fe8e93da09b4ffe58",
+      "tree": "d0d2e7550de87c6039eada1cbb04305148e0c57c",
+      "fork": "bb81ab0cdc137e1b2fddcfbe191880c1c6e649ad",
+      "changes": 17
+    },
+    {
+      "pr": 52,
+      "title": "Add storage-scaled Points catalog, scheduling and copied face projection",
+      "head": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d",
+      "tree": "39a1fdef3719dddbd9ebfd9fb3750e15c856223c",
+      "fork": "ac9a000715e6967078756c3fe8e93da09b4ffe58",
+      "changes": 45
+    },
+    {
+      "pr": 53,
+      "title": "Publish the X4 RF-only Contexts service and resident paper editor",
+      "head": "918c730a10c6a80b116a6a3aa01e891641eeadd5",
+      "tree": "3eda15f12db3e628491fd5d84e1e867b235a15da",
+      "fork": "830858ccaf3d61082395ea5cab0ae67838d0f640",
+      "changes": 57
+    },
+    {
+      "pr": 54,
+      "title": "Recover BLE Scanner after transient cleanup refusal",
+      "head": "a1c24bfe9e2c9818d3d49f2534c9154bf0894ec9",
+      "tree": "0b8e8973c2178644e301d9d7bf7be0952ad2e4fa",
+      "fork": "642c5616415184f47212d818c0d22e16e8719201",
+      "changes": 125
+    },
+    {
+      "pr": 55,
+      "title": "Alarms 0.3.0: intent-driven scenes, independent alarm control and restored ELF lifecycle",
+      "head": "48d72c2c9d00e2f894af91feb269f5baa08beb39",
+      "tree": "1c9a1c25caaf7bf8347d68cce85dbecbab825523",
+      "fork": "e80172353fcb9e6519ca9d9b2a4d43c69c1bc91d",
+      "changes": 21
+    },
+    {
+      "pr": 56,
+      "title": "Integrate temporal room/event detection, learning and Contexts workflows",
+      "head": "82770aa9d09a687f9508e40a0fb61aae916acfd2",
+      "tree": "d68fae0a948a2265fe2689780c00bce2ddbffda5",
+      "fork": "918c730a10c6a80b116a6a3aa01e891641eeadd5",
+      "changes": 54
+    },
+    {
+      "pr": 57,
+      "title": "Keep utility logical state independent of display readiness",
+      "head": "f1c7771c21b4a02ffc43daeaef56356ec318a0f3",
+      "tree": "e0d42fc3b7e605b07e2e973a65dcc6990216aba0",
+      "fork": "dd36ee171164dd7526a8d9e7c5e5fc23ad29aed0",
+      "changes": 28
+    },
+    {
+      "pr": 65,
+      "title": "OBD 0.2.3: responsive sensor checkboxes and bounded list rendering",
+      "head": "5c6698dcd1d874e7c57f0b0e6b1ee0dec0803165",
+      "tree": "2b9c6d26db0ca9675044e2e6a6204929903bb199",
+      "fork": "b9eb53f88f28e8fa90716a5a2e75e099b464fb22",
+      "changes": 12
+    },
+    {
+      "pr": 66,
+      "title": "Recover delivered .106 side-by-side OBDTest sources",
+      "head": "dcbad832cff91f7988a8e43d84725650b9815953",
+      "tree": "21d04cb0a0d37bd4bb501c0f3168184889297bae",
+      "fork": "5c6698dcd1d874e7c57f0b0e6b1ee0dec0803165",
+      "changes": 4
+    },
+    {
+      "pr": 67,
+      "title": "Reproduce deployed X4 Scanner and integrate shared editor modal policy",
+      "head": "1ac4e3e177d5b6de5eb375e04ee9dd3a0002324b",
+      "tree": "b59dea90f7d2dfc4dbb5d083c8d2b758660d72ee",
+      "fork": "b2c0ad80c1825b7aae7b4485ee7f6a5cedc426ba",
+      "changes": 172
+    },
+    {
+      "pr": 68,
+      "title": "Fix Audio Spectrum app/shared-data lifecycle retention",
+      "head": "e17a1e450be7bd2cee542b634aa2ad9f654dd2f2",
+      "tree": "5f34216b5a98b4f97598f2b02753de8611bb3a69",
+      "fork": "7c060d9b83695cc110958f20fac76fc1bb32389f",
+      "changes": 8
+    },
+    {
+      "pr": 100,
+      "title": "Consolidate power and BLE Controls on main",
+      "head": "ab605c85b8d9a4835e523cdc7526131683f9194c",
+      "tree": "a79231e7196f9fdb72747f80a1a3ddda6b8bb6c4",
+      "fork": "6b2047500905f8f45087cb49989103a926fc5c63",
+      "changes": 75
+    },
+    {
+      "pr": 101,
+      "title": "Consolidate Spectrum, neural and RF capture on main",
+      "head": "83679e0f6d319d71b7b898c55141e1c1bf546f13",
+      "tree": "03c69cf4faa7ecac658174befd23d54cb711051c",
+      "fork": "6b2047500905f8f45087cb49989103a926fc5c63",
+      "changes": 71
+    },
+    {
+      "pr": 123,
+      "title": "Converge complete SDR app through one shared capability-canvas ELF",
+      "head": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "tree": "59cb513d1dd138f3f3d9a4eb6d5db7d9f138b252",
+      "fork": "6b2047500905f8f45087cb49989103a926fc5c63",
+      "changes": 75
+    }
+  ]
+}

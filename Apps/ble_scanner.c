@@ -3,6 +3,12 @@
 #include "RiscRuntimeV1.h"
 #include "RiscBluetoothSensorsV1.h"
 #include "PortableTextInputClient.h"
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+#include "PortableTextInputPolicy.h"
+#include "RiscRuntimeHostControlV1.h"
+static portable_text_checkpoint_client name_checkpoint;
+static bool name_policy_continuity,name_policy_exit;
+#endif
 #include "ble_sensor_names.h"
 #include "PortableRadioSession.h"
 #include "PortableRadioPolicy.h"
@@ -176,6 +182,9 @@ static void begin_name(void){
 #endif
  name_draft_index=detail_index;name_closing=false;
  name_state=(risc_text_entry_state_v1){.struct_size=sizeof(name_state)};
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+ name_checkpoint=(portable_text_checkpoint_client){0};name_policy_continuity=name_policy_exit=false;
+#endif
  int32_t rc=portable_text_client_begin(&name_client,runtime,"Sensor name",editing,sizeof(editing));
  if(rc==RISC_TEXT_ENTRY_RETAINED||name_client.retained){name_retain();return;}
  if(rc!=RISC_TEXT_ENTRY_OK){
@@ -184,6 +193,11 @@ static void begin_name(void){
 #endif
   message="Text input unavailable";detail_scroll=0;dirty=true;return;}
  naming=true;
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+ rc=portable_text_checkpoint_enable(&name_client,&name_checkpoint);
+ if(name_client.retained){name_retain();return;}
+ if(rc!=RISC_TEXT_ENTRY_OK){name_closing=true;name_state.state=RISC_TEXT_ENTRY_CANCELLED;message="Text input unavailable";}
+#endif
 }
 static bool name_storage_live(void){
  if(portable_text_client_live(&name_client))return true;
@@ -243,21 +257,75 @@ static void save_name(void){
  unsigned list[BLE_MAX_DEVICES],n=indexes(list);for(unsigned i=0;i<n;i++)if(list[i]==detail_index){selected=i;break;}
  scroll=selected>=visible_rows()?selected-visible_rows()+1:0;dirty=true;
 }
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+static void name_policy(void){
+ if(!name_checkpoint.pausing&&!name_checkpoint.paused){
+  risc_text_entry_checkpoint_state_v1 snapshot={.struct_size=sizeof(snapshot)};
+  int rc=portable_text_checkpoint_snapshot(&name_client,&name_checkpoint,&snapshot);
+  if(rc!=RISC_TEXT_ENTRY_OK||name_client.retained)return;
+  rc=portable_text_adapter_policy_prepare(snapshot.flags,&name_policy_continuity);
+  if(rc<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+  if(!rc)return;
+ }
+ int rc=portable_text_checkpoint_pause_mode(&name_client,&name_checkpoint,name_policy_continuity);
+ if(rc!=RISC_TEXT_ENTRY_OK||name_client.retained)return;
+ uint32_t flags=0;int policy=portable_text_adapter_policy_apply(name_policy_continuity,&flags);
+ if(policy<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+ if(name_client.retained)return;
+ if(policy>0){name_policy_exit=true;name_state.state=RISC_TEXT_ENTRY_CANCELLED;name_closing=true;return;}
+ (void)portable_text_checkpoint_resume(&name_client,&name_checkpoint,flags);
+}
+#endif
 static void name_step(void){
  int32_t rc;
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+ if(name_client.retained)return;
+ if(portable_text_adapter_policy_capture()<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+ int exit_pending=portable_text_adapter_exit_pending();
+ if(exit_pending<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+ if(exit_pending){name_policy_exit=true;name_state.state=RISC_TEXT_ENTRY_CANCELLED;name_closing=true;}
+ if(!name_closing&&(name_checkpoint.pausing||name_checkpoint.paused)){
+  int attention=portable_text_adapter_attention();
+  if(attention<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+  if(!attention){name_policy();return;}
+  name_state.state=RISC_TEXT_ENTRY_CANCELLED;name_closing=true;
+ }
+#endif
  if(!name_closing){
   rc=portable_text_client_poll(&name_client,&name_state);
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+  if(name_client.retained)return;
+  if(portable_text_adapter_policy_capture()<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+#endif
   if(rc==RISC_TEXT_ENTRY_AGAIN)return;
   if(rc==RISC_TEXT_ENTRY_RETAINED||name_client.retained){name_retain();return;}
   if(rc!=RISC_TEXT_ENTRY_OK){name_state.state=RISC_TEXT_ENTRY_CANCELLED;message="Text input unavailable";}
-  else if(name_state.state==RISC_TEXT_ENTRY_EDITING)return;
+  else if(name_state.state==RISC_TEXT_ENTRY_EDITING){
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+   name_policy();
+#endif
+   return;
+  }
   name_closing=true;
  }
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+ exit_pending=portable_text_adapter_exit_pending();
+ if(exit_pending<0){(void)portable_text_client_retain(&name_client);name_retain();return;}
+ if(exit_pending||risc_runtime_exit_requested_v1(runtime)){name_policy_exit=true;name_state.state=RISC_TEXT_ENTRY_CANCELLED;}
+ if(!name_storage_live())return;
+#endif
  rc=portable_text_client_close(&name_client);
  if(rc==RISC_TEXT_ENTRY_AGAIN)return;
  if(rc!=RISC_TEXT_ENTRY_OK||name_client.retained){name_retain();return;}
  naming=name_closing=false;dirty=true;
+#ifdef PORTABLE_TEXT_INPUT_POLICY
+ name_home_return=name_policy_exit||(name_state.flags&RISC_TEXT_ENTRY_HOME_CANCEL)!=0;
+ name_home_return|=risc_runtime_exit_requested_v1(runtime);
+ if(!name_storage_live())return;
+ if(name_home_return)name_state.state=RISC_TEXT_ENTRY_CANCELLED;
+#else
  name_home_return=(name_state.flags&RISC_TEXT_ENTRY_HOME_CANCEL)!=0;
+#endif
  if(name_state.state==RISC_TEXT_ENTRY_ACCEPTED){
   unsigned n=0;while(n<sizeof(name_state.text)&&name_state.text[n]){
    unsigned char c=(unsigned char)name_state.text[n];if(c<32||c>126)break;n++;
@@ -286,7 +354,9 @@ static void move(int delta){
 }
 static bool drag(void){
  t5_app_contact_t sample={0};if(!app->touch_contact(&sample))return false;
+#ifndef BLE_SCANNER_DEPLOYED_X4
  sample.x=(uint16_t)utility_color_x(app,sample.x);sample.y=(uint16_t)utility_color_y(app,sample.y);
+#endif
  if(sample.down){
   if(!contact_down){contact_down=true;contact_list=sample.y>=60&&sample.y<196;contact_moved=false;contact_y=sample.y;}
   else if(contact_list){int dy=sample.y-contact_y;if(dy>=20||dy<=-20){move(dy<0?1:-1);contact_y=sample.y;contact_moved=true;}}
@@ -392,7 +462,12 @@ void app_main(void){
 #ifndef BLE_SCANNER_COMPACT_COLOR_ONLY
  paper=paper_presentation_get();
 #endif
+#ifdef BLE_SCANNER_DEPLOYED_X4
+ /* Keep the deployed X4 fallback ABI for the modal-policy replay. */
+ if((!paper&&(app->screen_width()!=240||app->screen_height()!=240))||(paper&&(!app->fill_rect||!app->draw_icon)))return;
+#else
  if((!paper&&!utility_color_dimensions(app))||(paper&&(!app->fill_rect||!app->draw_icon)))return;
+#endif
  paper_enable_needed=false;bp_down=false;
 #ifdef PORTABLE_NATIVE_TIME_TOOLBAR
  bp_release_seen=false;
@@ -415,7 +490,9 @@ void app_main(void){
   if(input.exit_requested)break;
   normalize_results();
   if(paper){if(!paper_input(&input))break;if(name_client.retained)return;if(!naming)pump();continue;}
+#ifndef BLE_SCANNER_DEPLOYED_X4
   utility_color_input(app,&input);
+#endif
   if((input.buttons&T5_APP_BUTTON_BACK)||(input.tapped&&portable_nova_hit(input.touch_x,input.touch_y,8,4,44,44))){if(!navigate_back())break;continue;}
   bool swiped=drag();
   if(input.buttons&T5_APP_BUTTON_UP)move(-1);

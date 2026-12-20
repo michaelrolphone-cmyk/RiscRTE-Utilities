@@ -18,6 +18,7 @@ from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 from normalize_xtensa_relocations import normalize
+from stage_rf_identity import stage
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
@@ -29,6 +30,7 @@ PINS = {
 }
 COMPILER_SHA256 = "f556eb8b42ff8c0bb748243afa391a216b3482b7d3724e5c2aa6870952b76b74"
 DEFINES = [
+    "PORTABLE_RF_LABELED_CAPTURE", "PORTABLE_BOUNDED_TEMPORAL",
     "PORTABLE_RF_SHARED_CANVAS", "PORTABLE_RF_NATIVE_CANVAS",
     "PORTABLE_RF_SHARED_TEXT_INPUT", "PORTABLE_TEXT_INPUT_CLIENT",
     "PORTABLE_APP_HOME_GUARD", "PORTABLE_APP_LAUNCH_GUARD",
@@ -125,6 +127,7 @@ def build(args, output, revision, dirty):
     output.mkdir(parents=True, exist_ok=False)
     sdk = output / "include"
     sdk.mkdir()
+    stage(sdk)
     source = output / "adapter"
     commands = []
 

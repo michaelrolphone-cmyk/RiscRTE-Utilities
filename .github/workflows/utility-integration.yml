@@ -1,0 +1,96 @@
+name: Utility source and controller integration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/utility-integration.yml'
+      - 'docs/consolidation/**'
+      - 'scripts/check_utility_consolidation.py'
+      - 'scripts/*points_catalog*'
+      - 'scripts/stage_rf_identity.py'
+      - 'scripts/test_rf_labeled_capture.py'
+      - 'scripts/test_temporal_summary_validation.py'
+      - 'scripts/test_hid_buttons_watch_queue.py'
+      - 'Apps/shared_sdr/labeled-identity.patch'
+      - 'Apps/*temporal*'
+      - 'Apps/ble_hid_app.inc'
+      - 'test/native_apps/*neural*'
+      - 'test/native_apps/shared_signal_library_test.c'
+      - 'test/native_apps/rf_*'
+      - 'tests/temporal_summary_validation_test.c'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controllers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ASAN_OPTIONS: detect_leaks=0:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/check_utility_consolidation.py --inventory build/consolidation/paths.json
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: f1db70fcc3ba9df2a3551a711a9d3b0b714a5f8a
+          path: .dependencies/controller
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-T-Watch-S3
+          ref: 851b8998e804c57b2c9f42d9f8fd0a69e79f2b41
+          path: .dependencies/touch
+          persist-credentials: false
+      - name: Mixed physical contact and queued releases
+        run: |
+          python scripts/test_hid_buttons_watch_queue.py --system-apps .dependencies/controller --watch .dependencies/touch --output build/consolidation/queue
+          python scripts/test_hid_buttons_watch_queue.py --system-apps .dependencies/controller --watch .dependencies/touch --output build/consolidation/queue-san --sanitize
+      - name: Temporal model equivalence, labeled RF and shared training
+        run: |
+          python scripts/test_temporal_summary_validation.py
+          python scripts/test_rf_labeled_capture.py --system-apps .dependencies/controller --output build/consolidation/labeled
+          python scripts/test_shared_signal_library.py --system-apps .dependencies/controller
+          for mode in normal sanitized; do
+            flags=()
+            if [[ "$mode" == sanitized ]]; then
+              flags=(-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie)
+            fi
+            cc -std=c11 -O1 -g -Wall -Wextra -Werror "${flags[@]}" \
+              -I.dependencies/controller/lib/PortableApps/include -I.dependencies/controller/lib/NativeApps/include \
+              test/native_apps/spectrum_neural_app_test.c -lm -o "build/neural-$mode"
+            "build/neural-$mode"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE
+          ref: 712ecc3f894dba99d9c9638941778a82f5856b97
+          path: .dependencies/runtime
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+          ref: 16058588cd8e64021b8c89c4fbad3f2ecc736a5a
+          path: .dependencies/points
+          persist-credentials: false
+      - name: Points catalog persistence, sleep boundaries and capacity
+        run: |
+          python scripts/test_points_catalog.py --runtime .dependencies/runtime
+          flags=(--runtime .dependencies/runtime --system-apps .dependencies/points)
+          python scripts/test_points_catalog_service.py "${flags[@]}"
+          python scripts/test_points_catalog_latency.py "${flags[@]}"
+          python scripts/probe_points_catalog_capacity.py "${flags[@]}" --output build/consolidation/capacity.json
+          python scripts/probe_points_catalog_capacity.py "${flags[@]}" --sanitize --output build/consolidation/capacity-san.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: utility-controller-evidence
+          path: build/consolidation/**/*.json
+          retention-days: 14
