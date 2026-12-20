@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "scope": "Recover the exact original four inputs from the previous successful Viewer owning run; do not substitute its built applications or product qualification for current source.",
+  "artifact": {
+    "repository": "michaelrolphone-cmyk/RiscRTE-Utilities",
+    "repository_id": 1389581299,
+    "id": 15301145445,
+    "name": "shared-viewer-products-e7dd9dd96f51ebb769e68242368a18548dced736",
+    "bytes": 264959086,
+    "sha256": "2caf93d0ee0db3c153885a435af2fe17e7bb7cdf2deddf71dbbac4a7000fd36e",
+    "head_sha": "e7dd9dd96f51ebb769e68242368a18548dced736",
+    "head_branch": "collapse/utilities-recent-20261115",
+    "run_id": 46238034542,
+    "run_url": "https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/46238034542",
+    "workflow_id": 404202875,
+    "workflow_path": ".github/workflows/shared-viewer.yml",
+    "created_at": "2026-11-29T07:29:38Z",
+    "expires_at": "2026-12-29T07:29:28Z"
+  },
+  "source_heads": {
+    "utilities": "e7dd9dd96f51ebb769e68242368a18548dced736",
+    "System": "fa08d9716843ce629b2f8c94c7a0fc3d26dd9998",
+    "Runtime": "0052d1fc42e9cfc82d626c5a247d460919c87935",
+    "X4Runtime": "6a3b3d46f5b2857eacc6e9863799dec1f466b036",
+    "Bootfs": "ab9ff33975680c5bb8d9a2e7ed346d0300732a4e"
+  },
+  "product_receipt_sha256": "74c1d52ef4c46d36c121355e19f2de8b8db46780105bbffc93b705b738ec4b9b",
+  "inputs": {
+    "watch.zip": {
+      "member": "inputs/watch.zip",
+      "bytes": 51751100,
+      "sha256": "3a5aadb0eeb5c4b37640d606978162b5c0484893aada661baca4ca39a12d66f2",
+      "original_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-T-Watch-S3/actions/artifacts/13066458995/zip"
+    },
+    "wave.zip": {
+      "member": "inputs/wave.zip",
+      "bytes": 86133014,
+      "sha256": "aae8665d9240bd49dbdae89f250525ccea6cabc44215133248ee1a2c7b19d1d6",
+      "original_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-Wavshare-S3-Touch-AMOLED-2.06/actions/artifacts/13062911920/zip"
+    },
+    "x4-store.bin": {
+      "member": "inputs/x4-store.bin",
+      "bytes": 5308416,
+      "sha256": "8d38a77bdb3dd1439e8736d9c0363798f20803e02b44fc1aa5dab578207c4adc",
+      "original_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840942"
+    },
+    "x4-sd.zip": {
+      "member": "inputs/x4-sd.zip",
+      "bytes": 10844318,
+      "sha256": "2b6dce3efb468f3cd728b50707e0c9552d84e225b65e2b27e683d3d726bc6cef",
+      "original_url": "https://api.github.com/repos/michaelrolphone-cmyk/RiscRTE-XTEINK-X4-PRO/releases/assets/648840698"
+    }
+  }
+}

@@ -9,13 +9,20 @@ static bool sdr_resident_select(void) {
   sdr_resident_active=false;return true;
  }
  risc_resident_client_v1 next={.struct_size=sizeof(next)};
- risc_resident_client_v1 empty=next;
  bool got=rt->resident_shell(&next);
  if(native_custody_retained || risc_runtime_get_api(1)!=native_custody_runtime) {
   portable_adapter_retain_silent();return false;
  }
  if(!got) {
-  if(memcmp(&next,&empty,sizeof(next))) {portable_adapter_retain_silent();return false;}
+  /* Legacy Runtime may leave the size-tagged request untouched or clear
+   * its whole output before denying. Neither form conveys authority.
+   * Check fields, not padding, and never accept a partial reply. */
+  if((next.struct_size!=0 && next.struct_size!=sizeof(next)) ||
+     next.api_version || next.invocation || next.role || next.reserved ||
+     next.register_shell || next.run_foreground || next.checkpoint ||
+     next.request_foreground_exit || next.last_failure) {
+   portable_adapter_retain_silent();return false;
+  }
   sdr_resident_active=false;return true;
  }
  if(next.api_version!=RISC_RESIDENT_SHELL_API_V1 || next.struct_size<sizeof(next) ||

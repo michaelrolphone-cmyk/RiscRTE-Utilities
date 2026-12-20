@@ -1,0 +1,180 @@
+{
+  "pull_request": 115,
+  "original_head": "40cbe0739ebc5cfddae238835a9e5fdbd6836e75",
+  "original_base": "8e7b4df9c955f5851f27e312a755627f78f43c4f",
+  "scope": "Exact historical Buttons implementation evidence. Retains earlier distinct bytes without replacing the later active shared HID controller or product manifest.",
+  "files": [
+    {
+      "original": ".github/workflows/ble-buttons-scene.yml",
+      "sha": "b46fff4921010643c38bdf35555d1ea81d356055",
+      "mode": "100644",
+      "retained": ".github/workflows/ble-buttons-scene.yml"
+    },
+    {
+      "original": "Apps/ble_buttons_alarm.h",
+      "sha": "f37fb894e4f131f26064fffb722ec084707f6a2c",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_alarm.h"
+    },
+    {
+      "original": "Apps/ble_buttons_editor.h",
+      "sha": "4e9ab4ac9ec75f7e3d85c9622c2c7b69ad81c335",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_editor.h"
+    },
+    {
+      "original": "Apps/ble_buttons_owner.h",
+      "sha": "2736850908aa3231ac0177d640cf69aafdfc608a",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_owner.h"
+    },
+    {
+      "original": "Apps/ble_buttons_policy.h",
+      "sha": "6a93289e216033521a084c4efc22c6d989375702",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_policy.h"
+    },
+    {
+      "original": "Apps/ble_buttons_presenter.h",
+      "sha": "e57f3515d6840913b93e492308dce22b464a542b",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_presenter.h"
+    },
+    {
+      "original": "Apps/ble_buttons_scene.c",
+      "sha": "9e1e8e5bac1dd43f0b66d8d06a8d2339f1bd17b1",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_scene.c"
+    },
+    {
+      "original": "Apps/ble_buttons_scene.json",
+      "sha": "af2a010142209cd7c5c1a573b561672518aca14e",
+      "mode": "100644",
+      "retained": "Apps/ble_buttons_scene.json"
+    },
+    {
+      "original": "Apps/ble_buttons_session.h",
+      "sha": "13267c0667288a58dcebec937ec392b0f8bcaf8d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-ble-buttons/source/Apps/ble_buttons_session.h"
+    },
+    {
+      "original": "scripts/assemble_buttons_products.py",
+      "sha": "f8784bc2f983d85846f53bdd6332ac933adc437a",
+      "mode": "100644",
+      "retained": "scripts/assemble_buttons_products.py"
+    },
+    {
+      "original": "scripts/buttons_product_projection.py",
+      "sha": "db67792ac59748a4241a59c5256f517baa321802",
+      "mode": "100644",
+      "retained": "scripts/buttons_product_projection.py"
+    },
+    {
+      "original": "scripts/buttons_support.py",
+      "sha": "11404c8861c71ac5c893af629e33f872b3bdc894",
+      "mode": "100644",
+      "retained": "scripts/buttons_support.py"
+    },
+    {
+      "original": "scripts/test_ble_buttons_runtime.py",
+      "sha": "87045ccb89b86db4a39cbc7354757f80ee419742",
+      "mode": "100644",
+      "retained": "scripts/test_ble_buttons_runtime.py"
+    },
+    {
+      "original": "scripts/test_ble_buttons_session.py",
+      "sha": "059d7a28ea89a8767ae5f9ad5af63e439b8c9c1c",
+      "mode": "100644",
+      "retained": "scripts/test_ble_buttons_session.py"
+    },
+    {
+      "original": "scripts/test_buttons_product_admission.py",
+      "sha": "a4b5127ba30e2365a103b0decfb1b90baa5eabf6",
+      "mode": "100644",
+      "retained": "scripts/test_buttons_product_admission.py"
+    },
+    {
+      "original": "test/ble_buttons_runtime/README.md",
+      "sha": "dcf90d496d28f8efa68694f2f2909a36cb57a528",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/README.md"
+    },
+    {
+      "original": "test/ble_buttons_runtime/app.c",
+      "sha": "e79588db0fcbbdef31e167ec697e0c094cd77e49",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/app.c"
+    },
+    {
+      "original": "test/ble_buttons_runtime/hardware.c",
+      "sha": "073639c9c95301370f2207d93ce4240a87003591",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/hardware.c"
+    },
+    {
+      "original": "test/ble_buttons_runtime/launcher.c",
+      "sha": "9d1a1b5815426bd3440e555ebdd04fcb757cca27",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/launcher.c"
+    },
+    {
+      "original": "test/ble_buttons_runtime/provider.c",
+      "sha": "c92d7f25d2d8f4dcd714efcc2cfc79ead1fe88ba",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/provider.c"
+    },
+    {
+      "original": "test/ble_buttons_runtime/runtime_test.cpp",
+      "sha": "d56a75892df4818b6a62578c4f020c033b6d561d",
+      "mode": "100644",
+      "retained": "test/ble_buttons_runtime/runtime_test.cpp"
+    },
+    {
+      "original": "test/ble_buttons_session/controller_test.c",
+      "sha": "b54d115fe318ef24fb3badea847658ae1ee77a9b",
+      "mode": "100644",
+      "retained": "test/ble_buttons_session/controller_test.c"
+    },
+    {
+      "original": "test/ble_buttons_session/independent_test.c",
+      "sha": "c3a9325676806c1dde38ebe2ad19190f1b21d9a4",
+      "mode": "100644",
+      "retained": "test/ble_buttons_session/independent_test.c"
+    },
+    {
+      "original": "test/ble_buttons_session/root_test.c",
+      "sha": "8dd070b50a547eabae6fb1a97356c26424b32732",
+      "mode": "100644",
+      "retained": "test/ble_buttons_session/root_test.c"
+    },
+    {
+      "original": "test/buttons_projection/test_projection.py",
+      "sha": "bcaf6f8a9c22c4cf61ac326c4021c97724ea2ed2",
+      "mode": "100644",
+      "retained": "test/buttons_projection/test_projection.py"
+    },
+    {
+      "original": "utilities-manifest.json",
+      "sha": "ea07286587a41f9b02ac0036c9b73e6fd48fb8f9",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-ble-buttons/source/utilities-manifest.json"
+    }
+  ],
+  "hosted_qualification": {
+    "run": 41283174693,
+    "job": 124779078732,
+    "original_artifact": 13074660570,
+    "retained_run": 46201870868,
+    "retained_artifact": 15285714037,
+    "expires_at": "2027-02-26T23:29:55Z",
+    "canonical_elf_sha256": "4c0410ed55ab1d1c7f4e668a156b3d4b0495b87303332830b97e7d960c5bf6b0",
+    "canonical_elf_bytes": 47912,
+    "verified_selections": [
+      "twatch",
+      "waveshare",
+      "x4"
+    ],
+    "hardware_verified": false
+  }
+}

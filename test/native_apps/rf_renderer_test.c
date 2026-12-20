@@ -61,6 +61,51 @@ static unsigned fx_ticks=1000,fx_polls,fx_grants,fx_frames,fx_subs,fx_presents,f
 static unsigned fx_keyboard_frames;
 static unsigned fx_frame_delay,fx_frame_until,fx_last_page,fx_last_scroll,fx_last_list_scroll,fx_busy_checks;static bool fx_frame_pending;
 static uint32_t fx_frame_hash;
+#ifdef RF_RENDER_SHARED_RESIZE_FIXTURE
+/* The controller hook is exercised here; the separate real-provider fixture
+ * verifies physical aperture, presentation fencing, and geometry revisions. */
+static unsigned fx_lifecycle_calls;
+static uint32_t fx_geometry_revision=1;
+static int32_t fx_logical_w=FX_W,fx_logical_h=FX_H;
+bool portable_sdr_lifecycle_start(void){fx_lifecycle_calls++;return true;}
+bool portable_sdr_canvas_refresh_geometry(void){return true;}
+uint32_t portable_sdr_canvas_geometry_revision(void){return fx_geometry_revision;}
+static int32_t fx_logical_width(void){return fx_logical_w;}
+static int32_t fx_logical_height(void){return fx_logical_h;}
+static void fx_shared_resize_contract(void){
+ assert(fx_lifecycle_calls==1&&rf_view_revision==1&&rf_view_width==(int)FX_W&&rf_view_height==(int)FX_H);
+ assert(rf_native_canvas&&rf_bulk);
+ const t5_app_api_v1 *actual=app;
+ t5_app_api_v1 dimensions=*actual;
+ dimensions.screen_width=fx_logical_width;dimensions.screen_height=fx_logical_height;
+ app=&dimensions;
+ unsigned old_rows=(unsigned)HISTORY_H,old_width=(unsigned)PLOT_W;
+ history_count=228;history_next=17;
+ for(unsigned i=0;i<228;i++){
+  history_times[i]=i+100;
+  for(unsigned row=0;row<old_rows;row++)history[i][row]=(uint8_t)(i+row);
+ }
+ for(unsigned i=0;i<old_width;i++)peak_levels[i]=(uint16_t)(i+400);
+ controls_scroll=510;
+ contact_down=contact_plot=contact_drag=contact_moved=contact_controls=true;
+ fx_logical_h=480;fx_geometry_revision++;
+ assert(rf_refresh_logical_geometry()&&rf_view_revision==2&&PLOT_H==370&&PLOT_W==(int)FX_W-12);
+ assert(history_count==228&&history_next==17&&history_times[17]==117&&history_times[227]==327);
+ assert(history[17][0]==17&&history[227][HISTORY_H-1]==(uint8_t)(227+old_rows-1));
+ assert(peak_levels[PLOT_W-1]==old_width-1+400);
+ assert(controls_scroll>=0&&controls_scroll<510);
+ assert(!contact_down&&!contact_plot&&!contact_drag&&!contact_moved&&!contact_controls&&dirty&&urgent_draw);
+ contact_down=contact_controls=true;dirty=urgent_draw=false;
+ assert(rf_refresh_logical_geometry()&&contact_down&&contact_controls&&!dirty);
+ fx_geometry_revision++;
+ assert(rf_refresh_logical_geometry()&&rf_view_revision==3&&PLOT_H==370);
+ assert(!contact_down&&!contact_controls&&dirty&&urgent_draw);
+ assert(history_count==228&&history_next==17&&history_times[17]==117);
+ fx_logical_h=FX_H;fx_geometry_revision++;
+ assert(rf_refresh_logical_geometry()&&rf_view_revision==4&&PLOT_H==(int)FX_H-110);
+ app=actual;puts("RF shared controller lifecycle and resize contract passed");
+}
+#endif
 static uint32_t fx_raster_hash(void){uint32_t h=2166136261u;for(size_t i=0;i<sizeof(fx_raster.pixels);i++)h=(h^fx_raster.pixels[i])*16777619u;return h;}
 static uint32_t fx_times[8192];
 static bool fx_done,fx_radio_retained,fx_storage_retained,fx_serial,fx_legacy,fx_no_radio,fx_launch_refuse,fx_returned,fx_app_api_phase;
@@ -113,10 +158,16 @@ static void fx_corners(void){
  api->clear();api->fill_rect(-10,-10,11,11,true);api->fill_rect((int)w-2,0,5,2,true);api->fill_rect(0,(int)h-3,3,7,true);api->fill_rect((int)w-4,(int)h-4,9,9,true);api->present(true);
  assert(fx_pixel(0,0)==0&&fx_pixel(w-1,0)==0&&fx_pixel(0,h-1)==0&&fx_pixel(w-1,h-1)==0);assert(fx_pixel(1,1)!=0&&fx_pixel(w-3,0)!=0&&fx_pixel(3,h-1)!=0&&fx_pixel(w-5,h-1)!=0);fx_guards();fx_checks++;
 }
+#ifdef PORTABLE_RF_NATIVE_CANVAS
 static uint32_t fx_region_hash(int top,int bottom){uint32_t h=2166136261u;for(int y=top;y<bottom;y++)for(int x=PLOT_X*2;x<(PLOT_X+PLOT_W)*2;x++)h=(h^fx_raster.pixels[(unsigned)y*FX_STRIDE+(unsigned)x])*16777619u;return h;}
+#endif
 static long long fx_value(const char*k){
 #define V(n,v) if(!strcmp(k,n))return (long long)(v)
+#ifdef PORTABLE_RF_NATIVE_CANVAS
  V("plot_hash",fx_region_hash(PLOT_Y,PLOT_Y+PLOT_H));V("status_hash",fx_region_hash(PLOT_Y+PLOT_H,PLOT_Y+PLOT_H+RF_NATIVE_STATUS_HEIGHT));V("fingerprint_dirty",cfa_changed);V("plot_width",PLOT_W);V("plot_height",PLOT_H);V("native_canvas",rf_native_canvas);
+#else
+ V("fingerprint_dirty",cfa_changed);
+#endif
 #ifdef RF_RENDER_RESIDENT
  V("resident_polls",fx_resident_polls);V("resident_policies",fx_resident_policies);V("retry",capture_retries);V("retry_delay",capture_retry_delay);V("capture_requested",capture_requested);V("capture_active",portable_radio_capture_active());V("ticks",fx_ticks);V("polls",fx_polls);
 #endif
@@ -185,6 +236,9 @@ static void fx_script(void){
    }
    fx_guards();fx_checks++;
   }
+#endif
+#ifdef RF_RENDER_SHARED_RESIZE_FIXTURE
+  else if(!strcmp(op,"shared_resize_contract")){fx_shared_resize_contract();fx_checks++;}
 #endif
   else if(!strcmp(op,"name")){char expected[100];assert(sscanf(fx_line,"%*s %99s",expected)==1);if(strcmp(editing.name,expected)){fprintf(stderr,"line %u expected name [%s], got [%s]; page=%u polls=%u\n",fx_lineno,expected,editing.name,page,fx_polls);abort();}fx_checks++;}
   else if(!strcmp(op,"history_order")){

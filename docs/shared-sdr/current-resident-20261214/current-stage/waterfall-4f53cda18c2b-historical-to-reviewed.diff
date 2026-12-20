@@ -1,0 +1,3554 @@
+--- historical
++++ reviewed
+@@ -7969,6 +7969,183 @@
+ 1
+ ;
+ }
++typedef
++int
++__gwchar_t
++;
++typedef
++struct
++{
++long
++int
++quot
++;
++long
++int
++rem
++;
++}
++imaxdiv_t
++;
++extern
++intmax_t
++imaxabs
++(
++intmax_t
++__n
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++__attribute__
++(
++(
++__const__
++)
++)
++;
++extern
++imaxdiv_t
++imaxdiv
++(
++intmax_t
++__numer
++,
++intmax_t
++__denom
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++__attribute__
++(
++(
++__const__
++)
++)
++;
++extern
++intmax_t
++strtoimax
++(
++const
++char
++*
++__restrict
++__nptr
++,
++char
++*
++*
++__restrict
++__endptr
++,
++int
++__base
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++;
++extern
++uintmax_t
++strtoumax
++(
++const
++char
++*
++__restrict
++__nptr
++,
++char
++*
++*
++__restrict
++__endptr
++,
++int
++__base
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++;
++extern
++intmax_t
++wcstoimax
++(
++const
++__gwchar_t
++*
++__restrict
++__nptr
++,
++__gwchar_t
++*
++*
++__restrict
++__endptr
++,
++int
++__base
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++;
++extern
++uintmax_t
++wcstoumax
++(
++const
++__gwchar_t
++*
++__restrict
++__nptr
++,
++__gwchar_t
++*
++*
++__restrict
++__endptr
++,
++int
++__base
++)
++__attribute__
++(
++(
++__nothrow__
++,
++__leaf__
++)
++)
++;
+ static
+ inline
+ _Bool
+@@ -8112,6 +8289,221 @@
+ ;
+ return
+ 1
++;
++}
++static
++inline
++_Bool
++utility_color_dimensions
++(
++const
++t5_app_api_v1
++*
++api
++)
++{
++return
++api
++->
++screen_width
++(
++)
++>=
++240
++&&
++api
++->
++screen_width
++(
++)
++<=
++1024
++&&
++api
++->
++screen_height
++(
++)
++>=
++240
++&&
++api
++->
++screen_height
++(
++)
++<=
++1024
++;
++}
++static
++inline
++int
++utility_color_x
++(
++const
++t5_app_api_v1
++*
++api
++,
++int
++x
++)
++{
++return
++x
++-
++(
++api
++->
++screen_width
++(
++)
++-
++240
++)
++/
++2
++;
++}
++static
++inline
++int
++utility_color_y
++(
++const
++t5_app_api_v1
++*
++api
++,
++int
++y
++)
++{
++return
++y
++-
++(
++api
++->
++screen_height
++(
++)
++-
++240
++)
++/
++2
++;
++}
++static
++inline
++void
++utility_color_input
++(
++const
++t5_app_api_v1
++*
++api
++,
++t5_app_input_t
++*
++in
++)
++{
++if
++(
++!
++in
++->
++tapped
++)
++return
++;
++int
++x
++=
++utility_color_x
++(
++api
++,
++in
++->
++touch_x
++)
++,
++y
++=
++utility_color_y
++(
++api
++,
++in
++->
++touch_y
++)
++;
++if
++(
++x
++<
++0
++||
++y
++<
++0
++||
++x
++>=
++240
++||
++in
++->
++touch_x
++>=
++api
++->
++screen_width
++(
++)
++||
++in
++->
++touch_y
++>=
++api
++->
++screen_height
++(
++)
++)
++{
++in
++->
++tapped
++=
++0
++;
++return
++;
++}
++in
++->
++touch_x
++=
++(
++uint16_t
++)
++x
++;
++in
++->
++touch_y
++=
++(
++uint16_t
++)
++y
+ ;
+ }
+ typedef
+@@ -35350,6 +35742,18 @@
+ ui_height
+ =
+ 240
++,
++rf_plot_width
++=
++228
++,
++rf_plot_height
++=
++166
++;
++static
++_Bool
++rf_native_canvas
+ ;
+ static
+ const
+@@ -35414,7 +35818,7 @@
+ uint8_t
+ history
+ [
+-228
++228u
+ ]
+ [
+ 438
+@@ -35611,7 +36015,7 @@
+ uint32_t
+ history_times
+ [
+-228
++228u
+ ]
+ ;
+ static
+@@ -35953,6 +36357,126 @@
+ }
+ static
+ _Bool
++native_plot_page
++(
++void
++)
++{
++return
++rf_native_canvas
++&&
++page
++==
++PAGE_MAIN
++&&
++started
++&&
++view
++<
++2
++;
++}
++static
++int
++plot_screen_width
++(
++void
++)
++{
++return
++rf_native_canvas
++?
++app
++->
++screen_width
++(
++)
++:
++240
++;
++}
++static
++int
++plot_screen_height
++(
++void
++)
++{
++return
++rf_native_canvas
++?
++app
++->
++screen_height
++(
++)
++:
++ui_height
++;
++}
++static
++int
++header_x
++(
++int
++x
++)
++{
++return
++native_plot_page
++(
++)
++?
++(
++x
++>=
++188
++?
++plot_screen_width
++(
++)
++-
++240
+++
++x
++:
++x
++*
++(
++plot_screen_width
++(
++)
++-
++55
++)
++/
++185
++)
++:
++x
++;
++}
++static
++int
++footer_y
++(
++void
++)
++{
++return
++native_plot_page
++(
++)
++?
++plot_screen_height
++(
++)
++:
++ui_height
++;
++}
++static
++_Bool
+ ui_stretched
+ (
+ void
+@@ -36000,12 +36524,91 @@
+ }
+ static
+ int
++native_page_height
++(
++void
++)
++{
++return
++page
++==
++PAGE_CONTROLS
++?
++ui_height
++:
++240
++;
++}
++static
++int
++native_edge
++(
++int
++value
++,
++int
++physical
++,
++int
++logical
++)
++{
++return
++value
++>=
++0
++?
++(
++value
++*
++physical
+++
++logical
++-
++1
++)
++/
++logical
++:
++value
++*
++physical
++/
++logical
++;
++}
++static
++int
+ ui_x
+ (
+ int
+ x
+ )
+ {
++if
++(
++rf_native_canvas
++)
++return
++native_plot_page
++(
++)
++?
++x
++:
++native_edge
++(
++x
++,
++app
++->
++screen_width
++(
++)
++,
++240
++)
++;
+ return
+ x
+ *
+@@ -36040,6 +36643,32 @@
+ y
+ )
+ {
++if
++(
++rf_native_canvas
++)
++return
++native_plot_page
++(
++)
++?
++y
++:
++native_edge
++(
++y
++,
++app
++->
++screen_height
++(
++)
++,
++native_page_height
++(
++)
++)
++;
+ return
+ paper
+ ?
+@@ -36088,31 +36717,56 @@
+ x
+ )
+ {
++if
++(
++rf_native_canvas
++)
+ return
+-(
+ x
++<
++0
++||
++x
++>=
++app
++->
++screen_width
++(
++)
++?
+ -
+-(
++1
++:
++native_plot_page
++(
++)
++?
++x
++:
++x
++*
++240
++/
++app
++->
++screen_width
++(
++)
++;
++return
+ paper
+ ?
+-0
+-:
+-(
+-app
+-->
+-screen_width
+-(
+-)
+--
+-240
+-)
+-/
+-2
+-)
+-)
++x
+ /
+ ui_scale
+ (
++)
++:
++utility_color_x
++(
++app
++,
++x
+ )
+ ;
+ }
+@@ -36124,6 +36778,44 @@
+ y
+ )
+ {
++if
++(
++rf_native_canvas
++)
++return
++y
++<
++0
++||
++y
++>=
++app
++->
++screen_height
++(
++)
++?
++-
++1
++:
++native_plot_page
++(
++)
++?
++y
++:
++y
++*
++native_page_height
++(
++)
++/
++app
++->
++screen_height
++(
++)
++;
+ return
+ paper
+ ?
+@@ -36149,19 +36841,12 @@
+ )
+ )
+ :
++utility_color_y
++(
++app
++,
+ y
+--
+-(
+-app
+-->
+-screen_height
+-(
+-)
+--
+-240
+-)
+-/
+-2
++)
+ ;
+ }
+ static
+@@ -40170,7 +40855,9 @@
+ status
+ )
+ ,
+-"%s ROOM %u / %u"
++"%s ROOM %"
++"u"
++" / %u"
+ ,
+ running
+ ?
+@@ -40603,7 +41290,9 @@
+ ->
+ kind
+ ?
+-"%s / %u FRAMES"
++"%s / %"
++"u"
++" FRAMES"
+ :
+ "TAP + TO CAPTURE"
+ ,
+@@ -40944,7 +41633,9 @@
+ detail
+ )
+ ,
+-"%u SAVED FRAMES"
++"%"
++"u"
++" SAVED FRAMES"
+ ,
+ s
+ ->
+@@ -44157,12 +44848,18 @@
+ event_initialized
+ &&
+ (
++(
+ rf_bulk
+ ->
+ event_files
+ )
+ .
+ retained
++||
++event_data_scope
++.
++retained
++)
+ ;
+ }
+ static
+@@ -48624,7 +49321,11 @@
+ caption
+ )
+ ,
+-"SHIFT %+d bands %u / %u MHz"
++"SHIFT %+d bands %"
++"u"
++" / %"
++"u"
++" MHz"
+ ,
+ shift
+ ,
+@@ -48935,7 +49636,9 @@
+ caption
+ )
+ ,
+-"SPAN %u ms / %u ONSETS"
++"SPAN %"
++"u"
++" ms / %u ONSETS"
+ ,
+ e
+ ->
+@@ -48970,7 +49673,11 @@
+ caption
+ )
+ ,
+-"RISE %u / FALL %u ms"
++"RISE %"
++"u"
++" / FALL %"
++"u"
++" ms"
+ ,
+ e
+ ->
+@@ -49005,7 +49712,9 @@
+ caption
+ )
+ ,
+-"PEAK %u MHz / %u BURSTS"
++"PEAK %"
++"u"
++" MHz / %u BURSTS"
+ ,
+ rf_coord_hz
+ (
+@@ -49429,7 +50138,9 @@
+ ->
+ id
+ ?
+-"%u %s / %u ms"
++"%u %s / %"
++"u"
++" ms"
+ :
+ "%u EMPTY"
+ ,
+@@ -49483,7 +50194,9 @@
+ caption
+ )
+ ,
+-"%s%u MHz / %u ONSETS"
++"%s%"
++"u"
++" MHz / %u ONSETS"
+ ,
+ e
+ ->
+@@ -66016,7 +66729,10 @@
+ ;
+ i
+ <
+-228
++(
++unsigned
++)
++rf_plot_width
+ ;
+ i
+ ++
+@@ -66041,11 +66757,7 @@
+ (
+ unsigned
+ )
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ ;
+ i
+ ++
+@@ -66759,7 +67471,7 @@
+ ,
+ spec_db
+ ,
+-228
++rf_plot_width
+ )
+ ;
+ rf_dsp_resample_values
+@@ -66777,11 +67489,7 @@
+ ,
+ fall_db
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ )
+ ;
+ for
+@@ -66793,7 +67501,10 @@
+ ;
+ i
+ <
+-228
++(
++unsigned
++)
++rf_plot_width
+ ;
+ i
+ ++
+@@ -66854,14 +67565,64 @@
+ unsigned
+ )
+ (
+-ui_height
+--
+-74
++rf_plot_height
++<
++438
++?
++rf_plot_height
++:
++438
+ )
+ ;
+ y
+ ++
+ )
++{
++unsigned
++row
++=
++(
++rf_plot_height
++<
++438
++?
++rf_plot_height
++:
++438
++)
++>
++1
++?
++y
++*
++(
++unsigned
++)
++(
++rf_plot_height
++-
++1
++)
++/
++(
++unsigned
++)
++(
++(
++rf_plot_height
++<
++438
++?
++rf_plot_height
++:
++438
++)
++-
++1
++)
++:
++0
++;
+ (
+ rf_bulk
+ ->
+@@ -66883,7 +67644,7 @@
+ )
+ fall_levels
+ [
+-y
++row
+ ]
+ *
+ 255
+@@ -66891,6 +67652,7 @@
+ 32767
+ )
+ ;
++}
+ history_times
+ [
+ history_next
+@@ -66906,13 +67668,13 @@
+ 1
+ )
+ %
+-228
++228u
+ ;
+ if
+ (
+ history_count
+ <
+-228
++228u
+ )
+ history_count
+ ++
+@@ -68624,9 +69386,21 @@
+ void
+ )
+ {
++int
++offset
++=
++header_x
++(
++213
++)
++-
++213
++;
+ round_rect
+ (
+ 213
+++
++offset
+ ,
+ 14
+ ,
+@@ -68642,6 +69416,8 @@
+ round_rect
+ (
+ 214
+++
++offset
+ ,
+ 15
+ ,
+@@ -68657,6 +69433,8 @@
+ round_rect
+ (
+ 220
+++
++offset
+ ,
+ 21
+ ,
+@@ -68672,6 +69450,8 @@
+ round_rect
+ (
+ 222
+++
++offset
+ ,
+ 23
+ ,
+@@ -68747,6 +69527,8 @@
+ fill
+ (
+ x
+++
++offset
+ ,
+ y
+ ,
+@@ -68902,9 +69684,20 @@
+ {
+ tab
+ (
++header_x
++(
+ 4
+-,
+-51
++)
++,
++header_x
++(
++55
++)
++-
++header_x
++(
++4
++)
+ ,
+ "SPEC"
+ ,
+@@ -68915,9 +69708,20 @@
+ ;
+ tab
+ (
++header_x
++(
+ 58
+-,
+-50
++)
++,
++header_x
++(
++108
++)
++-
++header_x
++(
++58
++)
+ ,
+ "FALL"
+ ,
+@@ -68928,9 +69732,20 @@
+ ;
+ tab
+ (
++header_x
++(
+ 111
+-,
+-74
++)
++,
++header_x
++(
++185
++)
++-
++header_x
++(
++111
++)
+ ,
+ "MONITOR"
+ ,
+@@ -68946,9 +69761,21 @@
+ 2
+ )
+ {
++int
++offset
++=
++header_x
++(
++188
++)
++-
++188
++;
+ round_rect
+ (
+ 188
+++
++offset
+ ,
+ 14
+ ,
+@@ -68977,6 +69804,8 @@
+ round_rect
+ (
+ 189
+++
++offset
+ ,
+ 15
+ ,
+@@ -69003,10 +69832,14 @@
+ line
+ (
+ 193
+++
++offset
+ ,
+ 20
+ ,
+ 201
+++
++offset
+ ,
+ 20
+ ,
+@@ -69016,10 +69849,14 @@
+ line
+ (
+ 201
+++
++offset
+ ,
+ 20
+ ,
+ 206
+++
++offset
+ ,
+ 26
+ ,
+@@ -69029,10 +69866,14 @@
+ line
+ (
+ 206
+++
++offset
+ ,
+ 26
+ ,
+ 200
+++
++offset
+ ,
+ 32
+ ,
+@@ -69042,10 +69883,14 @@
+ line
+ (
+ 200
+++
++offset
+ ,
+ 32
+ ,
+ 193
+++
++offset
+ ,
+ 25
+ ,
+@@ -69055,10 +69900,14 @@
+ line
+ (
+ 193
+++
++offset
+ ,
+ 25
+ ,
+ 193
+++
++offset
+ ,
+ 20
+ ,
+@@ -69068,6 +69917,8 @@
+ fill
+ (
+ 195
+++
++offset
+ ,
+ 22
+ ,
+@@ -69116,13 +69967,9 @@
+ =
+ waterfall
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ ;
+ for
+ (
+@@ -69214,7 +70061,7 @@
+ ;
+ x
+ <
+-228
++rf_plot_width
+ ;
+ x
+ +=
+@@ -69261,11 +70108,7 @@
+ ,
+ 0
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 16
+ )
+@@ -69298,11 +70141,7 @@
+ ,
+ 1
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ ,
+ 0x12262bu
+ )
+@@ -69334,7 +70173,7 @@
+ ,
+ 0
+ ,
+-228
++rf_plot_width
+ -
+ tw
+ )
+@@ -69357,7 +70196,7 @@
+ int
+ end_left
+ =
+-228
++rf_plot_width
+ -
+ text_width
+ (
+@@ -69401,11 +70240,7 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 16
+ ,
+@@ -69478,11 +70313,7 @@
+ =
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ (
+ db
+@@ -69490,11 +70321,7 @@
+ 90
+ )
+ *
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ /
+ 90
+ ;
+@@ -69536,22 +70363,14 @@
+ =
+ 46
+ +
+-(
+-ui_height
++rf_plot_height
+ -
+-74
+-)
+--
+ (
+ int
+ )
+ pct
+ *
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ /
+ 100
+ ;
+@@ -69580,11 +70399,7 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -69600,7 +70415,7 @@
+ ,
+ y
+ ,
+-228
++rf_plot_width
+ ,
+ 1
+ ,
+@@ -69626,11 +70441,7 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 33
+ )
+@@ -69704,13 +70515,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ int
+@@ -69773,7 +70580,7 @@
+ ,
+ 112
+ ,
+-228
++rf_plot_width
+ -
+ 4
+ )
+@@ -69790,7 +70597,7 @@
+ ?
+ 6
+ +
+-228
++rf_plot_width
+ -
+ pill_w
+ -
+@@ -69808,7 +70615,7 @@
+ ,
+ 2
+ ,
+-228
++rf_plot_width
+ -
+ pill_w
+ -
+@@ -69839,11 +70646,7 @@
+ ,
+ 2
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 30
+ )
+@@ -69855,6 +70658,283 @@
+ }
+ static
+ void
++draw_context_status
++(
++void
++)
++{
++int
++x
++=
++6
+++
++(
++rf_native_canvas
++?
++2
++:
++5
++)
++,
++y
++=
++46
+++
++rf_plot_height
+++
++(
++rf_native_canvas
++?
++1
++:
++-
++55
++)
++;
++int
++width
++=
++rf_native_canvas
++?
++rf_plot_width
++-
++4
++:
++218
++;
++char
++detected
++[
++48
++]
++;
++if
++(
++cfa_room
++.
++slot
++>=
++0
++)
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"ROOM %.16s %u%%"
++,
++cfa_name
++(
++CF_ROOM
++,
++"UNKNOWN"
++)
++,
++(
++unsigned
++)
++(
++cfa_room
++.
++confidence
++*
++100.f
++)
++)
++;
++else
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"ROOM UNKNOWN"
++)
++;
++fill
++(
++x
++,
++y
++,
++width
++,
++17
++,
++0
++)
++;
++text
++(
++1
++,
++x
+++
++2
++,
++y
++,
++width
++-
++4
++,
++detected
++,
++0xffffffu
++)
++;
++_Bool
++recognized
++=
++cfa_event
++.
++slot
++>=
++0
++;
++if
++(
++recognized
++)
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"EVENT %.16s %u%%"
++,
++cfa_name
++(
++CF_EVENT
++,
++"UNKNOWN"
++)
++,
++(
++unsigned
++)
++(
++cfa_event
++.
++confidence
++*
++100.f
++)
++)
++;
++else
++if
++(
++rf_native_canvas
++&&
++event_slot
++>=
++0
++&&
++!
++(
++rf_bulk
++->
++event_match
++)
++.
++complete
++)
++{
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"EVENT %.16s %u%%"
++,
++signatures
++[
++event_slot
++]
++.
++name
++,
++event_confidence
++)
++;
++recognized
++=
++1
++;
++}
++else
++snprintf
++(
++detected
++,
++sizeof
++(
++detected
++)
++,
++"EVENT UNKNOWN"
++)
++;
++fill
++(
++x
++,
++y
+++
++18
++,
++width
++,
++17
++,
++0
++)
++;
++text
++(
++1
++,
++x
+++
++2
++,
++y
+++
++18
++,
++width
++-
++4
++,
++detected
++,
++recognized
++?
++0x3dff9au
++:
++0x6b8288u
++)
++;
++}
++static
++void
+ draw_plot
+ (
+ void
+@@ -69869,68 +70949,94 @@
+ {
+ for
+ (
+-unsigned
++int
+ x
+ =
+ 0
+ ;
+ x
+ <
+-history_count
++rf_plot_width
+ ;
+ x
+ ++
+ )
+ {
+ unsigned
++age
++=
++(
++unsigned
++)
++(
++rf_plot_width
++-
++1
++-
++x
++)
++*
++228u
++/
++(
++unsigned
++)
++rf_plot_width
++;
++if
++(
++age
++>=
++history_count
++)
++continue
++;
++unsigned
+ source
+ =
+ (
+ history_next
+ +
+-228
++228u
+ -
+-history_count
+-+
+-x
++1u
++-
++age
+ )
+ %
+-228
+-;
+-unsigned
+-at
+-=
+-228
+--
+-history_count
+-+
+-x
++228u
+ ;
+ unsigned
+ alpha
+ =
+-at
++x
+ <
+ 12
+ ?
+-at
++(
++unsigned
++)
++x
+ *
+ 255
+ /
+ 12
+ :
+-at
++x
+ >
+-228
++rf_plot_width
+ -
+ 13
+ ?
+ (
+-228
++unsigned
++)
++(
++rf_plot_width
+ -
+ 1
+ -
+-at
++x
+ )
+ *
+ 255
+@@ -69941,39 +71047,67 @@
+ ;
+ for
+ (
+-unsigned
++int
+ y
+ =
+ 0
+ ;
+ y
+ <
+-(
+-unsigned
+-)
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ ;
+ y
+ ++
+ )
++{
++unsigned
++row
++=
++rf_plot_height
++>
++1
++?
++(
++unsigned
++)
++y
++*
++(
++unsigned
++)
++(
++(
++rf_plot_height
++<
++438
++?
++rf_plot_height
++:
++438
++)
++-
++1
++)
++/
++(
++unsigned
++)
++(
++rf_plot_height
++-
++1
++)
++:
++0
++;
+ fill
+ (
+ 6
+ +
+-(
+-int
+-)
+-at
++x
+ ,
+ 46
+ +
+-(
+-int
+-)
+ y
+ ,
+ 1
+@@ -69993,7 +71127,7 @@
+ source
+ ]
+ [
+-y
++row
+ ]
+ ]
+ ,
+@@ -70001,6 +71135,7 @@
+ )
+ )
+ ;
++}
+ }
+ draw_axes
+ (
+@@ -70021,24 +71156,24 @@
+ (
+ history_next
+ +
+-228
++228u
+ -
+ history_count
+ )
+ %
+-228
++228u
+ ,
+ last
+ =
+ (
+ history_next
+ +
+-228
++228u
+ -
+ 1u
+ )
+ %
+-228
++228u
+ ;
+ uint32_t
+ elapsed
+@@ -70068,7 +71203,11 @@
+ span
+ )
+ ,
+-"%u BURSTS / %u.%u s"
++"%u BURSTS / %"
++"u"
++".%"
++"u"
++" s"
+ ,
+ history_count
+ ,
+@@ -70118,15 +71257,11 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 18
+ ,
+-228
++rf_plot_width
+ -
+ span_left
+ ,
+@@ -70147,15 +71282,11 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 18
+ ,
+-228
++rf_plot_width
+ -
+ span_left
+ -
+@@ -70200,11 +71331,7 @@
+ =
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ ,
+@@ -70221,7 +71348,7 @@
+ ;
+ x
+ <
+-228
++rf_plot_width
+ ;
+ x
+ ++
+@@ -70232,14 +71359,10 @@
+ =
+ 46
+ +
+-(
+-ui_height
++rf_plot_height
+ -
+-74
+-)
++1
+ -
+-1
+--
+ (
+ int
+ )
+@@ -70253,11 +71376,7 @@
+ ]
+ *
+ (
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -70269,14 +71388,10 @@
+ =
+ 46
+ +
+-(
+-ui_height
++rf_plot_height
+ -
+-74
+-)
++1
+ -
+-1
+--
+ (
+ int
+ )
+@@ -70290,11 +71405,7 @@
+ ]
+ *
+ (
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -70315,11 +71426,7 @@
+ <
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 17
+ ;
+@@ -70348,22 +71455,14 @@
+ (
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ fy
+ )
+ *
+ 140
+ /
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ )
+ )
+ ;
+@@ -70434,15 +71533,11 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 17
+ ,
+-228
++rf_plot_width
+ ,
+ 17
+ ,
+@@ -70546,13 +71641,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ uint32_t
+@@ -70589,13 +71680,9 @@
+ ==
+ 1
+ ?
+-228
++rf_plot_width
+ :
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 18
+ ;
+@@ -70695,11 +71782,7 @@
+ ,
+ 0
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -70716,11 +71799,7 @@
+ ,
+ 1
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ clamp_int
+ (
+@@ -70732,11 +71811,7 @@
+ ,
+ 0
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -70760,7 +71835,7 @@
+ ,
+ 0
+ ,
+-228
++rf_plot_width
+ -
+ 1
+ )
+@@ -70779,7 +71854,7 @@
+ ,
+ 1
+ ,
+-228
++rf_plot_width
+ -
+ clamp_int
+ (
+@@ -70791,7 +71866,7 @@
+ ,
+ 0
+ ,
+-228
++rf_plot_width
+ -
+ 1
+ )
+@@ -70827,11 +71902,7 @@
+ ,
+ 1
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 17
+ )
+@@ -70882,7 +71953,7 @@
+ ?
+ 6
+ +
+-228
++rf_plot_width
+ -
+ 8
+ -
+@@ -70894,7 +71965,7 @@
+ (
+ p
+ >
+-228
++rf_plot_width
+ -
+ 90
+ ?
+@@ -70910,7 +71981,7 @@
+ ,
+ 0
+ ,
+-228
++rf_plot_width
+ -
+ tw
+ )
+@@ -70955,6 +72026,9 @@
+ ;
+ if
+ (
++!
++rf_native_canvas
++&&
+ event_slot
+ >=
+ 0
+@@ -71004,11 +72078,7 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 37
+ ,
+@@ -71029,11 +72099,7 @@
+ ,
+ 46
+ +
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 37
+ ,
+@@ -71045,216 +72111,8 @@
+ )
+ ;
+ }
+-char
+-detected
+-[
+-48
+-]
+-;
+-if
+-(
+-cfa_room
+-.
+-slot
+->=
+-0
+-)
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"ROOM %.16s %u%%"
+-,
+-cfa_name
+-(
+-CF_ROOM
+-,
+-"UNKNOWN"
+-)
+-,
+-(
+-unsigned
+-)
+-(
+-cfa_room
+-.
+-confidence
+-*
+-100.f
+-)
+-)
+-;
+-else
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"ROOM UNKNOWN"
+-)
+-;
+-fill
+-(
+-6
+-+
+-5
+-,
+-46
+-+
+-(
+-ui_height
+--
+-74
+-)
+--
+-55
+-,
+-218
+-,
+-17
+-,
+-0
+-)
+-;
+-text
+-(
+-1
+-,
+-6
+-+
+-7
+-,
+-46
+-+
+-(
+-ui_height
+--
+-74
+-)
+--
+-55
+-,
+-214
+-,
+-detected
+-,
+-0xffffffu
+-)
+-;
+-if
+-(
+-cfa_event
+-.
+-slot
+->=
+-0
+-)
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"EVENT %.16s %u%%"
+-,
+-cfa_name
+-(
+-CF_EVENT
+-,
+-"UNKNOWN"
+-)
+-,
+-(
+-unsigned
+-)
+-(
+-cfa_event
+-.
+-confidence
+-*
+-100.f
+-)
+-)
+-;
+-else
+-snprintf
+-(
+-detected
+-,
+-sizeof
+-(
+-detected
+-)
+-,
+-"EVENT UNKNOWN"
+-)
+-;
+-fill
+-(
+-6
+-+
+-5
+-,
+-46
+-+
+-(
+-ui_height
+--
+-74
+-)
+--
+-37
+-,
+-218
+-,
+-17
+-,
+-0
+-)
+-;
+-text
+-(
+-1
+-,
+-6
+-+
+-7
+-,
+-46
+-+
+-(
+-ui_height
+--
+-74
+-)
+--
+-37
+-,
+-214
+-,
+-detected
+-,
+-cfa_event
+-.
+-slot
+->=
+-0
+-?
+-0x3dff9au
+-:
+-0x6b8288u
++draw_context_status
++(
+ )
+ ;
+ if
+@@ -71304,13 +72162,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ char
+@@ -71338,7 +72192,7 @@
+ +
+ p
+ ,
+-228
++rf_plot_width
+ ,
+ 1
+ ,
+@@ -71356,11 +72210,7 @@
+ ,
+ 1
+ ,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 18
+ ,
+@@ -71376,7 +72226,7 @@
+ ?
+ 6
+ +
+-228
++rf_plot_width
+ -
+ 9
+ :
+@@ -71396,14 +72246,10 @@
+ :
+ 46
+ +
+-(
+-ui_height
++rf_plot_height
+ -
+-74
+-)
++1
+ -
+-1
+--
+ (
+ int
+ )
+@@ -71417,11 +72263,7 @@
+ ]
+ *
+ (
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ -
+ 1
+ )
+@@ -73899,7 +74741,9 @@
+ ,
+ 8
+ ,
+-ui_height
++footer_y
++(
++)
+ -
+ 22
+ ,
+@@ -73914,9 +74758,21 @@
+ (
+ 1
+ ,
++native_plot_page
++(
++)
++?
++plot_screen_width
++(
++)
++-
++57
++:
+ 183
+ ,
+-ui_height
++footer_y
++(
++)
+ -
+ 22
+ ,
+@@ -73951,7 +74807,9 @@
+ (
+ 150
+ ,
+-ui_height
++footer_y
++(
++)
+ -
+ 15
+ ,
+@@ -74113,6 +74971,7 @@
+ 0
+ ,
+ (
++(
+ 13
+ *
+ 48
+@@ -74126,6 +74985,27 @@
+ -
+ 48
+ )
++)
++>
++0
++?
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++:
++0
+ )
+ )
+ ;
+@@ -74403,7 +75283,11 @@
+ value
+ )
+ ,
+-"%u.%uM"
++"%"
++"u"
++".%"
++"u"
++"M"
+ ,
+ prefs
+ .
+@@ -74434,7 +75318,11 @@
+ value
+ )
+ ,
+-"%u.%uM"
++"%"
++"u"
++".%"
++"u"
++"M"
+ ,
+ dsp_config
+ .
+@@ -74896,7 +75784,9 @@
+ name
+ )
+ ,
+-"RF %uM / RECEIVER SETTINGS >"
++"RF %"
++"u"
++"M / RECEIVER SETTINGS >"
+ ,
+ sample_rate
+ /
+@@ -74963,6 +75853,44 @@
+ ,
+ thumb
+ =
++(
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++>
++0
++?
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++:
++0
++)
++?
+ track
+ *
+ track
+@@ -74972,6 +75900,8 @@
+ *
+ 48
+ )
++:
++track
+ ;
+ fill
+ (
+@@ -74992,6 +75922,45 @@
+ ,
+ 48
+ +
++(
++(
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++>
++0
++?
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++:
++0
++)
++?
+ controls_scroll
+ *
+ (
+@@ -75001,6 +75970,7 @@
+ )
+ /
+ (
++(
+ 13
+ *
+ 48
+@@ -75014,6 +75984,30 @@
+ -
+ 48
+ )
++)
++>
++0
++?
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++:
++0
++)
++:
++0
+ )
+ ,
+ 2
+@@ -76145,7 +77139,11 @@
+ ,
+ 32
+ ,
+-"%u.%03u MHz"
++"%"
++"u"
++".%03"
++"u"
++" MHz"
+ ,
+ i
+ ->
+@@ -76173,7 +77171,9 @@
+ ,
+ 32
+ ,
+-"%u MSa/s"
++"%"
++"u"
++" MSa/s"
+ ,
+ i
+ ->
+@@ -76193,7 +77193,9 @@
+ ,
+ 32
+ ,
+-"%u MHz"
++"%"
++"u"
++" MHz"
+ ,
+ i
+ ->
+@@ -76400,7 +77402,9 @@
+ ,
+ 32
+ ,
+-"%u RAW"
++"%"
++"u"
++" RAW"
+ ,
+ value
+ )
+@@ -77459,7 +78463,9 @@
+ started
+ )
+ return
+-ui_height
++footer_y
++(
++)
+ -
+ 42
+ ;
+@@ -80055,13 +81061,9 @@
+ ,
+ 46
+ ,
+-228
+-,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_width
++,
++rf_plot_height
+ )
+ &&
+ !
+@@ -80129,13 +81131,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ contact_drag
+@@ -80173,13 +81171,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ cursor_visible
+@@ -80263,15 +81257,11 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
++rf_plot_height
+ -
+-74
+-)
+--
+ 1
+ :
+-228
++rf_plot_width
+ -
+ 1
+ )
+@@ -80318,13 +81308,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ cursor_visible
+@@ -80469,6 +81455,7 @@
+ controls_scroll
+ =
+ (
++(
+ 13
+ *
+ 48
+@@ -80482,6 +81469,27 @@
+ -
+ 48
+ )
++)
++>
++0
++?
++(
++13
++*
++48
++-
++(
++(
++ui_height
++-
++46
++)
++-
++48
++)
++)
++:
++0
+ )
+ ;
+ notify
+@@ -80873,11 +81881,35 @@
+ ||
+ x
+ >=
++(
++native_plot_page
++(
++)
++?
++plot_screen_width
++(
++)
++:
+ 240
++)
+ ||
+ y
+ >=
+ (
++native_plot_page
++(
++)
++?
++plot_screen_height
++(
++)
++:
++rf_native_canvas
++?
++native_page_height
++(
++)
++:
+ ui_stretched
+ (
+ )
+@@ -81642,11 +82674,17 @@
+ (
+ x
+ >=
++header_x
++(
+ 4
++)
+ &&
+ x
+ <
++header_x
++(
+ 55
++)
+ )
+ {
+ view
+@@ -81667,11 +82705,17 @@
+ (
+ x
+ >=
++header_x
++(
+ 58
++)
+ &&
+ x
+ <
++header_x
++(
+ 108
++)
+ )
+ {
+ view
+@@ -81692,11 +82736,17 @@
+ (
+ x
+ >=
++header_x
++(
+ 111
++)
+ &&
+ x
+ <
++header_x
++(
+ 185
++)
+ )
+ {
+ view
+@@ -81717,11 +82767,17 @@
+ (
+ x
+ >=
++header_x
++(
+ 188
++)
+ &&
+ x
+ <
++header_x
++(
+ 210
++)
+ &&
+ view
+ !=
+@@ -81765,11 +82821,17 @@
+ (
+ x
+ >=
++header_x
++(
+ 213
++)
+ &&
+ x
+ <
++header_x
++(
+ 240
++)
+ )
+ {
+ list_scroll
+@@ -82152,13 +83214,9 @@
+ ,
+ 46
+ ,
+-228
+-,
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_width
++,
++rf_plot_height
+ )
+ )
+ {
+@@ -82194,13 +83252,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ if
+@@ -82242,13 +83296,9 @@
+ ==
+ 1
+ ?
+-(
+-ui_height
+--
+-74
+-)
++rf_plot_height
+ :
+-228
++rf_plot_width
+ )
+ ;
+ }
+@@ -82264,13 +83314,17 @@
+ (
+ y
+ >=
+-ui_height
++footer_y
++(
++)
+ -
+ 24
+ &&
+ y
+ <
+-ui_height
++footer_y
++(
++)
+ )
+ {
+ if
+@@ -82281,7 +83335,19 @@
+ &&
+ x
+ <
++(
++native_plot_page
++(
++)
++?
++plot_screen_width
++(
++)
++-
++90
++:
+ 150
++)
+ )
+ *
+ toggle_requested
+@@ -82293,11 +83359,33 @@
+ (
+ x
+ >=
++(
++native_plot_page
++(
++)
++?
++plot_screen_width
++(
++)
++-
++86
++:
+ 154
++)
+ &&
+ x
+ <
++(
++native_plot_page
++(
++)
++?
++plot_screen_width
++(
++)
++:
+ 240
++)
+ )
+ {
+ if
+@@ -83296,7 +84384,9 @@
+ b
+ )
+ ,
+-"%u WINDOWS / %s"
++"%"
++"u"
++" WINDOWS / %s"
+ ,
+ p
+ ->
+@@ -84998,6 +86088,20 @@
+ (
+ )
+ ;
++if
++(
++paper
++&&
++app
++->
++screen_width
++(
++)
++<
++240
++)
++return
++;
+ ui_height
+ =
+ paper
+@@ -85029,6 +86133,62 @@
+ ui_height
+ >
+ 512
++)
++return
++;
++rf_native_canvas
++=
++0
++;
++rf_plot_width
++=
++rf_native_canvas
++?
++app
++->
++screen_width
++(
++)
++-
++12
++:
++228
++;
++rf_plot_height
++=
++rf_native_canvas
++?
++app
++->
++screen_height
++(
++)
++-
++74
++-
++36
++:
++ui_height
++-
++74
++;
++if
++(
++rf_plot_width
++<
++1
++||
++rf_plot_height
++<
++1
++||
++rf_plot_width
++>
++228
++||
++rf_plot_height
++>
++438
+ )
+ return
+ ;

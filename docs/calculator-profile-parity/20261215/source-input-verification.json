@@ -1,0 +1,128 @@
+{
+  "arithmetic_oracle": {
+    "identical_to_recovered_pr": true,
+    "path": "tests/calculator_core_failures.c",
+    "sha256": "147a81e3428071027a8f88e7e7b7a2a4a646f2b443f5d9ef4f6c6b0024f45211"
+  },
+  "baseline-runtime-normal": {
+    "compiler_binaries_verified": 2,
+    "generated_inputs_resolved_from_exact_recorded_origins": [],
+    "mismatches": [],
+    "receipt_sha256": "3e69e8c71b239d60037a884b21ba0627fd2b3a83cfd728b475be4295aa7b8254",
+    "repository_and_generated_inputs_verified": {
+      "Runtime": 228,
+      "System": 17,
+      "Utilities": 7,
+      "generated-sdk": 69
+    },
+    "standard_inputs_verified": 301,
+    "status": "passed"
+  },
+  "parity-normal": {
+    "compiler_binaries_verified": 1,
+    "generated_inputs_resolved_from_exact_recorded_origins": [],
+    "mismatches": [],
+    "receipt_sha256": "25d31957c6f10ca8e55a9b6ffca6b7062b590ec21e8a44463ee67b24546711ad",
+    "repository_and_generated_inputs_verified": {
+      "System": 17,
+      "Utilities": 6,
+      "generated-sdk": 22,
+      "negative-control": 2
+    },
+    "standard_inputs_verified": 42,
+    "status": "passed"
+  },
+  "parity-sanitized": {
+    "compiler_binaries_verified": 1,
+    "generated_inputs_resolved_from_exact_recorded_origins": [],
+    "mismatches": [],
+    "receipt_sha256": "b9672c9ce669f6d8c578f8c0c0c295a7c3da4f04def2015148ff6f2cced35373",
+    "repository_and_generated_inputs_verified": {
+      "System": 17,
+      "Utilities": 6,
+      "generated-sdk": 22,
+      "negative-control": 2
+    },
+    "standard_inputs_verified": 42,
+    "status": "passed"
+  },
+  "runtime-asan-ubsan": {
+    "compiler_binaries_verified": 2,
+    "generated_inputs_resolved_from_exact_recorded_origins": [],
+    "mismatches": [],
+    "receipt_sha256": "6c740e6a8c97a6da7c07f60de9fcad52fff41ef51fc55bb9d3fd48a9b4bd8d22",
+    "repository_and_generated_inputs_verified": {
+      "Runtime": 228,
+      "System": 17,
+      "Utilities": 7,
+      "generated-sdk": 69
+    },
+    "standard_inputs_verified": 301,
+    "status": "passed"
+  },
+  "runtime-sanitized": {
+    "compiler_binaries_verified": 2,
+    "generated_inputs_resolved_from_exact_recorded_origins": [],
+    "mismatches": [],
+    "receipt_sha256": "9e96265e04707b3c6098a76c13f703bc40d4c1865fcc912fbd12ff9e0136893e",
+    "repository_and_generated_inputs_verified": {
+      "Runtime": 228,
+      "System": 17,
+      "Utilities": 7,
+      "generated-sdk": 69
+    },
+    "standard_inputs_verified": 301,
+    "status": "passed"
+  },
+  "target-calculator": {
+    "compiler_binaries_verified": 2,
+    "generated_inputs_resolved_from_exact_recorded_origins": [
+      "generated-sdk/include/RiscResidentShellV1.h",
+      "generated-sdk/include/RiscRuntimeV1.h",
+      "generated-sdk/include/RiscSceneComponentsV1.h",
+      "generated-sdk/include/RiscSceneKeypadV1.h",
+      "generated-sdk/include/RiscSceneLifecycleV1.h",
+      "generated-sdk/include/RiscSceneResidentV1.h",
+      "generated-sdk/include/RiscSceneV1.h"
+    ],
+    "mismatches": [],
+    "receipt_sha256": "34978d0c75ca20d63c54d17d7d6e09f3f22f81e805445908f24d5a9d160b235f",
+    "repository_and_generated_inputs_verified": {
+      "Runtime": 3,
+      "Utilities": 4,
+      "generated-sdk": 7
+    },
+    "standard_inputs_verified": 70,
+    "status": "passed"
+  },
+  "unchanged_production_inputs": {
+    "Apps/calculator_core.h": {
+      "identical_to_consolidated_base": true,
+      "sha256": "4305637776ed430867b35f88c21f63a330fcc7a641c3efb878a348af12430e7b"
+    },
+    "Apps/calculator_scene.c": {
+      "identical_to_consolidated_base": true,
+      "sha256": "fbec11f984eca5e339d2e3d0766ae249d191c07da00d022735c0dd5b15cec963"
+    },
+    "Apps/calculator_scene.json": {
+      "identical_to_consolidated_base": true,
+      "sha256": "43362c0ba6433d304c78a079a5f7bb8ab28e0b0d0c621d59857704da27410987"
+    },
+    "scripts/build_shared_scene_apps.py": {
+      "identical_to_consolidated_base": true,
+      "sha256": "6db6adbb9e33fa676f6924bf1212588bd378ee1d2831e1ca1890a3f11020ebdc"
+    },
+    "scripts/test_calculator_runtime.py": {
+      "identical_to_consolidated_base": true,
+      "sha256": "db6590960d8053a1491a7e9afca12d49611a43e14b6e0fa3ecc9e77384578a25"
+    },
+    "test/shared_calculator/app_test.c": {
+      "identical_to_consolidated_base": true,
+      "sha256": "59fe74fa96e9dd10b89821d4d555b0a15695db64b8b37acda1bbcf5c0322ad57"
+    },
+    "utilities-manifest.json": {
+      "identical_to_consolidated_base": true,
+      "sha256": "0594c5993ff2fe340cb3775cd9b11724925b3a69656b7ba62f0de5c00dea93db"
+    }
+  }
+}

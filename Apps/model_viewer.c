@@ -1178,6 +1178,33 @@ static bool mv_buttons(const t5_app_input_t *input,uint32_t now) {
 
 
 
+#ifdef VIEWER_RESIDENT_CLIENT
+/* All parsers, raster passes and controller reads have returned here. Keep
+ * model/view/shading/source state; cancel only gestures spanning OS focus. */
+static bool mv_resident_checkpoint(t5_app_input_t *input,mv_contacts_t *previous) {
+    int status=canvas_checkpoint(g_controller.held!=0);
+    if(status<0)return false;
+    if(status>0){
+        *input=(t5_app_input_t){0};
+        if(previous)*previous=(mv_contacts_t){0};
+        g_render_input_pending=false;
+        mv_toolbar_capture=-1;
+        g_shade_capture=g_shade_tap=g_touch_was_down=false;
+        g_last_tap_ms=0;
+        memset(&g_motion,0,sizeof(g_motion));
+        g_controller.held=0;g_controller.selected=2;
+        for(unsigned i=0;i<2;i++){
+            g_controller.sources[i].armed=false;
+            g_controller.sources[i].held=0;
+            g_controller.sources[i].snapshot_valid=false;
+        }
+        g_controller.mapped_camera_blocked=true;
+        g_last_interaction_ms=g_app->millis();
+    }
+    return canvas_alive();
+}
+#endif
+
 __attribute__((visibility("default"))) void canvas_original_main(void) {
     g_math=t5_math_get_api(T5_MATH_API_VERSION);
     if(g_math && (g_math->api_version!=T5_MATH_API_VERSION ||
@@ -1215,6 +1242,9 @@ __attribute__((visibility("default"))) void canvas_original_main(void) {
         for(;;){
             t5_app_input_t input={0};
             if(!g_app->poll(&input,30) || input.exit_requested || (input.buttons&T5_APP_BUTTON_BACK)) break;
+#ifdef VIEWER_RESIDENT_CLIENT
+            if(!mv_resident_checkpoint(&input,NULL))break;
+#endif
         }
         g_video->stop();
         return;
@@ -1226,6 +1256,9 @@ __attribute__((visibility("default"))) void canvas_original_main(void) {
         for(;;){
             t5_app_input_t input={0};
             if(!g_app->poll(&input,30) || input.exit_requested || (input.buttons&T5_APP_BUTTON_BACK)) break;
+#ifdef VIEWER_RESIDENT_CLIENT
+            if(!mv_resident_checkpoint(&input,NULL))break;
+#endif
         }
         g_video->stop();
         mv_model_free(&g_model);
@@ -1237,6 +1270,9 @@ __attribute__((visibility("default"))) void canvas_original_main(void) {
         for(;;){
             t5_app_input_t input={0};
             if(!g_app->poll(&input,30) || input.exit_requested || (input.buttons&T5_APP_BUTTON_BACK)) break;
+#ifdef VIEWER_RESIDENT_CLIENT
+            if(!mv_resident_checkpoint(&input,NULL))break;
+#endif
         }
         g_video->stop();
         mv_model_free(&g_model);
@@ -1257,6 +1293,9 @@ __attribute__((visibility("default"))) void canvas_original_main(void) {
             g_render_input_pending=false;
         } else if(!g_app->poll(&input,8)) break;
         (void)mv_controller_poll(&g_controller);
+#ifdef VIEWER_RESIDENT_CLIENT
+        if(!mv_resident_checkpoint(&input,&previous))break;
+#endif
         const uint32_t now=g_app->millis();
         if(!mv_buttons(&input,now)) break;
 

@@ -70,13 +70,22 @@ def fixture():
     s = once(s, 'V("key_page",key_page);V("key_choice",key_choice);',
              '\n#ifndef PORTABLE_RF_SHARED_TEXT_INPUT\n'
              'V("key_page",key_page);V("key_choice",key_choice);\n#endif\n')
+    # capture_active is exposed by the source fixture only for resident mode.
+    # Foreground uses the same production accessor, but not the resident fixture.
+    s = once(s, '#define V(n,v) if(!strcmp(k,n))return (long long)(v)',
+             '#define V(n,v) if(!strcmp(k,n))return (long long)(v)\n'
+             '#ifndef RF_RENDER_RESIDENT\n'
+             ' V("capture_active",portable_radio_capture_active());\n#endif\n'
+             ' extern bool rf_host_idle_due(void);\n'
+             ' V("idle_due",rf_host_idle_due());')
     s = once(s, "static jmp_buf fx_retained_jump;",
              'static jmp_buf fx_retained_jump;\n#include "rf_shared_canvas_declarations.inc"')
     s = function(s, "static void fx_guards(void)", "static unsigned fx_pixel(",
                  "static void fx_guards(void){sc_guards();}")
     s = function(s, "static unsigned fx_pixel(", "static void fx_snapshot(",
                  "static unsigned fx_pixel(unsigned x,unsigned y){return sc_pixel(x,y);}")
-    s = function(s, "static void fx_corners(void)", "static uint32_t fx_region_hash(",
+    s = function(s, "static void fx_corners(void)",
+                 "#ifdef PORTABLE_RF_NATIVE_CANVAS\nstatic uint32_t fx_region_hash(",
                  "static void fx_corners(void){sc_corners();}")
     s = once(s, '  if(op[0]==\'#\'||!op[0]){fx_line[0]=0;continue;}',
              '  if(op[0]==\'#\'||!op[0]){fx_line[0]=0;continue;}\n'
@@ -104,7 +113,8 @@ def fixture():
              "int handled=0;bool result=sc_acquire(n,v,id,g,&handled);if(handled)return result;")
     s = once(s, ".request_launch=fx_launch,.acquire=fx_acquire,.release=fx_release};",
              ".request_launch=fx_launch,.acquire=fx_acquire,.release=fx_release,"
-             ".retain_invocation=sc_retain,.exit_requested=sc_exit_requested};")
+             ".retain_invocation=sc_retain,.exit_requested=sc_exit_requested,"
+             ".boot_provider_absent=sc_boot_provider_absent};")
     s = once(s, "int main(int argc,char**argv){", "int rf_unused_fixture_main(int argc,char**argv){")
     s += '\n#include "rf_shared_canvas_main.inc"\n'
     return s
@@ -131,6 +141,8 @@ def cases():
                 ins = [rng.randrange(3, 16) for _ in range(4)]
                 result.append((w, h, fmt, r, tr, *ins, 2, (r+tr) % 2, 1))
     # Conservative rectangular safe viewport within a circular physical panel.
+    # Board profile pinned independently by the CO5300 aperture contract.
+    result.append((466, 466, 5, 0, 0, 69, 69, 69, 69, 2, 0, 1))
     for fmt in (1, 5):
         result.append((240, 240, fmt, 0, 1, 36, 36, 36, 36, 2, 0, 1))
         for mode in (0, 1):
@@ -149,6 +161,15 @@ def scene(case):
     lines = ["wait 10", "sc_geometry", "check native_canvas eq 1",
              "check running eq 1", "remember captures", "wait 3",
              "different captures"]
+    if case[:2] in {(240, 240), (410, 502), (320, 240)} and mode == 2:
+        # Advance the emulated clock without touch or button input. The
+        # production foreground adapter must keep capture and frames alive.
+        lines += ["check capture_active eq 1", "check sleep eq 0", "check idle_due eq 0",
+                  "remember captures", "remember presents", "remember suspends",
+                  "set jump 120000", "wait 10", "check idle_due eq 1",
+                  "check capture_active eq 1",
+                  "different captures", "different presents", "same suspends",
+                  "check sleep eq 0", "check native_canvas eq 1"]
     if mode:
         lines += ["nav 8", "wait 4", "check view eq 1",
                   "nav 32", "wait 4", "check frozen eq 1",
@@ -270,6 +291,11 @@ def main():
                     "#define portable_sdr_canvas_refresh_geometry rf_host_canvas_refresh_impl\n"
                     + original.read_text() + "\n"
                     "#undef portable_sdr_canvas_refresh_geometry\n"
+                    "#if !defined(PORTABLE_APP_SLEEP_LOCAL) || defined(PORTABLE_SLEEP_MANUAL_ONLY)\n"
+                    "#error foreground idle qualification must use the shipping automatic idle path\n"
+                    "#endif\n"
+                    "bool rf_host_idle_due(void){return "
+                    "(uint32_t)(millis_now()-last_activity)>=portable_idle_ms();}\n"
                     "static unsigned rf_host_refresh_count;\n"
                     "bool portable_sdr_canvas_refresh_geometry(void){rf_host_refresh_count++;"
                     "return rf_host_canvas_refresh_impl();}\n"
@@ -318,19 +344,31 @@ def main():
         cmd = [a.cc, *flags, *map(str, objects), "-lm", "-o", str(exe)]
         run_logged(cmd, out / (exe.name+"-link.log"), "link", evidence)
         commands.append(cmd)
-        for index, case in enumerate(cases()):
+        scenarios = [(case, None) for case in cases()]
+        badge = (466, 466, 5, 0, 0, 69, 69, 69, 69, 2, 0, 1)
+        scenarios.extend((badge, scenario) for scenario in ("absent-radio", "unreadable-policy"))
+        fault_cases = {"acquire-denied", "pause-refused"}
+        scenarios.extend((badge, fault) for fault in sorted(fault_cases))
+        for index, (case, badge_receiver) in enumerate(scenarios):
             d = out / (str(index)+("-san" if sanitized else ""))
             d.mkdir()
             actions = d / "actions.txt"
-            actions.write_text(scene(case) if case[-1] else "finish\n")
+            if badge_receiver:
+                actions.write_text("wait 12\nsc_geometry\nsc_badge_receiver_status\nfinish\n")
+            else:
+                actions.write_text(scene(case) if case[-1] else "finish\n")
+            extra = {}
+            if badge_receiver:
+                key = "RF_SHARED_BROADCAST_FAULT" if badge_receiver in fault_cases else "RF_SHARED_BADGE_RECEIVER_CASE"
+                extra[key] = badge_receiver
             cmd = [str(exe), str(d), str(actions), *map(str, case)]
             run = run_logged(cmd, d / "run.log", "scenario", evidence, timeout=180,
-                                 env={**os.environ, "RF_RENDER_ASYNC": "1",
+                                 env={**os.environ, **extra, "RF_RENDER_ASYNC": "1",
                                       "RF_RENDER_NO_IMAGES": "1",
                                       "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
                                       "UBSAN_OPTIONS": "halt_on_error=1"})
             (d / "run.log").write_text(run.stdout+run.stderr)
-            records.append({"case": case, "logical": logical(case),
+            records.append({"case": case, "logical": logical(case), "badge_receiver": badge_receiver,
                             "sanitized": sanitized, "returncode": run.returncode,
                             "stdout": run.stdout, "log": str(d / "run.log")})
             (out / "evidence.json").write_text(json.dumps({

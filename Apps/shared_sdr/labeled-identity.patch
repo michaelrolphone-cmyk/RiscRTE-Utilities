@@ -1,0 +1,421 @@
+diff --git a/Apps/context_fingerprint_app.inc b/Apps/context_fingerprint_app.inc
+index 8305abbecf7855cf084debae8d9a98df8d2f95d3..575f1ddf992c4721c05a2226db87ec9c61a219c8 100644
+--- a/Apps/context_fingerprint_app.inc
++++ b/Apps/context_fingerprint_app.inc
+@@ -35,4 +35,68 @@ static uint64_t cfa_time_us,cfa_utc,cfa_quiet_us,cfa_onset_us;
+ static uint32_t cfa_utc_at,cfa_last_capture_ms;
+ static bool cfa_have_capture;
++#if CFA_SOURCE == 1
++/* The historical CFP projection cannot represent these metadata fields. Keep
++ * its hash and stored records unchanged, but admit no new ambiguous identity.
++ * This does not establish the provenance of already saved CFP records. */
++static rf_capture_identity cfa_capture_identity;
++static bool cfa_capture_identity_bound,cfa_capture_identity_stale;
++static bool cfa_capture_identity_eligible(const rf_capture_identity*i){
++    rf_capture_identity defaults=rf_identity_default();
++    return rf_identity_valid(i)&&i->lo_mode==defaults.lo_mode&&
++        i->settings_id==defaults.settings_id&&i->settings_flags==defaults.settings_flags;
++}
++static bool cfa_identity_draft(void){
++    return (cfa_learning_kind&&cfa_learning_samples&&!cfa_learning_saved)||
++        (signature_goal&&signature_capture.frames)||(event_armed&&event_training.used)||
++        (event_training.ready&&!cfa_training_saved);
++}
++static void cfa_invalidate_identity(void){
++    /* Retain saved records and reviewable drafts. Live evidence, including
++     * legacy fallback answers, must not survive an incompatible interval. */
++    cfa_capture_identity_stale=true;
++    cf_enable(&cfa_fusion,CFA_SOURCE,false);cf_enable(&cfa_event_fusion,CFA_SOURCE,false);
++    cfa_room=(cf_match){.slot=-1};cfa_event=cfa_room;
++    room_tracker.selected=room_tracker.candidate=-1;event_slot=-1;
++    event_match.running=false;event_match.selected=-1;event_match.complete=false;
++}
++static bool cfa_identity_allowed(void){
++    if(!cfa_capture_identity_eligible(&prefs.identity)){cfa_invalidate_identity();notify("RF METADATA UNSUPPORTED / RESTORE");return false;}
++    if(cfa_capture_identity_stale&&cfa_identity_draft()){
++        notify("RF CHANGED / CANCEL SAMPLE");return false;
++    }
++    if(cfa_capture_identity_bound&&!rf_identity_equal(&cfa_capture_identity,&prefs.identity)&&
++       (cfa_changed||(cfa_learning_kind&&cfa_learning_samples)||
++        (signature_goal&&signature_capture.frames)||signature_pending||
++        (event_armed&&event_training.used)||
++        event_training.ready||event_files.pending>=0)){
++        cfa_invalidate_identity();notify("RESTORE SAMPLE RF / CANCEL FIRST");return false;
++    }
++    return true;
++}
++static bool cfa_identity_current(void){
++    bool current=cfa_capture_identity_eligible(&prefs.identity)&&
++        (!cfa_capture_identity_bound||rf_identity_equal(&cfa_capture_identity,&prefs.identity));
++    if(!current)cfa_invalidate_identity();
++    return current;
++}
++static bool cfa_live_identity_current(void){
++    if(!cfa_identity_current())return false;
++    return !cfa_capture_identity_stale;
++}
++static bool cfa_require_identity(void){
++    if(!cfa_identity_allowed())return false;
++    if(!cfa_identity_current()){notify("RESTORE SAMPLE RF / START AGAIN");return false;}
++    return true;
++}
++static bool cfa_prepare_identity(void){
++    if(!cfa_identity_allowed())return false;
++    if(cfa_capture_identity_stale&&(cfa_changed||signature_pending||event_files.pending>=0||
++       cfa_learning_saved||(event_training.ready&&cfa_training_saved))){
++        notify("RESTORE RF / RETRY SAVE FIRST");return false;
++    }
++    if(!cfa_capture_identity_bound||!cfa_identity_current()||cfa_capture_identity_stale)cfa_begin();
++    return cfa_identity_current();
++}
++#endif
+ static uint64_t cfa_seconds(void){return cfa_utc?cfa_utc+(uint32_t)(app->millis()-cfa_utc_at)/1000u:0;}
+ static void cfa_capture_clock(uint32_t stamp){
+@@ -59,4 +123,7 @@ static uint32_t cfa_identity(void){
+ }
+ static bool cfa_timing_only(void){
++#if CFA_SOURCE == 1
++ if(!cfa_require_identity())return false;
++#endif
+ #ifdef PORTABLE_CONTEXTS_CLIENT
+  const contexts_fingerprint_service_v1*f=contexts_fingerprint_api(portable_contexts_service());
+@@ -70,4 +137,7 @@ static bool cfa_timing_only(void){
+  * source has been trained. Never fabricate an RF fingerprint from audio. */
+ static void cfa_shared_names(void){
++#if CFA_SOURCE == 1
++ if(!cfa_live_identity_current())return;
++#endif
+  for(unsigned i=0;i<8;i++)if(signatures[i].kind==CF_ROOM){
+   int at=cf_profile_slot(&cfa_bank,CF_ROOM,signatures[i].name);if(at>=0&&!cfa_bank.profiles[at].kind){cfa_bank.profiles[at].kind=CF_ROOM;memcpy(cfa_bank.profiles[at].name,signatures[i].name,17);}
+@@ -84,4 +154,7 @@ static void cfa_shared_names(void){
+ }
+ static bool cfa_publish_saved(uint32_t size){
++#if CFA_SOURCE == 1
++ if(!cfa_require_identity())return false;
++#endif
+ #ifdef PORTABLE_CONTEXTS_CLIENT
+  const contexts_fingerprint_service_v1*f=contexts_fingerprint_api(portable_contexts_service());
+@@ -94,4 +167,8 @@ static bool cfa_publish_saved(uint32_t size){
+ }
+ static void cfa_begin(void){
++#if CFA_SOURCE == 1
++    if(!cfa_identity_allowed())return;
++    cfa_capture_identity=prefs.identity;cfa_capture_identity_bound=true;cfa_capture_identity_stale=false;
++#endif
+     cfa_config=cf_defaults(cfa_source());cf_init(&cfa_pipeline,&cfa_config,cfa_identity());
+     cf_init(&cfa_event_pipeline,&cfa_config,cfa_identity());cfa_event_pipeline.config.window_ms=100;
+@@ -113,4 +190,7 @@ static void cfa_load(void){
+ }
+ static bool cfa_filter_select(unsigned mode,const char*name){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return false;
++#endif
+     if(!name)name=cfa_manual_name;
+     if(mode>2||!memchr(name,0,17))return false;
+@@ -136,4 +216,7 @@ static void cfa_filter_load(void){
+ }
+ static void cfa_restore(void){
++#if CFA_SOURCE == 1
++    cfa_capture_identity_bound=cfa_capture_identity_stale=false;
++#endif
+     memset(&cfa_bank,0,sizeof(cfa_bank));memset(&cfa_fusion,0,sizeof(cfa_fusion));memset(&cfa_event_fusion,0,sizeof(cfa_event_fusion));cfa_loaded=cfa_changed=cfa_failed=false;
+     cfa_room=(cf_match){.slot=-1};cfa_event=cfa_room;cfa_saved_at=app->millis();cfa_utc_at=cfa_saved_at;
+@@ -141,5 +224,9 @@ static void cfa_restore(void){
+     cfa_learning_kind=cfa_learning_samples=0;cfa_learning_saved=false;cfa_manual_name[0]=0;cfa_filter_load();
+ #ifdef PORTABLE_CONTEXTS_CLIENT
++#if CFA_SOURCE == 1
++    if(cfa_identity_current()&&!portable_contexts_models_save()){cfa_failed=true;notify("SHARED MODELS / RETRY SAVE");return;}
++#else
+     if(!portable_contexts_models_save()){cfa_failed=true;notify("SHARED MODELS / RETRY SAVE");return;}
++#endif
+ #endif
+     cfa_begin();cfa_load();
+@@ -155,4 +242,7 @@ static int32_t cfa_verify_saved(uint32_t wanted_size,uint32_t wanted_crc,uint64_
+ static void cfa_save(void){
+     if(!cfa_changed||!cfa_loaded||cfa_failed||!event_files.api||temporal_retained()||event_files.pending>=0||signature_pending)return;
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return;
++#endif
+     pause_capture();if(temporal_retained())return;
+     uint32_t size=0,wanted=cf_encode_source(&cfa_bank,cfa_source(),cfa_bytes,sizeof(cfa_bytes));uint64_t revision=0;
+@@ -170,6 +260,14 @@ static void cfa_save(void){
+ }
+ static void cfa_reset_window(cf_pipeline*p){cf_window_reset(p,cfa_time_us);}
+-static void cfa_arm(void){cfa_onset_us=cfa_quiet_us=0;cfa_training_ready=cfa_segment_active=cfa_training_saved=false;cfa_room=(cf_match){.slot=-1};cfa_event=cfa_room;cfa_reset_window(&cfa_event_pipeline);}
++static void cfa_arm(void){
++#if CFA_SOURCE == 1
++if(!cfa_prepare_identity())return;
++#endif
++cfa_onset_us=cfa_quiet_us=0;cfa_training_ready=cfa_segment_active=cfa_training_saved=false;cfa_room=(cf_match){.slot=-1};cfa_event=cfa_room;cfa_reset_window(&cfa_event_pipeline);}
+ static bool cfa_confirm(unsigned slot,const char*name,unsigned kind){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return false;
++    if(cfa_fusion.have[CFA_SOURCE]&&cfa_fusion.live[CFA_SOURCE].identity!=cfa_identity())return false;
++#endif
+     if(!cfa_loaded||cfa_failed||slot>=CF_PROFILES||!cfa_fusion.have[cfa_source()])return false;
+     int shared=cf_profile_slot(&cfa_bank,kind,name);if(shared<0)return false;slot=(unsigned)shared;
+@@ -178,4 +276,7 @@ static bool cfa_confirm(unsigned slot,const char*name,unsigned kind){
+ }
+ static void cfa_event_boundary(bool training,bool collecting,bool ready){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return;
++#endif
+ #if CFA_SOURCE == 0
+     /* The envelope segmenter owns live events. A user-reviewed legacy
+@@ -197,4 +298,8 @@ static void cfa_event_boundary(bool training,bool collecting,bool ready){
+ }
+ static bool cfa_save_event(unsigned slot,const char*name,bool positive){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return false;
++    if(cfa_training_ready&&cfa_training_window.identity!=cfa_identity())return false;
++#endif
+     if(cfa_training_saved)return true;
+     if(!cfa_training_ready)return false;
+@@ -207,4 +312,7 @@ static bool cfa_save_event(unsigned slot,const char*name,bool positive){
+ }
+ static void cfa_observe(void){
++#if CFA_SOURCE == 1
++    if(!cfa_prepare_identity())return;
++#endif
+     unsigned s=cfa_source();
+     if(cfa_pipeline.identity!=cfa_identity())cfa_begin();
+@@ -229,4 +337,7 @@ static void cfa_observe(void){
+ }
+ static void cfa_forget(unsigned slot){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return;
++#endif
+     if(slot>=CF_PROFILES||!cfa_loaded)return;
+     unsigned kind=slot<8?signatures[slot].kind:slot<16?CF_EVENT:CF_NEGATIVE;
+@@ -237,4 +348,7 @@ static void cfa_forget(unsigned slot){
+ }
+ static void cfa_rename_event(unsigned slot,const char*name){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return;
++#endif
+     for(unsigned kind=CF_EVENT;kind<=CF_NEGATIVE;kind++){
+         int at=cf_profile_find(&cfa_bank,kind,event_library.labels[slot].name);
+@@ -243,9 +357,22 @@ static void cfa_rename_event(unsigned slot,const char*name){
+ }
+ static void cfa_discard(void){pause_capture();if(temporal_retained())return;cfa_loaded=cfa_failed=cfa_changed=false;memset(&cfa_bank,0,sizeof(cfa_bank));cfa_load();cfa_room.slot=cfa_event.slot=-1;if(!temporal_retained())CFA_RESUME();}
+-static const char*cfa_name(unsigned kind,const char*fallback){int slot=kind==CF_ROOM?cfa_room.slot:cfa_event.slot;return slot>=0&&slot<(int)CF_PROFILES?cfa_bank.profiles[slot].name:fallback;}
++static const char*cfa_name(unsigned kind,const char*fallback){
++#if CFA_SOURCE == 1
++if(!cfa_live_identity_current())return "RF SETTINGS UNSUPPORTED";
++#endif
++int slot=kind==CF_ROOM?cfa_room.slot:cfa_event.slot;return slot>=0&&slot<(int)CF_PROFILES?cfa_bank.profiles[slot].name:fallback;}
+ static bool cfa_has_events(void){for(unsigned i=0;i<CF_PROFILES;i++)if(cfa_bank.profiles[i].kind==CF_EVENT)return true;return false;}
+ static bool cfa_unsaved(void){return cfa_changed;}
+ static void cfa_retry(void){pause_capture();if(temporal_retained())return;if(cfa_failed){cfa_failed=false;cfa_load();}if(temporal_retained())return;cfa_save();if(!temporal_retained())CFA_RESUME();}
+ static void cfa_apply(void){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity()||!cfa_live_identity_current()){
++#if CFA_SOURCE == 1
++        room_tracker.selected=room_tracker.candidate=-1;event_slot=-1;
++        event_match.running=false;event_match.selected=-1;event_match.complete=false;
++#endif
++        return;
++    }
++#endif
+     if((uint32_t)(app->millis()-cfa_event_at)>4000u)cfa_event.slot=-1;
+     /* A newly trained fingerprint replaces its old spectral-only answer. */
+@@ -269,4 +396,7 @@ static void cfa_apply(void){
+ }
+ static void cfa_segment(uint64_t stamp,bool gap){
++#if CFA_SOURCE == 1
++ if(!cfa_prepare_identity())return;
++#endif
+  if(gap){cfa_onset_us=cfa_quiet_us=0;cfa_event.slot=-1;}
+  if(cfa_event_pipeline.active){if(!cfa_onset_us){cfa_onset_us=stamp;cf_window_reset(&cfa_event_pipeline,stamp);}cfa_quiet_us=stamp;}
+@@ -282,4 +412,7 @@ static void cfa_segment(uint64_t stamp,bool gap){
+ #if CFA_SOURCE == 1
+ static void cfa_envelope(const risc_radio_iq_envelope_v1*v){
++#if CFA_SOURCE == 1
++ if(!cfa_prepare_identity())return;
++#endif
+  cfa_time_us=v->timestamp_us;
+  bool gap=(v->flags&RISC_RADIO_IQ_ENVELOPE_GAP)!=0;
+@@ -289,4 +422,7 @@ static void cfa_envelope(const risc_radio_iq_envelope_v1*v){
+ }
+ static void cfa_iq(const uint32_t*pairs,size_t count,uint32_t rate,uint32_t stamp){
++#if CFA_SOURCE == 1
++    if(!cfa_prepare_identity())return;
++#endif
+     cfa_capture_clock(stamp);
+     cf_iq_snapshot(&cfa_pipeline,pairs,count,rate,cfa_time_us);
+@@ -310,4 +446,7 @@ static void cfa_pcm(const int16_t*pcm,size_t count,uint32_t rate,bool continuous
+  * It is display-only: all detection and training consume raw canonical power. */
+ static const uint32_t*cfa_background(void){
++#if CFA_SOURCE == 1
++    if(!cfa_live_identity_current())return NULL;
++#endif
+     if(!signature_mode)return NULL;
+     int at=-1;const char*name=NULL;
+@@ -337,4 +476,8 @@ static const uint32_t*cfa_background(void){
+ }
+ static void cfa_learn_observe(const cf_feature*f,bool event){
++#if CFA_SOURCE == 1
++    if(!cfa_prepare_identity())return;
++    if(f->identity!=cfa_identity()){notify("RESTORE SAMPLE RF / CANCEL FIRST");return;}
++#endif
+     if(!cfa_learning_kind||cfa_learning_saved||((cfa_learning_kind==CF_EVENT)!=event)||
+        !(f->flags&(CF_TEMPORAL|CF_SPECTRAL))||(f->flags&CF_OVERFLOW))return;
+@@ -346,4 +489,10 @@ static void cfa_learn_observe(const cf_feature*f,bool event){
+ static bool cfa_learn_ready(void){return cfa_learning_samples>=3&&(cfa_learning_kind==CF_EVENT||(uint32_t)(app->millis()-cfa_learning_at)>=30000u);}
+ static bool cfa_learn_save(void){
++#if CFA_SOURCE == 1
++    if(!cfa_require_identity())return false;
++    if(cfa_learning_samples&&cfa_learning.feature[CFA_SOURCE].identity!=cfa_identity()){
++        notify("RESTORE SAMPLE RF / CANCEL FIRST");return false;
++    }
++#endif
+     if(!cfa_learning_kind||(!cfa_learning_saved&&!cfa_learn_ready()))return false;
+     if(!cfa_learning_saved){
+diff --git a/Apps/context_signal_library.inc b/Apps/context_signal_library.inc
+index 637c0c5d7075150c8c8a8fb7750f20ffc9708f25..1311c8ce61eb16b167e74b0c73a8ea8d6104ed00 100644
+--- a/Apps/context_signal_library.inc
++++ b/Apps/context_signal_library.inc
+@@ -128,4 +128,7 @@ static void shared_tap(int x,int y){
+   }
+   if(hit(x,y,12,116,216,38)){
++#if CFA_SOURCE == 1
++   if(!cfa_prepare_identity())return;
++#endif
+    if(!shared_name_valid(shared_name)){notify("ENTER A NAME FIRST");return;}
+    if(cfa_failed||!cfa_loaded){cfa_retry();if(cfa_failed||!cfa_loaded){notify("SHARED MODELS UNREAD / RETRY");return;}}
+diff --git a/Apps/rf_application.inc b/Apps/rf_application.inc
+index 16588ce411f3e5f02e134854b7401f3a2851943f..69d66211442378dbed8b7bc7f889b65d932cd2f7 100644
+--- a/Apps/rf_application.inc
++++ b/Apps/rf_application.inc
+@@ -329,4 +329,9 @@ static void receiver_tap(int,int);
+
+ static void cfa_restore(void);
++static bool cfa_identity_allowed(void);
++static bool cfa_identity_current(void);
++static bool cfa_live_identity_current(void);
++static bool cfa_require_identity(void);
++static bool cfa_prepare_identity(void);
+ static const uint32_t*cfa_background(void);
+ static bool cfa_filter_select(unsigned,const char*);
+@@ -460,4 +465,5 @@ static void configure_dsp(void){
+ static void toggle(void){
+  if(running){stop();frozen=false;return;}
++ if(!cfa_prepare_identity())return;
+  capture_requested=true;
+  if(!acquire_receiver()){capture_requested=false;message=waterfall_status==WATERFALL_AIRPLANE?"AIRPLANE MODE":waterfall_status==WATERFALL_NO_POLICY?"RADIO POLICY UNAVAILABLE":"RF UNAVAILABLE / START RETRY";capture_error=true;notify(message);return;}
+@@ -504,4 +510,5 @@ static void capture_discontinuity(bool lost_input){
+
+ static void capture(void){
++ if(!cfa_prepare_identity()){if(running)stop();return;}
+ #ifdef PORTABLE_RADIO_CONTINUOUS_CAPTURE
+  if(!capture_requested||!running||!owned||uncertain||waterfall_uncertain)return;
+@@ -524,5 +531,5 @@ static void capture(void){
+   if(!result){
+    format=rf_timed_format;format.pair_count=count;
+-   if(prefs.identity.lo_hz!=format.center_hz){prefs.identity.lo_hz=format.center_hz;cfa_begin();}
++   if(prefs.identity.lo_hz!=format.center_hz){rf_capture_identity previous=prefs.identity;prefs.identity.lo_hz=format.center_hz;if(!cfa_prepare_identity()){prefs.identity=previous;stop();return;}}
+    for(unsigned batch=0;batch<16;batch++){uint32_t n=0,dropped=0;result=rf_timed->read_envelope(waterfall_radio->context,rf_envelope,256,&n,&dropped);if(result)break;for(unsigned j=0;j<n;j++)cfa_envelope(&rf_envelope[j]);if(n<256)break;}
+    uint64_t stamp=0;if(!result)result=rf_timed->latest_iq(waterfall_radio->context,burst_pairs,count,&stamp);
+@@ -558,4 +565,9 @@ static void capture(void){
+  if(receiver_extended&&(format.struct_size<sizeof(format)||format.component_bits!=10u||format.component_full_scale!=512u||format.pair_count!=count||format.sample_rate_hz!=prefs.identity.sample_rate_hz||format.bandwidth_hz!=prefs.identity.width_hz||format.sample_format!=RISC_RADIO_IQ_FORMAT_S10_I0_Q10||!(format.flags&RISC_RADIO_IQ_FLAG_COHERENT_BURST))){stop();capture_error=true;message="INCOMPATIBLE CAPTURE FORMAT";dirty=true;return;}
+  rf_capture_identity identity=prefs.identity;if(receiver_extended)identity.lo_hz=format.center_hz;
++ if(!rf_identity_equal(&identity,&prefs.identity)){
++  rf_capture_identity previous=prefs.identity;prefs.identity=identity;
++  bool allowed=cfa_prepare_identity();prefs.identity=previous;
++  if(!allowed){stop();return;}
++ }
+  if(!rf_identity_equal(&identity,&prefs.identity)){/* Quantized nominal LO defines compatibility; live calibration values do not. */prefs.identity=identity;prefs.low_hz=rf_identity_low_hz(&identity);prefs.high_hz=rf_identity_high_hz(&identity);bool empty=true;for(unsigned i=0;i<8;i++)if(event_library.labels[i].present)empty=false;if(empty&&!event_files.exists)event_library.identity=identity;configure_dsp();temporal_start();rf_room_reset(&room_tracker);pending_save|=1;}
+  if(!rf_signature_burst(&signature_audio,&identity,burst_pairs,count)||!rf_dsp_burst(&spectrum,burst_pairs,count)){stop();capture_error=true;message="INVALID COHERENT BURST";dirty=true;return;}
+diff --git a/Apps/rf_controls.inc b/Apps/rf_controls.inc
+index a50df07c42958ffcc74710ebf7aada88b1d161c7..5c7af2987b6c5d5f1151d1bb26c09cc46896ed28 100644
+--- a/Apps/rf_controls.inc
++++ b/Apps/rf_controls.inc
+@@ -57,5 +57,5 @@ static bool receiver_change(unsigned field,int direction){
+  if(field==16){notify(receiver_extended?"NOMINAL MHz / RAW CODES / dBFS":"LEGACY @1: DEFAULTS / 256 ONLY");return false;}
+  if(load_errors&1u){notify("RETRY PREFERENCE STORAGE");return false;}
+- if(signature_goal||signature_pending||temporal_exit_blocked()){notify("SAVE OR CANCEL CAPTURE FIRST");return false;}
++ if(signature_goal||signature_pending||temporal_exit_blocked()||cfa_unsaved()||cfa_learning_kind){notify("SAVE OR CANCEL CAPTURE FIRST");return false;}
+  if(!receiver_extended&&field!=14){notify("LEGACY @1 / DEFAULTS ONLY");return false;}
+  if(field<14&&!(receiver_caps.controls&receiver_control(field))){notify("RECEIVER CONTROL UNAVAILABLE");return false;}
+diff --git a/Apps/rf_signature_app.inc b/Apps/rf_signature_app.inc
+index 2521bdf89ac5df97bb3f0588457b53c0d3d05051..6d1e4795d049face2ae759fa5813b43df3e3f403 100644
+--- a/Apps/rf_signature_app.inc
++++ b/Apps/rf_signature_app.inc
+@@ -20,4 +20,5 @@ static void signature_key(unsigned slot,char out[16]){snprintf(out,16,"rf_s%u",s
+ static void signature_save(void){
+  if(!signature_pending){cfa_save();return;}
++ if(!cfa_require_identity())return;
+  if(!acquire_storage()){notify("SAMPLES UNSAVED / RETRY");return;}
+  uint8_t bytes[RF_SIGNATURE_RECORD_SIZE];
+@@ -43,6 +44,7 @@ static void signature_restore(void){
+  signature_mode=signature_scroll=signature_goal=event_confidence=0;signature_slot=signature_capture_slot=manual_room=event_slot=-1;signature_keyboard=signature_delete_confirm=false;signature_status[0]=0;if(storage)signature_load();
+ }
+-static int signature_filter(void){int selected=signature_mode==2?manual_room:signature_mode==1?room_tracker.selected:-1;return selected>=0&&selected<(int)RF_SIGNATURE_SLOTS&&signatures[selected].kind==RF_SIGNATURE_ROOM&&rf_identity_equal(&signatures[selected].identity,&prefs.identity)?selected:-1;}
++static int signature_filter(void){if(!cfa_live_identity_current())return -1;int selected=signature_mode==2?manual_room:signature_mode==1?room_tracker.selected:-1;return selected>=0&&selected<(int)RF_SIGNATURE_SLOTS&&signatures[selected].kind==RF_SIGNATURE_ROOM&&rf_identity_equal(&signatures[selected].identity,&prefs.identity)?selected:-1;}
+ static void signature_commit_capture(void){
++ if(!cfa_require_identity())return;
+  int slot=signature_capture_slot;if(slot<0||!signature_capture.frames)return;
+  if(!cfa_confirm((unsigned)slot,signature_capture.name,signature_capture.kind)){signature_goal=0;signature_capture_slot=-1;notify("NO RELIABLE FEATURES / RETRY");return;}
+@@ -62,4 +64,5 @@ static void signature_prepare_filter(int selected){
+ }
+ static void signature_observe(void){
++ if(!cfa_prepare_identity())return;
+  if(signature_seen==signature_audio.transforms)return;
+  signature_seen=signature_audio.transforms;
+@@ -94,4 +97,5 @@ static void signature_open(int slot,unsigned kind){
+ }
+ static void signature_capture_begin(void){
++ if(!cfa_prepare_identity())return;
+  if(temporal_exit_blocked()){notify("SAVE OR CANCEL EVENT FIRST");return;}
+  if(signature_goal){notify("ROOM CAPTURE IN PROGRESS");set_page(PAGE_SIGNATURES);return;}
+@@ -117,4 +121,5 @@ static void signature_capture_begin(void){
+ static void signature_delete(void){
+  if(signature_slot<0)return;
++ if(!(signature_pending&(1u<<(unsigned)signature_slot))&&!cfa_require_identity())return;
+  if(!signature_delete_confirm){signature_delete_confirm=true;toast_message=NULL;dirty=true;return;}
+  unsigned slot=(unsigned)signature_slot;int previous_filter=signature_filter();
+diff --git a/Apps/rf_temporal_app.inc b/Apps/rf_temporal_app.inc
+index 4ef15933ba6046daaf4a76a2852680837a6e3222..70f4e7ccefeb427c70049e3234a74dd79aa0d4d6 100644
+--- a/Apps/rf_temporal_app.inc
++++ b/Apps/rf_temporal_app.inc
+@@ -109,4 +109,5 @@ static void temporal_reset_context(void){
+ static void temporal_start(void){rf_background_reset(&ambient);temporal_reset_context();}
+ static void event_retry(void){
++ if(!cfa_require_identity())return;
+  pause_capture();if(temporal_retained())return;
+  if(event_files.pending>=0){int32_t result=rt_files_save(&event_files);event_message=event_error(result);if(!temporal_retained())event_neural_refresh();if(!temporal_retained())portable_rf_capture_resume();if(!temporal_retained())notify(result?event_message:running?"SAVED / LIVE":"SAVED / RF OFF");}
+@@ -126,8 +127,10 @@ static void event_discard(void){
+ }
+ static bool event_begin_edit(unsigned slot){
++ if(!cfa_require_identity())return false;
+  if(slot>=8||event_files.pending>=0||event_armed||event_training.ready||signature_goal){notify("SAVE OR DISCARD CURRENT EDIT");return false;}
+  pause_capture();int32_t result=rt_files_begin(&event_files,&event_library,slot/4);if(result){if(!temporal_retained())portable_rf_capture_resume();notify(event_error(result));return false;}memset(&event_neural,0,sizeof(event_neural));event_neural_checkpoint=event_neural_used=false;event_match.running=false;event_match.selected=-1;return true;
+ }
+ static void event_finish_edit(void){
++ if(!cfa_require_identity())return;
+  if(!rt_files_freeze(&event_files,&event_library)){event_neural_refresh();if(!temporal_retained()){portable_rf_capture_resume();notify("INVALID EVENT EDIT");}return;}int32_t result=rt_files_save(&event_files);event_message=event_error(result);if(!temporal_retained())event_neural_refresh();if(!temporal_retained())portable_rf_capture_resume();if(!temporal_retained()){notify(result?event_message:running?"SAVED / LIVE":"SAVED / RF OFF");if(event_files.pending>=0)set_page(PAGE_EVENTS);}dirty=true;
+ }
+@@ -147,4 +150,5 @@ static void event_save_name(void){
+ }
+ static void event_arm(unsigned kind){
++ if(!cfa_prepare_identity())return;
+  if(event_edit_slot<0||kind<RT_POSITIVE||kind>RT_NEGATIVE)return;
+  if(!rf_identity_equal(&event_library.identity,&prefs.identity)){notify("RECEIVER MISMATCH / RESTORE RF");return;}
+@@ -162,4 +166,5 @@ static void event_arm(unsigned kind){
+ static void event_cancel_capture(void){event_armed=false;rt_segment_reset(&event_training);event_message="CAPTURE CANCELLED";set_page(PAGE_EVENT_LABEL);}
+ static void event_save_capture(void){
++ if(!cfa_require_identity())return;
+  if(!event_training.ready||event_edit_slot<0)return;
+  cfa_event_boundary(true,event_training.collecting,event_training.ready);
+@@ -182,4 +187,5 @@ static void event_delete_saved(unsigned index){
+ }
+ static void temporal_observe(void){
++ if(!cfa_prepare_identity())return;
+  ambient.freeze_upward=event_armed||event_training.ready||event_match.running||event_known_hold;
+  rf_background_observe(&ambient,signature_audio.power);
+@@ -203,4 +209,5 @@ static void temporal_observe(void){
+ }
+ static void temporal_tick(void){
++ if(!cfa_prepare_identity())return;
+  if(event_match.running){rt_match_tick(&event_match,&event_library,64);if(event_match.complete){event_neural_used=rn_apply(&event_neural,&event_match);event_result_at=app->millis();event_known_hold=event_match.reason==RT_RESULT_MATCH;dirty=true;}}
+  if(event_match.complete&&(uint32_t)(app->millis()-event_result_at)>4000u){event_match.complete=false;dirty=true;}

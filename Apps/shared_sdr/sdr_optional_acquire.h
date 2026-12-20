@@ -1,5 +1,5 @@
 #pragma once
-/* The shared foreground has three explicit unavailable-service paths.
+/* The shared foreground has explicit unavailable-service paths.
  * Manifest optionality alone does not establish cleanup or caller semantics.
  * Keep exact request identity central; never generalize a boolean refusal. */
 #include "RiscRuntimeV1.h"
@@ -9,6 +9,9 @@ static const sdr_optional_request sdr_optional_requests[]={
  {"display.output",1,0},
  {"ui.canvas-input",1,0},
  {"alarm.service.facade",2,0},
+ {"board.battery",1,0},
+ {"net.wifi",1,15},
+ {"bluetooth.hci",1,16},
 };
 static bool sdr_optional_acquire_request(const char *name,uint32_t version,uint64_t instance) {
  if(!name)return false;

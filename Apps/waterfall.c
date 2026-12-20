@@ -122,7 +122,11 @@ static bool waterfall_open_radio(void) {
 }
 
 
+#ifdef PORTABLE_RF_LABELED_CAPTURE
+#include "rf_identity/rf_application.inc"
+#else
 #include "rf_application.inc"
+#endif
 
 #ifdef PORTABLE_RADIO_CONTINUOUS_CAPTURE
 bool portable_radio_capture_active(void) { return portable_rf_capture_active(); }

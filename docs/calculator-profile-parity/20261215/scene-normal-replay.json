@@ -1,0 +1,26 @@
+{
+  "binaries_sha256": {
+    "calculator-core-test": "9f4579129be505e55fc1d4e8ce56c2802c93d2ad50b17f630c94382a5881dcef",
+    "calculator-test": "f832d1e8787d19a507d3a96a0b068c4350ee90bcffe495131e17912b909ef4a7"
+  },
+  "cases": 27,
+  "command": [
+    "python3",
+    "/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/scripts/test_calculator_scene.py",
+    "--include",
+    "/workspace/scratch/f4a7efb34e48/evidence/baseline-runtime-normal/sdk/include",
+    "--output",
+    "/workspace/scratch/f4a7efb34e48/RiscRTE-Utilities/docs/calculator-profile-parity/20261215/.scene-normal-35rfgpxf"
+  ],
+  "returncode": 0,
+  "sanitize": false,
+  "scope": "shared controller with semantic provider doubles; complete arithmetic oracle also executed",
+  "source_sha256": {
+    "Apps/calculator_core.h": "4305637776ed430867b35f88c21f63a330fcc7a641c3efb878a348af12430e7b",
+    "Apps/calculator_scene.c": "fbec11f984eca5e339d2e3d0766ae249d191c07da00d022735c0dd5b15cec963",
+    "scripts/test_calculator_scene.py": "56ea882436db948dbc19a2a8dcb570e1be37739a39343fc497da56c6ae5e12cb",
+    "test/shared_calculator/app_test.c": "59fe74fa96e9dd10b89821d4d555b0a15695db64b8b37acda1bbcf5c0322ad57",
+    "tests/calculator_core_failures.c": "147a81e3428071027a8f88e7e7b7a2a4a646f2b443f5d9ef4f6c6b0024f45211"
+  },
+  "status": "passed"
+}

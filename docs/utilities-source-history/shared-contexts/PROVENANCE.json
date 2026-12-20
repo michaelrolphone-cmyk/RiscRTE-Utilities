@@ -1,0 +1,134 @@
+{
+  "pull_request": 120,
+  "original_head": "aa8b601a91367d65c06028d8dddfa79048191268",
+  "reported_base": "6b2047500905f8f45087cb49989103a926fc5c63",
+  "scope": "Exact historical Contexts 0.5.0 source and producer qualification. No active source, catalog selection, grants, existing data, or release changes.",
+  "files": [
+    {
+      "original": ".github/workflows/contexts-shared-elf.yml",
+      "sha": "0249aae1dbdb34fd18a9beef3d47d0ce279ee8cf",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/.github/workflows/contexts-shared-elf.yml"
+    },
+    {
+      "original": "Apps/contexts-shared.json",
+      "sha": "20af02052d70489a367d41a47e16669531bcb71c",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/Apps/contexts-shared.json"
+    },
+    {
+      "original": "Apps/contexts.c",
+      "sha": "93d4a85a8bbf93afcd0a0d618e6dbaba378f7a41",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/Apps/contexts.c"
+    },
+    {
+      "original": "Apps/contexts_controller.inc",
+      "sha": "07f8a5b7322fe3c3053787f793515b63243f9fee",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/Apps/contexts_controller.inc"
+    },
+    {
+      "original": "Apps/contexts_scene_view.inc",
+      "sha": "e11a39ee3b8877f23163d3d9510311fccb52863d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/Apps/contexts_scene_view.inc"
+    },
+    {
+      "original": "Apps/contexts_shared.inc",
+      "sha": "fe655c20c1ccd1ef7fdc1ad187ea0ba0875c1fa5",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/Apps/contexts_shared.inc"
+    },
+    {
+      "original": "docs/CONTEXTS_SHARED_ELF.md",
+      "sha": "0a81b8cd30ddd2f2b85b911afdf1aa90e39e68d3",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/docs/CONTEXTS_SHARED_ELF.md"
+    },
+    {
+      "original": "docs/contexts-shared-alarm.md",
+      "sha": "49ab6624dc456d37f0910417543d0d8dd69195ae",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/docs/contexts-shared-alarm.md"
+    },
+    {
+      "original": "docs/contexts-shared-storage.md",
+      "sha": "2d31853b3315ffded1711f727341c1112dfe6a7e",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/docs/contexts-shared-storage.md"
+    },
+    {
+      "original": "lib/Alarm/include/AlarmServiceFacadeV2.h",
+      "sha": "c022b6494b26b14fb6fa8750b39f7ab188823da7",
+      "mode": "100644",
+      "retained": "lib/Alarm/include/AlarmServiceFacadeV2.h"
+    },
+    {
+      "original": "scripts/build_contexts_scene.py",
+      "sha": "b8e86d4af1a1e256f868dfa36fadbb69e36a322f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/build_contexts_scene.py"
+    },
+    {
+      "original": "scripts/build_contexts_shared.py",
+      "sha": "06a8becda87218dda3356b1071c007bdb1ac0fcb",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/build_contexts_shared.py"
+    },
+    {
+      "original": "scripts/publish_contexts_shared.py",
+      "sha": "c5969cd3ef592871cf7a6ee997945efc7cf9b6e1",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/publish_contexts_shared.py"
+    },
+    {
+      "original": "scripts/test_contexts_shared_atomic.py",
+      "sha": "fceb47a2b98add6b80d9d3a364e731259a4c88cc",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/test_contexts_shared_atomic.py"
+    },
+    {
+      "original": "scripts/test_contexts_shared_elf.py",
+      "sha": "7f6a566b421693b5cfa4ac5b51a8248810c24dd7",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/test_contexts_shared_elf.py"
+    },
+    {
+      "original": "scripts/test_contexts_shared_input.py",
+      "sha": "f2eba928f04332ca07ccc9608c70a4c82d1d07b4",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/test_contexts_shared_input.py"
+    },
+    {
+      "original": "scripts/test_contexts_shared_manifest.py",
+      "sha": "db1634f0a3c2f0c6edcc5f2db7a26f3d272b0dce",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/scripts/test_contexts_shared_manifest.py"
+    },
+    {
+      "original": "test/contexts/app_test.c",
+      "sha": "990d4f96cafd2782cddb13a183f9d68e239856ec",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/test/contexts/app_test.c"
+    },
+    {
+      "original": "test/contexts/atomic_test.c",
+      "sha": "5b5102c8ae9c129b47518ce1b2fb313e6199992f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-contexts/source/test/contexts/atomic_test.c"
+    }
+  ],
+  "original_artifact": {
+    "id": 13159160847,
+    "run": 41478474663,
+    "sha": "aa8b601a91367d65c06028d8dddfa79048191268",
+    "name": "contexts-shared-aa8b601a91367d65c06028d8dddfa79048191268",
+    "bytes": 835459,
+    "digest": "sha256:bbda37464e05f86b4ce8ad3801d4e57dea64b741df3e07b187e0ebc87ee54398",
+    "expires_at": "2026-12-02T16:11:50Z",
+    "workflow": ".github/workflows/contexts-shared-elf.yml",
+    "repo_id": 1389581299
+  },
+  "cumulative_home_reference": "https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps/actions/runs/41492718700"
+}

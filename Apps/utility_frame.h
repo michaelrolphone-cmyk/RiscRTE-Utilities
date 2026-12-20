@@ -22,6 +22,7 @@ static inline bool utility_frame_begin(const t5_app_api_v1 *api) {
 /* Ownership drains belong to the shared adapter's exit/sleep/modal boundary.
  * Do not call a drain in a render retry or delay input waiting for this flag. */
 
+#ifndef BLE_SCANNER_DEPLOYED_X4
 /* Match the Nova renderer using capability-reported physical dimensions.
  * A width-scaled native-height build uses the same scale on both axes. */
 static inline bool utility_color_dimensions(const t5_app_api_v1 *api) {
@@ -48,3 +49,4 @@ static inline void utility_color_input(const t5_app_api_v1 *api,t5_app_input_t *
     if(x<0||y<0||x>=240||in->touch_x>=api->screen_width()||in->touch_y>=api->screen_height()){in->tapped=false;return;}
     in->touch_x=(uint16_t)x;in->touch_y=(uint16_t)y;
 }
+#endif

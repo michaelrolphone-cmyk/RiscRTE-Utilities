@@ -1,0 +1,749 @@
+﻿2026-11-29T04:34:52.2781077Z Current runner version: '2.338.2'
+2026-11-29T04:34:52.2826099Z ##[group]Runner Image Provisioner
+2026-11-29T04:34:52.2826804Z Hosted Compute Agent
+2026-11-29T04:34:52.2827255Z Version: 20261111.635
+2026-11-29T04:34:52.2827838Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T04:34:52.2828399Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T04:34:52.2829004Z Worker ID: {c7c82eb1-d82c-4828-b165-d7e8b49fc569}
+2026-11-29T04:34:52.2829558Z Region: us-east-1
+2026-11-29T04:34:52.2829973Z Cloud: AWS
+2026-11-29T04:34:52.2830399Z ##[endgroup]
+2026-11-29T04:34:52.2831372Z ##[group]Operating System
+2026-11-29T04:34:52.2832164Z Ubuntu
+2026-11-29T04:34:52.2832566Z 24.04.5
+2026-11-29T04:34:52.2832955Z LTS
+2026-11-29T04:34:52.2833388Z ##[endgroup]
+2026-11-29T04:34:52.2833814Z ##[group]Runner Image
+2026-11-29T04:34:52.2834279Z Image: ubuntu-24.04
+2026-11-29T04:34:52.2834696Z Version: 20261122.23.1
+2026-11-29T04:34:52.2835712Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-29T04:34:52.2836876Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T04:34:52.2837612Z ##[endgroup]
+2026-11-29T04:34:52.2838443Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T04:34:52.2840269Z Contents: read
+2026-11-29T04:34:52.2840702Z Metadata: read
+2026-11-29T04:34:52.2841182Z ##[endgroup]
+2026-11-29T04:34:52.2843251Z Secret source: Actions
+2026-11-29T04:34:52.2844013Z Cache mode: write
+2026-11-29T04:34:52.2844557Z Prepare workflow directory
+2026-11-29T04:34:52.3098958Z Prepare all required actions
+2026-11-29T04:34:52.3140680Z Getting action download info
+2026-11-29T04:34:52.4562872Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T04:34:53.7986527Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-29T04:34:53.9315653Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T04:34:54.2512183Z Complete job name: safety
+2026-11-29T04:34:54.3348863Z ##[group]Run actions/checkout@v4
+2026-11-29T04:34:54.3349933Z with:
+2026-11-29T04:34:54.3350975Z   persist-credentials: false
+2026-11-29T04:34:54.3352052Z   repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:34:54.3357689Z   token: ***
+2026-11-29T04:34:54.3358431Z   ssh-strict: true
+2026-11-29T04:34:54.3359138Z   ssh-user: git
+2026-11-29T04:34:54.3359836Z   clean: true
+2026-11-29T04:34:54.3360596Z   sparse-checkout-cone-mode: true
+2026-11-29T04:34:54.3361602Z   fetch-depth: 1
+2026-11-29T04:34:54.3362382Z   fetch-tags: false
+2026-11-29T04:34:54.3363220Z   show-progress: true
+2026-11-29T04:34:54.3364028Z   lfs: false
+2026-11-29T04:34:54.3364721Z   submodules: false
+2026-11-29T04:34:54.3365451Z   set-safe-directory: true
+2026-11-29T04:34:54.3366285Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:34:54.3367332Z ##[endgroup]
+2026-11-29T04:34:57.6711432Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:34:57.6713092Z ##[group]Getting Git version info
+2026-11-29T04:34:57.6713717Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities'
+2026-11-29T04:34:57.6714567Z [command]/usr/bin/git version
+2026-11-29T04:34:58.0268442Z git version 2.56.1
+2026-11-29T04:34:58.0280845Z ##[endgroup]
+2026-11-29T04:34:58.0294412Z Temporarily overriding HOME='/home/runner/work/_temp/72b976b3-bb51-4f54-ba84-0677ecf76bc8' before making global git config changes
+2026-11-29T04:34:58.0295385Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:34:58.0299076Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-11-29T04:34:58.0618151Z Deleting the contents of '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities'
+2026-11-29T04:34:58.0621431Z ##[group]Initializing the repository
+2026-11-29T04:34:58.0625661Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-11-29T04:34:58.1102055Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:34:58.1102674Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:34:58.1103270Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:34:58.1103657Z hint: call:
+2026-11-29T04:34:58.1103854Z hint:
+2026-11-29T04:34:58.1104190Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:34:58.1104489Z hint:
+2026-11-29T04:34:58.1104774Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:34:58.1105196Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:34:58.1105545Z hint:
+2026-11-29T04:34:58.1105857Z hint: 	git branch -m <name>
+2026-11-29T04:34:58.1106105Z hint:
+2026-11-29T04:34:58.1106408Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:34:58.1109423Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.git/
+2026-11-29T04:34:58.1119688Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:34:58.1159217Z ##[endgroup]
+2026-11-29T04:34:58.1159858Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:34:58.1162936Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:34:58.1186714Z ##[endgroup]
+2026-11-29T04:34:58.1187125Z ##[group]Setting up auth
+2026-11-29T04:34:58.1192906Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:34:58.1220500Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:34:58.5867655Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:34:58.5896237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:34:58.6048856Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:34:58.6092125Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:34:58.6228220Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:34:58.6255915Z ##[endgroup]
+2026-11-29T04:34:58.6256612Z ##[group]Fetching the repository
+2026-11-29T04:34:58.6267819Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0fa5ea44b7f276d7e78da82914d08fc66c970278:refs/remotes/pull/126/merge
+2026-11-29T04:34:59.2658182Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:34:59.2658764Z  * [new ref]         0fa5ea44b7f276d7e78da82914d08fc66c970278 -> pull/126/merge
+2026-11-29T04:34:59.2662406Z ##[endgroup]
+2026-11-29T04:34:59.2663189Z ##[group]Determining the checkout info
+2026-11-29T04:34:59.2671104Z ##[endgroup]
+2026-11-29T04:34:59.2671745Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:34:59.2735138Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:34:59.2757925Z ##[group]Checking out the ref
+2026-11-29T04:34:59.2760552Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/126/merge
+2026-11-29T04:34:59.3499949Z Note: switching to 'refs/remotes/pull/126/merge'.
+2026-11-29T04:34:59.3500245Z 
+2026-11-29T04:34:59.3500465Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:34:59.3501251Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:34:59.3501672Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:34:59.3501881Z 
+2026-11-29T04:34:59.3502112Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:34:59.3502755Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:34:59.3502980Z 
+2026-11-29T04:34:59.3503089Z   git switch -c <new-branch-name>
+2026-11-29T04:34:59.3503286Z 
+2026-11-29T04:34:59.3503415Z Or undo this operation with:
+2026-11-29T04:34:59.3503666Z 
+2026-11-29T04:34:59.3503793Z   git switch -
+2026-11-29T04:34:59.3503905Z 
+2026-11-29T04:34:59.3504124Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:34:59.3504343Z 
+2026-11-29T04:34:59.3504669Z HEAD is now at 0fa5ea4 Merge 36d13e81f48ca23aabd6f463b4a211aa4547203a into 6b2047500905f8f45087cb49989103a926fc5c63
+2026-11-29T04:34:59.3515216Z ##[endgroup]
+2026-11-29T04:34:59.3556986Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:34:59.3579052Z 0fa5ea44b7f276d7e78da82914d08fc66c970278
+2026-11-29T04:34:59.3586084Z ##[group]Removing auth
+2026-11-29T04:34:59.3589253Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:34:59.3612769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:34:59.3767222Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:34:59.3788120Z http.https://github.com/.extraheader
+2026-11-29T04:34:59.3793043Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T04:34:59.3816906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:34:59.3963809Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:34:59.3986678Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:34:59.4130547Z ##[endgroup]
+2026-11-29T04:34:59.4333930Z ##[group]Run actions/checkout@v4
+2026-11-29T04:34:59.4334180Z with:
+2026-11-29T04:34:59.4334474Z   repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-11-29T04:34:59.4334811Z   ref: fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0
+2026-11-29T04:34:59.4335093Z   path: .dependencies/system
+2026-11-29T04:34:59.4335354Z   persist-credentials: false
+2026-11-29T04:34:59.4337227Z   token: ***
+2026-11-29T04:34:59.4337483Z   ssh-strict: true
+2026-11-29T04:34:59.4337717Z   ssh-user: git
+2026-11-29T04:34:59.4337934Z   clean: true
+2026-11-29T04:34:59.4338165Z   sparse-checkout-cone-mode: true
+2026-11-29T04:34:59.4338435Z   fetch-depth: 1
+2026-11-29T04:34:59.4338679Z   fetch-tags: false
+2026-11-29T04:34:59.4338895Z   show-progress: true
+2026-11-29T04:34:59.4339110Z   lfs: false
+2026-11-29T04:34:59.4339326Z   submodules: false
+2026-11-29T04:34:59.4339547Z   set-safe-directory: true
+2026-11-29T04:34:59.4339818Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:34:59.4340087Z ##[endgroup]
+2026-11-29T04:34:59.4997744Z Syncing repository: michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-11-29T04:34:59.4998723Z ##[group]Getting Git version info
+2026-11-29T04:34:59.4999333Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/system'
+2026-11-29T04:34:59.5000239Z [command]/usr/bin/git version
+2026-11-29T04:34:59.5041638Z git version 2.56.1
+2026-11-29T04:34:59.5058966Z ##[endgroup]
+2026-11-29T04:34:59.5070213Z Temporarily overriding HOME='/home/runner/work/_temp/ac390aca-37a3-4b9d-8d13-60870e8e6a09' before making global git config changes
+2026-11-29T04:34:59.5071090Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:34:59.5074912Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/system
+2026-11-29T04:34:59.5100951Z ##[group]Initializing the repository
+2026-11-29T04:34:59.5105005Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/system
+2026-11-29T04:34:59.5130612Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:34:59.5131596Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:34:59.5132272Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:34:59.5132714Z hint: call:
+2026-11-29T04:34:59.5132977Z hint:
+2026-11-29T04:34:59.5133312Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:34:59.5133667Z hint:
+2026-11-29T04:34:59.5134083Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:34:59.5134654Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:34:59.5135075Z hint:
+2026-11-29T04:34:59.5135383Z hint: 	git branch -m <name>
+2026-11-29T04:34:59.5135621Z hint:
+2026-11-29T04:34:59.5135976Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:34:59.5136528Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/system/.git/
+2026-11-29T04:34:59.5142217Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-11-29T04:34:59.5167289Z ##[endgroup]
+2026-11-29T04:34:59.5167868Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:34:59.5170622Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:34:59.5191390Z ##[endgroup]
+2026-11-29T04:34:59.5191905Z ##[group]Setting up auth
+2026-11-29T04:34:59.5196660Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:34:59.5218330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:34:59.5400084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:34:59.5421898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:34:59.5584872Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:34:59.5612845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:34:59.5774033Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:34:59.5804830Z ##[endgroup]
+2026-11-29T04:34:59.5805367Z ##[group]Fetching the repository
+2026-11-29T04:34:59.5811299Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0
+2026-11-29T04:35:00.0482839Z From https://github.com/michaelrolphone-cmyk/RiscRTE-System-Apps
+2026-11-29T04:35:00.0483398Z  * branch            fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0 -> FETCH_HEAD
+2026-11-29T04:35:00.0488501Z ##[endgroup]
+2026-11-29T04:35:00.0488904Z ##[group]Determining the checkout info
+2026-11-29T04:35:00.0491122Z ##[endgroup]
+2026-11-29T04:35:00.0497454Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:35:00.0539694Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:35:00.0564100Z ##[group]Checking out the ref
+2026-11-29T04:35:00.0568055Z [command]/usr/bin/git checkout --progress --force fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0
+2026-11-29T04:35:00.1426418Z Note: switching to 'fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0'.
+2026-11-29T04:35:00.1427130Z 
+2026-11-29T04:35:00.1436651Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:35:00.1437438Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:35:00.1438496Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:35:00.1438872Z 
+2026-11-29T04:35:00.1439103Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:35:00.1439643Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:35:00.1440007Z 
+2026-11-29T04:35:00.1440183Z   git switch -c <new-branch-name>
+2026-11-29T04:35:00.1440397Z 
+2026-11-29T04:35:00.1440566Z Or undo this operation with:
+2026-11-29T04:35:00.1440993Z 
+2026-11-29T04:35:00.1441211Z   git switch -
+2026-11-29T04:35:00.1441372Z 
+2026-11-29T04:35:00.1441660Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:35:00.1442046Z 
+2026-11-29T04:35:00.1442396Z HEAD is now at fd4b1e5 Add opt-in lifecycle checkpoints for shared Timecard editors
+2026-11-29T04:35:00.1443756Z ##[endgroup]
+2026-11-29T04:35:00.1466824Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:35:00.1485629Z fd4b1e52fe2a49c3c4c22f9ccd4c98a91f88afa0
+2026-11-29T04:35:00.1492019Z ##[group]Removing auth
+2026-11-29T04:35:00.1495106Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:00.1518865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:00.1671759Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:00.1688503Z http.https://github.com/.extraheader
+2026-11-29T04:35:00.1693244Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T04:35:00.1715271Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:00.1862307Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:00.1884102Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:00.2028940Z ##[endgroup]
+2026-11-29T04:35:00.2172105Z ##[group]Run actions/checkout@v4
+2026-11-29T04:35:00.2172380Z with:
+2026-11-29T04:35:00.2172642Z   repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.2172999Z   ref: 82d17d0d902d427938af95aae0e976c8f78041ed
+2026-11-29T04:35:00.2173289Z   path: .dependencies/baseline
+2026-11-29T04:35:00.2173540Z   persist-credentials: false
+2026-11-29T04:35:00.2175370Z   token: ***
+2026-11-29T04:35:00.2175603Z   ssh-strict: true
+2026-11-29T04:35:00.2175846Z   ssh-user: git
+2026-11-29T04:35:00.2176055Z   clean: true
+2026-11-29T04:35:00.2176272Z   sparse-checkout-cone-mode: true
+2026-11-29T04:35:00.2176549Z   fetch-depth: 1
+2026-11-29T04:35:00.2176800Z   fetch-tags: false
+2026-11-29T04:35:00.2177035Z   show-progress: true
+2026-11-29T04:35:00.2177274Z   lfs: false
+2026-11-29T04:35:00.2177469Z   submodules: false
+2026-11-29T04:35:00.2177717Z   set-safe-directory: true
+2026-11-29T04:35:00.2177984Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:35:00.2178229Z ##[endgroup]
+2026-11-29T04:35:00.2838683Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.2839308Z ##[group]Getting Git version info
+2026-11-29T04:35:00.2839968Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/baseline'
+2026-11-29T04:35:00.2855874Z [command]/usr/bin/git version
+2026-11-29T04:35:00.2886386Z git version 2.56.1
+2026-11-29T04:35:00.2899765Z ##[endgroup]
+2026-11-29T04:35:00.2908286Z Temporarily overriding HOME='/home/runner/work/_temp/663260d4-5ee5-403c-984f-bc9d862589b8' before making global git config changes
+2026-11-29T04:35:00.2909148Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:35:00.2914505Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/baseline
+2026-11-29T04:35:00.2938459Z ##[group]Initializing the repository
+2026-11-29T04:35:00.2942494Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/baseline
+2026-11-29T04:35:00.2968614Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:35:00.2969646Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:35:00.2970444Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:35:00.2971279Z hint: call:
+2026-11-29T04:35:00.2971705Z hint:
+2026-11-29T04:35:00.2972734Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:35:00.2973917Z hint:
+2026-11-29T04:35:00.2974382Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:35:00.2975131Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:35:00.2975881Z hint:
+2026-11-29T04:35:00.2976685Z hint: 	git branch -m <name>
+2026-11-29T04:35:00.2977042Z hint:
+2026-11-29T04:35:00.2977500Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:35:00.2978312Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/baseline/.git/
+2026-11-29T04:35:00.2979539Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.2998817Z ##[endgroup]
+2026-11-29T04:35:00.2999476Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:35:00.3002241Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:35:00.3022443Z ##[endgroup]
+2026-11-29T04:35:00.3023070Z ##[group]Setting up auth
+2026-11-29T04:35:00.3027447Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:00.3049958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:00.3211223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:00.3232750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:00.3405541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:00.3432069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:00.3589100Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:35:00.3620112Z ##[endgroup]
+2026-11-29T04:35:00.3620597Z ##[group]Fetching the repository
+2026-11-29T04:35:00.3629921Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 82d17d0d902d427938af95aae0e976c8f78041ed
+2026-11-29T04:35:00.6479052Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.6479898Z  * branch            82d17d0d902d427938af95aae0e976c8f78041ed -> FETCH_HEAD
+2026-11-29T04:35:00.6483870Z ##[endgroup]
+2026-11-29T04:35:00.6484521Z ##[group]Determining the checkout info
+2026-11-29T04:35:00.6485710Z ##[endgroup]
+2026-11-29T04:35:00.6489973Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:35:00.6551944Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:35:00.6573981Z ##[group]Checking out the ref
+2026-11-29T04:35:00.6576820Z [command]/usr/bin/git checkout --progress --force 82d17d0d902d427938af95aae0e976c8f78041ed
+2026-11-29T04:35:00.6952835Z Note: switching to '82d17d0d902d427938af95aae0e976c8f78041ed'.
+2026-11-29T04:35:00.6953541Z 
+2026-11-29T04:35:00.6953948Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:35:00.6954819Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:35:00.6955537Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:35:00.6955861Z 
+2026-11-29T04:35:00.6956104Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:35:00.6956603Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:35:00.6956869Z 
+2026-11-29T04:35:00.6957012Z   git switch -c <new-branch-name>
+2026-11-29T04:35:00.6957202Z 
+2026-11-29T04:35:00.6957358Z Or undo this operation with:
+2026-11-29T04:35:00.6958990Z 
+2026-11-29T04:35:00.6959088Z   git switch -
+2026-11-29T04:35:00.6959225Z 
+2026-11-29T04:35:00.6959397Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:35:00.6959644Z 
+2026-11-29T04:35:00.6959819Z HEAD is now at 82d17d0 Migrate selected Watch Spectrum name editors to shared text input
+2026-11-29T04:35:00.6960923Z ##[endgroup]
+2026-11-29T04:35:00.6990449Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:35:00.7009659Z 82d17d0d902d427938af95aae0e976c8f78041ed
+2026-11-29T04:35:00.7017213Z ##[group]Removing auth
+2026-11-29T04:35:00.7019941Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:00.7043389Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:00.7196600Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:00.7214366Z http.https://github.com/.extraheader
+2026-11-29T04:35:00.7219871Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T04:35:00.7244975Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:00.7394868Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:00.7416598Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:00.7562313Z ##[endgroup]
+2026-11-29T04:35:00.7684945Z ##[group]Run actions/checkout@v4
+2026-11-29T04:35:00.7685240Z with:
+2026-11-29T04:35:00.7685516Z   repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.7686143Z   ref: 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+2026-11-29T04:35:00.7686496Z   path: .dependencies/pre-native
+2026-11-29T04:35:00.7686769Z   persist-credentials: false
+2026-11-29T04:35:00.7688570Z   token: ***
+2026-11-29T04:35:00.7688809Z   ssh-strict: true
+2026-11-29T04:35:00.7689031Z   ssh-user: git
+2026-11-29T04:35:00.7689265Z   clean: true
+2026-11-29T04:35:00.7689491Z   sparse-checkout-cone-mode: true
+2026-11-29T04:35:00.7689761Z   fetch-depth: 1
+2026-11-29T04:35:00.7690030Z   fetch-tags: false
+2026-11-29T04:35:00.7690237Z   show-progress: true
+2026-11-29T04:35:00.7690480Z   lfs: false
+2026-11-29T04:35:00.7690955Z   submodules: false
+2026-11-29T04:35:00.7691196Z   set-safe-directory: true
+2026-11-29T04:35:00.7691475Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:35:00.7691718Z ##[endgroup]
+2026-11-29T04:35:00.8319453Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.8323573Z ##[group]Getting Git version info
+2026-11-29T04:35:00.8324848Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/pre-native'
+2026-11-29T04:35:00.8340527Z [command]/usr/bin/git version
+2026-11-29T04:35:00.8371058Z git version 2.56.1
+2026-11-29T04:35:00.8383549Z ##[endgroup]
+2026-11-29T04:35:00.8393347Z Temporarily overriding HOME='/home/runner/work/_temp/3c51ce16-9428-4fe7-a7fa-04973d95d84e' before making global git config changes
+2026-11-29T04:35:00.8394227Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:35:00.8398021Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/pre-native
+2026-11-29T04:35:00.8422424Z ##[group]Initializing the repository
+2026-11-29T04:35:00.8426160Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/pre-native
+2026-11-29T04:35:00.8451341Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:35:00.8452186Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:35:00.8452628Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:35:00.8452963Z hint: call:
+2026-11-29T04:35:00.8453169Z hint:
+2026-11-29T04:35:00.8453452Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:35:00.8453758Z hint:
+2026-11-29T04:35:00.8454029Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:35:00.8454564Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:35:00.8456494Z hint:
+2026-11-29T04:35:00.8456740Z hint: 	git branch -m <name>
+2026-11-29T04:35:00.8456984Z hint:
+2026-11-29T04:35:00.8457274Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:35:00.8457818Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/pre-native/.git/
+2026-11-29T04:35:00.8459625Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:00.8484740Z ##[endgroup]
+2026-11-29T04:35:00.8485162Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:35:00.8489076Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:35:00.8511785Z ##[endgroup]
+2026-11-29T04:35:00.8512190Z ##[group]Setting up auth
+2026-11-29T04:35:00.8519432Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:00.8544574Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:00.8715985Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:00.8763077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:00.8927798Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:00.8955283Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:00.9119751Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:35:00.9156095Z ##[endgroup]
+2026-11-29T04:35:00.9156675Z ##[group]Fetching the repository
+2026-11-29T04:35:00.9163125Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+2026-11-29T04:35:01.3452427Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:01.3452941Z  * branch            26e1fb0e0fa97102df520028e227f7ba5cd9715a -> FETCH_HEAD
+2026-11-29T04:35:01.3456224Z ##[endgroup]
+2026-11-29T04:35:01.3456658Z ##[group]Determining the checkout info
+2026-11-29T04:35:01.3458052Z ##[endgroup]
+2026-11-29T04:35:01.3462514Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:35:01.3521152Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:35:01.3544587Z ##[group]Checking out the ref
+2026-11-29T04:35:01.3547353Z [command]/usr/bin/git checkout --progress --force 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+2026-11-29T04:35:01.4185130Z Note: switching to '26e1fb0e0fa97102df520028e227f7ba5cd9715a'.
+2026-11-29T04:35:01.4186014Z 
+2026-11-29T04:35:01.4186367Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:35:01.4186960Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:35:01.4187539Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:35:01.4187823Z 
+2026-11-29T04:35:01.4188061Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:35:01.4188513Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:35:01.4188816Z 
+2026-11-29T04:35:01.4188981Z   git switch -c <new-branch-name>
+2026-11-29T04:35:01.4189208Z 
+2026-11-29T04:35:01.4189399Z Or undo this operation with:
+2026-11-29T04:35:01.4189707Z 
+2026-11-29T04:35:01.4189929Z   git switch -
+2026-11-29T04:35:01.4190098Z 
+2026-11-29T04:35:01.4190367Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:35:01.4190908Z 
+2026-11-29T04:35:01.4191182Z HEAD is now at 26e1fb0 Preserve shared Waterfall source and qualify the canvas contract
+2026-11-29T04:35:01.4193210Z ##[endgroup]
+2026-11-29T04:35:01.4225946Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:35:01.4246424Z 26e1fb0e0fa97102df520028e227f7ba5cd9715a
+2026-11-29T04:35:01.4253067Z ##[group]Removing auth
+2026-11-29T04:35:01.4255761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:01.4278636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:01.4436930Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:01.4456132Z http.https://github.com/.extraheader
+2026-11-29T04:35:01.4460844Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T04:35:01.4483980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:01.4635616Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:01.4659021Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:01.4808147Z ##[endgroup]
+2026-11-29T04:35:01.4934412Z ##[group]Run actions/setup-python@v5
+2026-11-29T04:35:01.4934693Z with:
+2026-11-29T04:35:01.4934938Z   python-version: 3.11
+2026-11-29T04:35:01.4935182Z   check-latest: false
+2026-11-29T04:35:01.4936865Z   token: ***
+2026-11-29T04:35:01.4937115Z   update-environment: true
+2026-11-29T04:35:01.4937364Z   allow-prereleases: false
+2026-11-29T04:35:01.4937621Z   freethreaded: false
+2026-11-29T04:35:01.4937849Z ##[endgroup]
+2026-11-29T04:35:01.6012187Z ##[group]Installed versions
+2026-11-29T04:35:01.9139283Z (node:2813) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T04:35:01.9139841Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T04:35:01.9140293Z Successfully set up CPython (3.11.18)
+2026-11-29T04:35:01.9140934Z ##[endgroup]
+2026-11-29T04:35:01.9311145Z ##[group]Run actions/checkout@v4
+2026-11-29T04:35:01.9311453Z with:
+2026-11-29T04:35:01.9311706Z   repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:01.9312083Z   ref: 09c75e37501a96510e500ad4010307d7a0aeec74
+2026-11-29T04:35:01.9312375Z   path: .dependencies/reviewed-rf
+2026-11-29T04:35:01.9312681Z   persist-credentials: false
+2026-11-29T04:35:01.9314381Z   token: ***
+2026-11-29T04:35:01.9314591Z   ssh-strict: true
+2026-11-29T04:35:01.9314851Z   ssh-user: git
+2026-11-29T04:35:01.9315069Z   clean: true
+2026-11-29T04:35:01.9315352Z   sparse-checkout-cone-mode: true
+2026-11-29T04:35:01.9315601Z   fetch-depth: 1
+2026-11-29T04:35:01.9315924Z   fetch-tags: false
+2026-11-29T04:35:01.9316168Z   show-progress: true
+2026-11-29T04:35:01.9316428Z   lfs: false
+2026-11-29T04:35:01.9316633Z   submodules: false
+2026-11-29T04:35:01.9316863Z   set-safe-directory: true
+2026-11-29T04:35:01.9317131Z   allow-unsafe-pr-checkout: false
+2026-11-29T04:35:01.9317376Z env:
+2026-11-29T04:35:01.9317697Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:01.9318090Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T04:35:01.9318456Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:01.9318837Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:01.9319181Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:01.9319518Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T04:35:01.9319817Z ##[endgroup]
+2026-11-29T04:35:02.0308725Z Syncing repository: michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:02.0312617Z ##[group]Getting Git version info
+2026-11-29T04:35:02.0313497Z Working directory is '/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/reviewed-rf'
+2026-11-29T04:35:02.0323027Z [command]/usr/bin/git version
+2026-11-29T04:35:02.0353247Z git version 2.56.1
+2026-11-29T04:35:02.0366577Z ##[endgroup]
+2026-11-29T04:35:02.0375231Z Temporarily overriding HOME='/home/runner/work/_temp/bd841aa0-e662-41f4-9d36-77e089f8364f' before making global git config changes
+2026-11-29T04:35:02.0376120Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:35:02.0379387Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/reviewed-rf
+2026-11-29T04:35:02.0405446Z ##[group]Initializing the repository
+2026-11-29T04:35:02.0408597Z [command]/usr/bin/git init /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/reviewed-rf
+2026-11-29T04:35:02.0433722Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T04:35:02.0434594Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T04:35:02.0435538Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T04:35:02.0436223Z hint: call:
+2026-11-29T04:35:02.0436651Z hint:
+2026-11-29T04:35:02.0437124Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T04:35:02.0437645Z hint:
+2026-11-29T04:35:02.0438146Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T04:35:02.0438960Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T04:35:02.0439555Z hint:
+2026-11-29T04:35:02.0439970Z hint: 	git branch -m <name>
+2026-11-29T04:35:02.0440415Z hint:
+2026-11-29T04:35:02.0441245Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T04:35:02.0442301Z Initialized empty Git repository in /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/reviewed-rf/.git/
+2026-11-29T04:35:02.0444052Z [command]/usr/bin/git remote add origin https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:02.0462171Z ##[endgroup]
+2026-11-29T04:35:02.0462684Z ##[group]Disabling automatic garbage collection
+2026-11-29T04:35:02.0465795Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T04:35:02.0485690Z ##[endgroup]
+2026-11-29T04:35:02.0486519Z ##[group]Setting up auth
+2026-11-29T04:35:02.0489727Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:02.0512591Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:02.0677849Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:02.0701355Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:02.0850812Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:02.0868492Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:02.1028346Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T04:35:02.1055813Z ##[endgroup]
+2026-11-29T04:35:02.1056661Z ##[group]Fetching the repository
+2026-11-29T04:35:02.1061872Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 09c75e37501a96510e500ad4010307d7a0aeec74
+2026-11-29T04:35:02.4925812Z From https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities
+2026-11-29T04:35:02.4926372Z  * branch            09c75e37501a96510e500ad4010307d7a0aeec74 -> FETCH_HEAD
+2026-11-29T04:35:02.4929347Z ##[endgroup]
+2026-11-29T04:35:02.4929748Z ##[group]Determining the checkout info
+2026-11-29T04:35:02.4931542Z ##[endgroup]
+2026-11-29T04:35:02.4943624Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T04:35:02.4974542Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T04:35:02.4995830Z ##[group]Checking out the ref
+2026-11-29T04:35:02.4998772Z [command]/usr/bin/git checkout --progress --force 09c75e37501a96510e500ad4010307d7a0aeec74
+2026-11-29T04:35:02.5535353Z Note: switching to '09c75e37501a96510e500ad4010307d7a0aeec74'.
+2026-11-29T04:35:02.5535758Z 
+2026-11-29T04:35:02.5536282Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T04:35:02.5536938Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T04:35:02.5537529Z state without impacting any branches by switching back to a branch.
+2026-11-29T04:35:02.5537804Z 
+2026-11-29T04:35:02.5538032Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T04:35:02.5538572Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T04:35:02.5538862Z 
+2026-11-29T04:35:02.5539005Z   git switch -c <new-branch-name>
+2026-11-29T04:35:02.5539195Z 
+2026-11-29T04:35:02.5539294Z Or undo this operation with:
+2026-11-29T04:35:02.5539463Z 
+2026-11-29T04:35:02.5539549Z   git switch -
+2026-11-29T04:35:02.5539714Z 
+2026-11-29T04:35:02.5539975Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T04:35:02.5540271Z 
+2026-11-29T04:35:02.5540650Z HEAD is now at 09c75e3 Preserve loaded SDR bytes while trimming metadata and migrate alarms through the shared facade
+2026-11-29T04:35:02.5541973Z ##[endgroup]
+2026-11-29T04:35:02.5573403Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T04:35:02.5592479Z 09c75e37501a96510e500ad4010307d7a0aeec74
+2026-11-29T04:35:02.5601943Z ##[group]Removing auth
+2026-11-29T04:35:02.5603314Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:35:02.5626069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:35:02.5780953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:35:02.5799615Z http.https://github.com/.extraheader
+2026-11-29T04:35:02.5804719Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T04:35:02.5828359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:35:02.5978334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:35:02.6002657Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:35:02.6148472Z ##[endgroup]
+2026-11-29T04:35:02.6246346Z ##[group]Run python -m unittest discover -s tests -p test_shared_input_parity_reference.py -v
+2026-11-29T04:35:02.6247052Z [36;1mpython -m unittest discover -s tests -p test_shared_input_parity_reference.py -v[0m
+2026-11-29T04:35:02.6247502Z [36;1mPYTHONPATH=scripts python - <<'PY'[0m
+2026-11-29T04:35:02.6247790Z [36;1mfrom pathlib import Path[0m
+2026-11-29T04:35:02.6248055Z [36;1mimport subprocess[0m
+2026-11-29T04:35:02.6248364Z [36;1mfrom shared_input_parity_reference import Reference[0m
+2026-11-29T04:35:02.6248677Z [36;1m[0m
+2026-11-29T04:35:02.6248966Z [36;1mreference = Reference(Path('.dependencies/baseline'), 'rf')[0m
+2026-11-29T04:35:02.6249352Z [36;1mreviewed = Path('.dependencies/reviewed-rf')[0m
+2026-11-29T04:35:02.6249781Z [36;1mactual = subprocess.check_output(['git', '-C', str(reviewed), 'rev-parse', 'HEAD'], text=True).strip()[0m
+2026-11-29T04:35:02.6250257Z [36;1mif actual != reference.evidence['reviewed_source_revision']:[0m
+2026-11-29T04:35:02.6250975Z [36;1m    raise SystemExit('Wrong reviewed source revision: ' + actual)[0m
+2026-11-29T04:35:02.6251350Z [36;1mfor entry in reference.evidence['files']:[0m
+2026-11-29T04:35:02.6251643Z [36;1m    path = entry['path'][0m
+2026-11-29T04:35:02.6251999Z [36;1m    if (reference.path / path).read_bytes() != (reviewed / path).read_bytes():[0m
+2026-11-29T04:35:02.6252418Z [36;1m        raise SystemExit('Reviewed migration byte mismatch: ' + path)[0m
+2026-11-29T04:35:02.6252893Z [36;1m    print('Verified archived evolution bytes:', path, entry['after_git_blob_sha1'])[0m
+2026-11-29T04:35:02.6253263Z [36;1mPY[0m
+2026-11-29T04:35:03.1459869Z shell: /usr/bin/bash -e {0}
+2026-11-29T04:35:03.1460206Z env:
+2026-11-29T04:35:03.1460928Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:03.1461341Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T04:35:03.1461753Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:03.1462171Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:03.1462509Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:03.1462869Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T04:35:03.1463171Z ##[endgroup]
+2026-11-29T04:35:05.9103628Z test_baseline_not_modified (test_shared_input_parity_reference.EvolutionTests.test_baseline_not_modified) ... ok
+2026-11-29T04:35:05.9107193Z test_changed_baseline (test_shared_input_parity_reference.EvolutionTests.test_changed_baseline) ... ok
+2026-11-29T04:35:05.9109922Z test_changed_hunk (test_shared_input_parity_reference.EvolutionTests.test_changed_hunk) ... ok
+2026-11-29T04:35:05.9113124Z test_changed_output (test_shared_input_parity_reference.EvolutionTests.test_changed_output) ... ok
+2026-11-29T04:35:05.9133385Z test_duplicate_path (test_shared_input_parity_reference.EvolutionTests.test_duplicate_path) ... /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/tempfile.py:934: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/shared-input-reference-6fov0juq'>
+2026-11-29T04:35:05.9134762Z   _warnings.warn(warn_message, ResourceWarning)
+2026-11-29T04:35:05.9135148Z ok
+2026-11-29T04:35:05.9137461Z test_exact_application (test_shared_input_parity_reference.EvolutionTests.test_exact_application) ... ok
+2026-11-29T04:35:05.9139526Z test_lexer_mutations (test_shared_input_parity_reference.EvolutionTests.test_lexer_mutations) ... ok
+2026-11-29T04:35:05.9152488Z test_modified_checkout_is_not_reference (test_shared_input_parity_reference.EvolutionTests.test_modified_checkout_is_not_reference) ... ok
+2026-11-29T04:35:05.9153738Z test_no_path_escape (test_shared_input_parity_reference.EvolutionTests.test_no_path_escape) ... ok
+2026-11-29T04:35:05.9159569Z test_source_stability (test_shared_input_parity_reference.EvolutionTests.test_source_stability) ... ok
+2026-11-29T04:35:05.9165888Z test_token_change_fails (test_shared_input_parity_reference.EvolutionTests.test_token_change_fails) ... ok
+2026-11-29T04:35:05.9170564Z test_wrong_revision (test_shared_input_parity_reference.EvolutionTests.test_wrong_revision) ... /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/tempfile.py:934: ResourceWarning: Implicitly cleaning up <TemporaryDirectory '/tmp/shared-input-reference-yb3hsmpo'>
+2026-11-29T04:35:05.9172616Z   _warnings.warn(warn_message, ResourceWarning)
+2026-11-29T04:35:05.9173201Z ok
+2026-11-29T04:35:05.9173423Z 
+2026-11-29T04:35:05.9173732Z ----------------------------------------------------------------------
+2026-11-29T04:35:05.9174435Z Ran 12 tests in 0.010s
+2026-11-29T04:35:05.9174724Z 
+2026-11-29T04:35:05.9174908Z OK
+2026-11-29T04:35:06.0001764Z Verified archived evolution bytes: Apps/utility_frame.h 35d2af8295cddaea71cde682f2cec480a9ddc17d
+2026-11-29T04:35:06.0002678Z Verified archived evolution bytes: Apps/rf_application.inc 6c7dfc05722f179a360237c52044ec1efc12da47
+2026-11-29T04:35:06.0003777Z Verified archived evolution bytes: Apps/rf_controls.inc f7c78917a60cc122484049d8f1fedb04585c7b71
+2026-11-29T04:35:06.0004610Z Verified archived evolution bytes: Apps/rf_signature_app.inc 25c23a29dac597798f685b7dd884c12b86f2471f
+2026-11-29T04:35:06.0005380Z Verified archived evolution bytes: Apps/rf_temporal_app.inc 0732a47661fb85167abb22654e352cf6023c7cd7
+2026-11-29T04:35:06.0006170Z Verified archived evolution bytes: Apps/audio_spectrum.c 43562ed3d15ced89e1cf912511e96c5d7de5e68e
+2026-11-29T04:35:06.0006975Z Verified archived evolution bytes: Apps/spectrum_temporal_app.inc c6e20c35417ff8581c904286decb87ca6ea7bdb6
+2026-11-29T04:35:06.0007846Z Verified archived evolution bytes: Apps/spectrum_controls.inc 50a3b325978345d74827e9254369d8bed1f98335
+2026-11-29T04:35:06.0008730Z Verified archived evolution bytes: Apps/context_signal_library.inc 9d3c0a6beecfb3eaa9c74493d369c18277bc6d9e
+2026-11-29T04:35:06.0009570Z Verified archived evolution bytes: Apps/context_fingerprint_app.inc 1872c35cb6c4a536756f2f8ffe09f5805b8d2314
+2026-11-29T04:35:06.0010491Z Verified archived evolution bytes: test/native_apps/rf_startup_contexts_test.c e70816f94b9ce442e0c3118bff91f3bd52355920
+2026-11-29T04:35:06.0011678Z Verified archived evolution bytes: test/native_apps/rf_startup_dirty_checkpoint_test.c c47f5646013791f4882e3d60a35469f13a9dc9fe
+2026-11-29T04:35:06.0129446Z ##[group]Run python scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution
+2026-11-29T04:35:06.0130571Z [36;1mpython scripts/test_rf_shared_input_safety.py --system-apps .dependencies/system --baseline-utilities .dependencies/baseline --predecessor-utilities .dependencies/pre-native --record-attribution[0m
+2026-11-29T04:35:06.0155788Z shell: /usr/bin/bash -e {0}
+2026-11-29T04:35:06.0156083Z env:
+2026-11-29T04:35:06.0156518Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:06.0156906Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T04:35:06.0157301Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:06.0157653Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:06.0157991Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:35:06.0158449Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T04:35:06.0158753Z ##[endgroup]
+2026-11-29T04:35:39.2157877Z normal / watch: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2159575Z normal / continuous-resident-home: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2161501Z normal / app-data-scope: RF app-data scopes: exact data/revisions, failure results, clean refusal, uncertain acquisition/release and terminal no-I/O PASS
+2026-11-29T04:35:39.2162772Z ASan / watch: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2164632Z ASan / continuous-resident-home: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2165945Z ASan / app-data-scope: RF app-data scopes: exact data/revisions, failure results, clean refusal, uncertain acquisition/release and terminal no-I/O PASS
+2026-11-29T04:35:39.2167126Z UBSan / watch: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2168761Z UBSan / continuous-resident-home: RF shared-input safety passed: four draft routes, 16-byte names, close-before-commit, cancel-and-exit Home, unchanged normal launch veto, retained/runtime-loss no-I/O, missing/legacy hosts, capture continuity, repeated/coalesced input, redraw-independent targets and operation-scoped storage preservation.
+2026-11-29T04:35:39.2170001Z UBSan / app-data-scope: RF app-data scopes: exact data/revisions, failure results, clean refusal, uncertain acquisition/release and terminal no-I/O PASS
+2026-11-29T04:35:39.2175590Z RF parity {"source": "waterfall.c", "defines": [], "token_identical": false, "before_sha256": "f14aa4a35154856170c55b2cae1508ea4c6b954bc2bce1553187e9b9c6398acf", "after_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78", "first_difference": {"index": 8110, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "f14aa4a35154856170c55b2cae1508ea4c6b954bc2bce1553187e9b9c6398acf", "after_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78", "first_difference": {"index": 8110, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78", "after_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "f14aa4a35154856170c55b2cae1508ea4c6b954bc2bce1553187e9b9c6398acf", "after_sha256": "0aaee04c0fefa04a101415aecf8417c1757738019100124a1f28c164be42ddb0", "first_difference": {"index": 7965, "before": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"], "after": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"]}, "diff": "waterfall-4f53cda18c2b-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "0aaee04c0fefa04a101415aecf8417c1757738019100124a1f28c164be42ddb0", "after_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78", "first_difference": {"index": 7965, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"]}, "diff": "waterfall-4f53cda18c2b-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78", "after_sha256": "511784a15e5a5f5913abd3abf1aa5434c113d45998439d67908bcf31e7958d78"}}}
+2026-11-29T04:35:44.9868140Z RF parity {"source": "waterfall.c", "defines": ["PORTABLE_NOVA_UI", "PORTABLE_ALARM_CLIENT"], "token_identical": false, "before_sha256": "cce8b1691e6934399842a7153dfceb36e4a548da0d31fccc9548ea9771487233", "after_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900", "first_difference": {"index": 9039, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "cce8b1691e6934399842a7153dfceb36e4a548da0d31fccc9548ea9771487233", "after_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900", "first_difference": {"index": 9039, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900", "after_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "cce8b1691e6934399842a7153dfceb36e4a548da0d31fccc9548ea9771487233", "after_sha256": "c5efc132bacb69d2020f54cc50ae6d7516b1cb5e69f6b9e00e6e98fb8a66c37d", "first_difference": {"index": 8894, "before": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"], "after": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"]}, "diff": "waterfall-493fe204be6e-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "c5efc132bacb69d2020f54cc50ae6d7516b1cb5e69f6b9e00e6e98fb8a66c37d", "after_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900", "first_difference": {"index": 8894, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"]}, "diff": "waterfall-493fe204be6e-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900", "after_sha256": "4b02b0e4384ca2c84cef38c6c54d46b2cf932cb5806ed48f78d11c1194e59900"}}}
+2026-11-29T04:35:50.7252457Z RF parity {"source": "waterfall.c", "defines": ["PORTABLE_RADIO_CONTINUOUS_CAPTURE", "PORTABLE_RESIDENT_POLICY", "PORTABLE_CONTEXTS_CLIENT", "PORTABLE_BLE_BROADCAST", "PORTABLE_HOME_APP=\"default.elf\"", "PORTABLE_RETURN_APP=\"springboard.elf\""], "token_identical": false, "before_sha256": "6ee8e5f0729279150a2907dcb73fc65f54c495c8d46a957e41886d11f6ea8428", "after_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca", "first_difference": {"index": 8110, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "6ee8e5f0729279150a2907dcb73fc65f54c495c8d46a957e41886d11f6ea8428", "after_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca", "first_difference": {"index": 8110, "before": ["typedef", "enum", "{", "RF_DSP_RECT", ",", "RF_DSP_HANN"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca", "after_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "6ee8e5f0729279150a2907dcb73fc65f54c495c8d46a957e41886d11f6ea8428", "after_sha256": "0e7e34581ba98bd49d0cf18058ba945613e9cb3858cb521379c255e3bc292ea2", "first_difference": {"index": 7965, "before": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"], "after": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"]}, "diff": "waterfall-52bcc5f42246-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "0e7e34581ba98bd49d0cf18058ba945613e9cb3858cb521379c255e3bc292ea2", "after_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca", "first_difference": {"index": 7965, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "inline", "_Bool", "t5_app_frame_ready", "(", "const"]}, "diff": "waterfall-52bcc5f42246-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca", "after_sha256": "a29560c9a6e411b12f9d819843d41a82fd8a2131f0340b4beb7b0482a10c2aca"}}}
+2026-11-29T04:35:52.6157464Z RF parity {"source": "audio_spectrum.c", "defines": [], "token_identical": false, "before_sha256": "d3f580cc6708a6c08d7ed045af3cc38b5249e98e4d832b2bc262934983f7239e", "after_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "d3f580cc6708a6c08d7ed045af3cc38b5249e98e4d832b2bc262934983f7239e", "after_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648", "after_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "d3f580cc6708a6c08d7ed045af3cc38b5249e98e4d832b2bc262934983f7239e", "after_sha256": "23e00d4c15b39efc7f0f4bcfb5f61c2440830eaf9bd01e033b52a02bbebe8b64", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-4f53cda18c2b-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "23e00d4c15b39efc7f0f4bcfb5f61c2440830eaf9bd01e033b52a02bbebe8b64", "after_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648", "first_difference": {"index": 83824, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "unsigned", "shared_kind", "=", "CF_ROOM", ","]}, "diff": "audio_spectrum-4f53cda18c2b-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648", "after_sha256": "7e64abe57e35351437f6867fb862ad67d6a9f2561ee2fe8f10524499d749d648"}}}
+2026-11-29T04:35:54.5323476Z RF parity {"source": "audio_spectrum.c", "defines": ["PORTABLE_NOVA_UI", "PORTABLE_ALARM_CLIENT"], "token_identical": false, "before_sha256": "a4d25b8fd714eab84ecdcdcdd21b5cb254a521e1562543e392ff67eab021756c", "after_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "a4d25b8fd714eab84ecdcdcdd21b5cb254a521e1562543e392ff67eab021756c", "after_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4", "after_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "a4d25b8fd714eab84ecdcdcdd21b5cb254a521e1562543e392ff67eab021756c", "after_sha256": "f1e0acc0e0e6cda91dbfbde5e41ff9e775ad6d0ae582a7e6b188b4c8301bce56", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-493fe204be6e-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "f1e0acc0e0e6cda91dbfbde5e41ff9e775ad6d0ae582a7e6b188b4c8301bce56", "after_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4", "first_difference": {"index": 84132, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "unsigned", "shared_kind", "=", "CF_ROOM", ","]}, "diff": "audio_spectrum-493fe204be6e-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4", "after_sha256": "612294dcca1d08a12e2cd51a7aa61b6ea34e6eeed9b7b8972854c55f47ec06d4"}}}
+2026-11-29T04:35:58.3199059Z RF parity {"source": "audio_spectrum.c", "defines": ["PORTABLE_RADIO_CONTINUOUS_CAPTURE", "PORTABLE_RESIDENT_POLICY", "PORTABLE_CONTEXTS_CLIENT", "PORTABLE_BLE_BROADCAST", "PORTABLE_HOME_APP=\"default.elf\"", "PORTABLE_RETURN_APP=\"springboard.elf\""], "token_identical": false, "before_sha256": "1dbfd6ea043534f78979dc7bc5136aa58fc3fcfc1f3b6b4fb8bfe66b84355b29", "after_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "1dbfd6ea043534f78979dc7bc5136aa58fc3fcfc1f3b6b4fb8bfe66b84355b29", "after_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9", "after_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "1dbfd6ea043534f78979dc7bc5136aa58fc3fcfc1f3b6b4fb8bfe66b84355b29", "after_sha256": "f410e9a10311a66dbaeb9e805b32626bb2e65957a11f0b91f4b62de98015cfe8", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-52bcc5f42246-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "f410e9a10311a66dbaeb9e805b32626bb2e65957a11f0b91f4b62de98015cfe8", "after_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9", "first_difference": {"index": 82141, "before": ["if", "(", "!", "temporal_retained", "(", ")"], "after": ["notify", "(", "\"SHARED MODELS / RETRY SAVE\"", ")", ";", "return"]}, "diff": "audio_spectrum-52bcc5f42246-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9", "after_sha256": "615bcd09b9f9ea091f088c779d2704c39e1e5bb19683c84e42f7f93576edd4f9"}}}
+2026-11-29T04:36:00.3396470Z RF parity {"source": "audio_spectrum.c", "defines": ["PORTABLE_SPECTRUM_SHARED_TEXT_INPUT"], "token_identical": false, "before_sha256": "565ecb5841cd119015225e62fa1ac272a3d20535c0c2a9687c9ab3a54260d663", "after_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "565ecb5841cd119015225e62fa1ac272a3d20535c0c2a9687c9ab3a54260d663", "after_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad", "after_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "565ecb5841cd119015225e62fa1ac272a3d20535c0c2a9687c9ab3a54260d663", "after_sha256": "dc464208ac855682bf861f7c949dc44691387039d0d54d44f843e6b8fabef3ef", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-0b33706b1d95-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "dc464208ac855682bf861f7c949dc44691387039d0d54d44f843e6b8fabef3ef", "after_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad", "first_difference": {"index": 85963, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "unsigned", "shared_kind", "=", "CF_ROOM", ","]}, "diff": "audio_spectrum-0b33706b1d95-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad", "after_sha256": "ee37f434dd9265e83c5ba06a1c48be49e758f8061ce8f9198fbf6b82201181ad"}}}
+2026-11-29T04:36:02.3798796Z RF parity {"source": "audio_spectrum.c", "defines": ["PORTABLE_NOVA_UI", "PORTABLE_ALARM_CLIENT", "PORTABLE_SPECTRUM_SHARED_TEXT_INPUT"], "token_identical": false, "before_sha256": "a16f847354e7f73675adcaec01268c661381739ffdb524792cf66bdc0b53487a", "after_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "a16f847354e7f73675adcaec01268c661381739ffdb524792cf66bdc0b53487a", "after_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09", "after_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "a16f847354e7f73675adcaec01268c661381739ffdb524792cf66bdc0b53487a", "after_sha256": "12f18f614fb359d2c6ba8cf08b7550225e6fc2e886ed9d2e500190548ebabe52", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-53c571135afb-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "12f18f614fb359d2c6ba8cf08b7550225e6fc2e886ed9d2e500190548ebabe52", "after_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09", "first_difference": {"index": 86271, "before": ["typedef", "int", "__gwchar_t", ";", "typedef", "struct"], "after": ["static", "unsigned", "shared_kind", "=", "CF_ROOM", ","]}, "diff": "audio_spectrum-53c571135afb-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09", "after_sha256": "30139303a664dbc527ab22686cff4ef4e4c447a8dcbf9f8ee5540c1b20996e09"}}}
+2026-11-29T04:36:06.0759525Z RF parity {"source": "audio_spectrum.c", "defines": ["PORTABLE_RADIO_CONTINUOUS_CAPTURE", "PORTABLE_RESIDENT_POLICY", "PORTABLE_CONTEXTS_CLIENT", "PORTABLE_BLE_BROADCAST", "PORTABLE_HOME_APP=\"default.elf\"", "PORTABLE_RETURN_APP=\"springboard.elf\"", "PORTABLE_SPECTRUM_SHARED_TEXT_INPUT"], "token_identical": false, "before_sha256": "4bcedf383107008708a9b72165decaaa8141c2a2af678310eb600390c7c678b1", "after_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "historical_to_predecessor": {"token_identical": false, "before_sha256": "4bcedf383107008708a9b72165decaaa8141c2a2af678310eb600390c7c678b1", "after_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}}, "predecessor_to_candidate": {"token_identical": true, "before_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0", "after_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0"}, "attribution": {"historical-to-reviewed": {"token_identical": false, "before_sha256": "4bcedf383107008708a9b72165decaaa8141c2a2af678310eb600390c7c678b1", "after_sha256": "ed2c57b6a0f5ce7314d36a5b27073a67d2e911361fea5d3bfc5136d008b0d6d8", "first_difference": {"index": 1534, "before": ["struct", "risc_stream_client_v1", ";", "struct", "risc_resident_client_v1", ";"], "after": ["static", "inline", "_Bool", "utility_color_dimensions", "(", "const"]}, "diff": "audio_spectrum-f4208ba2e7b7-historical-to-reviewed.diff"}, "reviewed-to-predecessor": {"token_identical": false, "before_sha256": "ed2c57b6a0f5ce7314d36a5b27073a67d2e911361fea5d3bfc5136d008b0d6d8", "after_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0", "first_difference": {"index": 84485, "before": ["if", "(", "!", "temporal_retained", "(", ")"], "after": ["notify", "(", "\"SHARED MODELS / RETRY SAVE\"", ")", ";", "return"]}, "diff": "audio_spectrum-f4208ba2e7b7-reviewed-to-predecessor.diff"}, "predecessor-to-candidate": {"token_identical": true, "before_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0", "after_sha256": "4b2252646edb419ed4365d2b8756cba00077f41912b4da1dbff436b439724dd0"}}}
+2026-11-29T04:36:06.0795992Z RF storage parity Apps/rf_app_data_scope.h {"historical_equal": true, "predecessor_equal": true, "exact_reviewed_temporal_format_only": false, "candidate_sha256": "5b21f23b2505f12ef38ed1fc0e90b3c665066f639f2ccd8ca90e3b8073f69010"}
+2026-11-29T04:36:06.0804650Z RF storage parity Apps/rf_temporal_app.inc {"historical_equal": false, "predecessor_equal": false, "exact_reviewed_temporal_format_only": true, "candidate_sha256": "5defa2ffe945e920dec26fa2e6d100379c4886d8376675333c7b06926fb76f0c"}
+2026-11-29T04:36:06.0806788Z RF storage parity Apps/context_fingerprint_app.inc {"historical_equal": true, "predecessor_equal": true, "exact_reviewed_temporal_format_only": false, "candidate_sha256": "757ac801d2c2ae66f2f45b9810aec8f52c8f155811d37966bd077c1a7b47b3f1"}
+2026-11-29T04:36:06.0808602Z RF storage parity test/native_apps/rf_startup_dirty_checkpoint_test.c {"historical_equal": true, "predecessor_equal": true, "exact_reviewed_temporal_format_only": false, "candidate_sha256": "03ae319d46081bf008088ac111d4d945c98c76c01af69b81e0d685d2d4308d0d"}
+2026-11-29T04:36:06.0810531Z RF storage parity test/native_apps/rf_startup_contexts_test.c {"historical_equal": true, "predecessor_equal": true, "exact_reviewed_temporal_format_only": false, "candidate_sha256": "9ea2728123b028ce7cd6940f75a4e5b3cac014744bb88de858094473b10d704f"}
+2026-11-29T04:36:06.0818764Z Traceback (most recent call last):
+2026-11-29T04:36:06.0825864Z   File "/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/scripts/test_rf_shared_input_safety.py", line 233, in <module>
+2026-11-29T04:36:06.0826406Z     main()
+2026-11-29T04:36:06.0826922Z   File "/home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/scripts/test_rf_shared_input_safety.py", line 228, in main
+2026-11-29T04:36:06.0827425Z     raise AssertionError('; '.join(failures))
+2026-11-29T04:36:06.0830973Z AssertionError: waterfall.c historical preprocessor token mismatch: []; waterfall.c historical preprocessor token mismatch: ['PORTABLE_NOVA_UI', 'PORTABLE_ALARM_CLIENT']; waterfall.c historical preprocessor token mismatch: ['PORTABLE_RADIO_CONTINUOUS_CAPTURE', 'PORTABLE_RESIDENT_POLICY', 'PORTABLE_CONTEXTS_CLIENT', 'PORTABLE_BLE_BROADCAST', 'PORTABLE_HOME_APP="default.elf"', 'PORTABLE_RETURN_APP="springboard.elf"']; audio_spectrum.c historical preprocessor token mismatch: []; audio_spectrum.c historical preprocessor token mismatch: ['PORTABLE_NOVA_UI', 'PORTABLE_ALARM_CLIENT']; audio_spectrum.c historical preprocessor token mismatch: ['PORTABLE_RADIO_CONTINUOUS_CAPTURE', 'PORTABLE_RESIDENT_POLICY', 'PORTABLE_CONTEXTS_CLIENT', 'PORTABLE_BLE_BROADCAST', 'PORTABLE_HOME_APP="default.elf"', 'PORTABLE_RETURN_APP="springboard.elf"']; audio_spectrum.c historical preprocessor token mismatch: ['PORTABLE_SPECTRUM_SHARED_TEXT_INPUT']; audio_spectrum.c historical preprocessor token mismatch: ['PORTABLE_NOVA_UI', 'PORTABLE_ALARM_CLIENT', 'PORTABLE_SPECTRUM_SHARED_TEXT_INPUT']; audio_spectrum.c historical preprocessor token mismatch: ['PORTABLE_RADIO_CONTINUOUS_CAPTURE', 'PORTABLE_RESIDENT_POLICY', 'PORTABLE_CONTEXTS_CLIENT', 'PORTABLE_BLE_BROADCAST', 'PORTABLE_HOME_APP="default.elf"', 'PORTABLE_RETURN_APP="springboard.elf"', 'PORTABLE_SPECTRUM_SHARED_TEXT_INPUT']
+2026-11-29T04:36:06.0919368Z ##[error]Process completed with exit code 1.
+2026-11-29T04:36:06.1114081Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T04:36:06.1114377Z with:
+2026-11-29T04:36:06.1114616Z   name: rf-shared-input-parity
+2026-11-29T04:36:06.1115004Z   path: build/rf-shared-input-safety/evidence.json
+build/rf-shared-input-safety/*.diff
+
+2026-11-29T04:36:06.1115451Z   if-no-files-found: warn
+2026-11-29T04:36:06.1115684Z   compression-level: 6
+2026-11-29T04:36:06.1115911Z   overwrite: false
+2026-11-29T04:36:06.1116136Z   include-hidden-files: false
+2026-11-29T04:36:06.1116379Z env:
+2026-11-29T04:36:06.1116642Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:36:06.1117120Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-29T04:36:06.1117578Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:36:06.1117992Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:36:06.1118401Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-29T04:36:06.1118859Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-29T04:36:06.1119191Z ##[endgroup]
+2026-11-29T04:36:06.2422786Z (node:3181) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T04:36:06.2423303Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T04:36:06.2501523Z With the provided path, there will be 19 files uploaded
+2026-11-29T04:36:06.2502126Z Artifact name is valid!
+2026-11-29T04:36:06.2502383Z Root directory input is valid!
+2026-11-29T04:36:06.5140060Z Beginning upload of artifact content to blob storage
+2026-11-29T04:36:06.5900331Z (node:3181) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T04:36:06.6225283Z Uploaded bytes 55380
+2026-11-29T04:36:06.6383216Z Finished uploading artifact content to blob storage!
+2026-11-29T04:36:06.6383831Z SHA256 digest of uploaded artifact zip is fee0207857032e47e0d5613ca46194e463ae7fab09926affa0fb2198814962bb
+2026-11-29T04:36:06.6384505Z Finalizing artifact upload
+2026-11-29T04:36:06.9307024Z Artifact rf-shared-input-parity.zip successfully finalized. Artifact ID 15295198020
+2026-11-29T04:36:06.9307873Z Artifact rf-shared-input-parity has been successfully uploaded! Final size is 55380 bytes. Artifact ID is 15295198020
+2026-11-29T04:36:06.9312862Z Artifact download URL: https://github.com/michaelrolphone-cmyk/RiscRTE-Utilities/actions/runs/46225347144/artifacts/15295198020
+2026-11-29T04:36:06.9479886Z Post job cleanup.
+2026-11-29T04:36:07.0146315Z [command]/usr/bin/git version
+2026-11-29T04:36:07.0183218Z git version 2.56.1
+2026-11-29T04:36:07.0214653Z Temporarily overriding HOME='/home/runner/work/_temp/a35dcb60-a4cf-4d93-94a5-10b738e72a6a' before making global git config changes
+2026-11-29T04:36:07.0215235Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:36:07.0219725Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/reviewed-rf
+2026-11-29T04:36:07.0254597Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:36:07.0283476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:36:07.0477745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:36:07.0507117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:36:07.0752720Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:36:07.0783475Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:36:07.1071844Z Post job cleanup.
+2026-11-29T04:36:07.1732213Z [command]/usr/bin/git version
+2026-11-29T04:36:07.1766577Z git version 2.56.1
+2026-11-29T04:36:07.1792435Z Temporarily overriding HOME='/home/runner/work/_temp/c58a0ecd-cfbd-409b-a9a7-6edf0593d523' before making global git config changes
+2026-11-29T04:36:07.1793365Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:36:07.1796519Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/pre-native
+2026-11-29T04:36:07.1829135Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:36:07.1884031Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:36:07.2055518Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:36:07.2076176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:36:07.2243344Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:36:07.2285737Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:36:07.2611253Z Post job cleanup.
+2026-11-29T04:36:07.3339604Z [command]/usr/bin/git version
+2026-11-29T04:36:07.3386830Z git version 2.56.1
+2026-11-29T04:36:07.3433884Z Temporarily overriding HOME='/home/runner/work/_temp/d50283b7-a433-4d24-a158-08723dc0039c' before making global git config changes
+2026-11-29T04:36:07.3434837Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:36:07.3437638Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/baseline
+2026-11-29T04:36:07.3469606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:36:07.3496649Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:36:07.3678758Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:36:07.3718555Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:36:07.3891286Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:36:07.3916603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:36:07.4203921Z Post job cleanup.
+2026-11-29T04:36:07.4863110Z [command]/usr/bin/git version
+2026-11-29T04:36:07.4893098Z git version 2.56.1
+2026-11-29T04:36:07.4918652Z Temporarily overriding HOME='/home/runner/work/_temp/8d2aaeb4-a190-452f-bd2e-906c8d42ef10' before making global git config changes
+2026-11-29T04:36:07.4919694Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:36:07.4922913Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities/.dependencies/system
+2026-11-29T04:36:07.4953142Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:36:07.4977523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:36:07.5146474Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:36:07.5171573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:36:07.5379046Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:36:07.5396264Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:36:07.5771514Z Post job cleanup.
+2026-11-29T04:36:07.6434181Z [command]/usr/bin/git version
+2026-11-29T04:36:07.6496432Z git version 2.56.1
+2026-11-29T04:36:07.6521990Z Temporarily overriding HOME='/home/runner/work/_temp/e202c6b4-b2ff-401d-9b35-c3a280701c2b' before making global git config changes
+2026-11-29T04:36:07.6522952Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T04:36:07.6525498Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/RiscRTE-Utilities/RiscRTE-Utilities
+2026-11-29T04:36:07.6556100Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T04:36:07.6581619Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T04:36:07.6752054Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T04:36:07.6792478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T04:36:07.6969856Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T04:36:07.6993322Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T04:36:07.7296441Z Cleaning up orphan processes
+2026-11-29T04:36:07.7536284Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

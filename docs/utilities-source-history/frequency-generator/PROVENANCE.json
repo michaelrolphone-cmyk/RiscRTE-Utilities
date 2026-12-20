@@ -1,0 +1,163 @@
+{
+  "pull_request": 112,
+  "original_head": "d6facf9a561da5878fd3bf5ffd809af607ff3df3",
+  "reported_base": "bf1117910f6d0f0e9fd48bc2a28bc03b1f8ad61e",
+  "scope": "Exact historical source only. Active Utilities inputs are unchanged. Separate physical and current-product acceptance remain required.",
+  "files": [
+    {
+      "original": ".github/workflows/battery-scene.yml",
+      "sha": "78f0ab7a63b6bc4810dc132be37a631d3f0b294f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/.github/workflows/battery-scene.yml"
+    },
+    {
+      "original": ".github/workflows/countdown-scene.yml",
+      "sha": "1161e015bd7ce6eddbe0c7cd22ce35d85fcf2e1d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/.github/workflows/countdown-scene.yml"
+    },
+    {
+      "original": ".github/workflows/frequency-scene.yml",
+      "sha": "2fc1ab463a0989af6e4ce713f6b59a1b2fa0d38e",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/.github/workflows/frequency-scene.yml"
+    },
+    {
+      "original": ".github/workflows/shared-scene-apps.yml",
+      "sha": "bdd5d9d7cebd39f440c0ec080de28e261d376836",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/.github/workflows/shared-scene-apps.yml"
+    },
+    {
+      "original": "Apps/frequency_background.h",
+      "sha": "1143cc267ddfb274285df1c0ade56b275aa6a099",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/Apps/frequency_background.h"
+    },
+    {
+      "original": "Apps/frequency_scene.c",
+      "sha": "4487dc12bb0b40d99b1c13b2d6ef9b61b601d348",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/Apps/frequency_scene.c"
+    },
+    {
+      "original": "Apps/frequency_scene.json",
+      "sha": "f3d76d60d65604205e1833b7e12db07e87c8254a",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/Apps/frequency_scene.json"
+    },
+    {
+      "original": "Apps/frequency_session.h",
+      "sha": "baf668731c23fd95d83ebfac854315e02e043db9",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/Apps/frequency_session.h"
+    },
+    {
+      "original": "scripts/build_frequency_scene.py",
+      "sha": "7274cc644fedcbc2244fa85a5419cd02800d7dce",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/build_frequency_scene.py"
+    },
+    {
+      "original": "scripts/build_shared_scene_apps.py",
+      "sha": "7c00c281343ecb3b52a8b3a385bb83eea619dca4",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/build_shared_scene_apps.py"
+    },
+    {
+      "original": "scripts/frequency_scene_support.py",
+      "sha": "f2e738801ef3b10edc6abe3778f940949970161f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/frequency_scene_support.py"
+    },
+    {
+      "original": "scripts/test_frequency_background.py",
+      "sha": "0956ab6897d7bb67cd29746ff0b6d783a4f545c8",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/test_frequency_background.py"
+    },
+    {
+      "original": "scripts/test_frequency_runtime.py",
+      "sha": "f18be3d6f37c878764a47cc4632107e7f2a767b0",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/test_frequency_runtime.py"
+    },
+    {
+      "original": "scripts/test_frequency_scene.py",
+      "sha": "5c09bcd182da14b4eb70ecdbce265b7f0f00c32f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/scripts/test_frequency_scene.py"
+    },
+    {
+      "original": "test/frequency_runtime/README.md",
+      "sha": "b2582140e33ce7e4fe0c9adce7183e0fe0e572c9",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_runtime/README.md"
+    },
+    {
+      "original": "test/frequency_runtime/hardware.c",
+      "sha": "0fae8028c68372c109786e7f179e5cbbeb83725d",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_runtime/hardware.c"
+    },
+    {
+      "original": "test/frequency_runtime/hooks.c",
+      "sha": "ab61a61af0ed6b6c36cd829a2c0a36802e5b4a5f",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_runtime/hooks.c"
+    },
+    {
+      "original": "test/frequency_runtime/launcher.c",
+      "sha": "64d06ce222110b86a8ee5c83a584c7267bcec6b9",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_runtime/launcher.c"
+    },
+    {
+      "original": "test/frequency_runtime/runtime_test.cpp",
+      "sha": "f6a529e4416758a29c9fec1ef526e84f3c2c832e",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_runtime/runtime_test.cpp"
+    },
+    {
+      "original": "test/frequency_scene/PRESERVATION.md",
+      "sha": "a81d19d5f67a59815e388fd5b1008618055d7465",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_scene/PRESERVATION.md"
+    },
+    {
+      "original": "test/frequency_scene/background_test.c",
+      "sha": "002e83adf493a817ff942cf9cb190145c8cf6593",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_scene/background_test.c"
+    },
+    {
+      "original": "test/frequency_scene/capability_headers_test.py",
+      "sha": "eb3d49faaf2765061d4b450fe8befe4b97876a43",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_scene/capability_headers_test.py"
+    },
+    {
+      "original": "test/frequency_scene/root_test.c",
+      "sha": "a22b174f208f54a613b0463bfe13e9593993f766",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_scene/root_test.c"
+    },
+    {
+      "original": "test/frequency_scene/session_test.c",
+      "sha": "9c62df4578d80c1921733eab36894b44020c52ad",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/test/frequency_scene/session_test.c"
+    },
+    {
+      "original": "utilities-manifest.json",
+      "sha": "069a6cff849754125c39ebc65d96eda7a2c9536e",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/frequency-generator/source/utilities-manifest.json"
+    }
+  ],
+  "original_artifacts": [
+    13068692190,
+    13067889528
+  ],
+  "evidence_status": "Originals available and pinned in the same-repository retention workflow; consult its run for terminal custody."
+}

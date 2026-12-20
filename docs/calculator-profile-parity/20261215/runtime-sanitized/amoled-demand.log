@@ -1,0 +1,15 @@
+Calculator observed result: 15
+Calculator observed result: 7
+actual Runtime Calculator 410x502 demand PASS inits=2 finis=2 actual-unloads=2 frames=51
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Calculator witness acquired=0 terminal=0 session=0 scene=0x7ffb20bdeaa0 components=0x7ffb20bdeaa0 lifecycle=0x7ffb20bdeaa0 text=15
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
+Calculator witness acquired=0 terminal=0 session=0 scene=0x7ffb208cdaa0 components=0x7ffb208cdaa0 lifecycle=0x7ffb208cdaa0 text=7
+Runtime: RTE_APP phase=entry
+Runtime: RTE_APP phase=returned
