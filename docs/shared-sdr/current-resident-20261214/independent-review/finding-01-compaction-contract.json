@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "finding": "New resident target compaction does not satisfy current cohort original-evidence contract",
+  "source_state": "development snapshot; final source qualification pending",
+  "target": {
+    "path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/development-native/first/waterfall.elf",
+    "sha256": "b5af059efa056d746a5940ad3036e9b3f545160a4c584e8343afc44c8bc1d864",
+    "bytes": 243708
+  },
+  "original": {
+    "path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/development-native/first/waterfall.full.elf",
+    "sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+    "bytes": 387364
+  },
+  "descriptor_role": 2,
+  "gate_failure": "Waterfall target: symbol evidence changes loaded ELF semantics",
+  "evidence_equal": false,
+  "program_and_header_evidence_equal": true,
+  "dynamic_symbols_equal": true,
+  "missing_sections": [
+    ".comment",
+    ".strtab",
+    ".xtensa.info"
+  ],
+  "missing_symbol_tables": [
+    ".symtab"
+  ],
+  "recommendation": "Use existing loader-metadata-v3 compaction options, keep complete original and rerun current quick_ownership without weakening it.",
+  "severity": "blocks current cohort admission; allocated-code corruption is not alleged",
+  "hardware_tested": false
+}

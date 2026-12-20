@@ -1,0 +1,131 @@
+{
+  "base": "37676235ef252d6f2c3450c12193ecec0850c9ce",
+  "paths": [
+    {
+      "path": "Apps/context_fingerprint_app.inc",
+      "sha256": "757ac801d2c2ae66f2f45b9810aec8f52c8f155811d37966bd077c1a7b47b3f1",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/context_signal_library.inc",
+      "sha256": "d7b7b04b5175231f036f17bf12594a91348230b1fdefbb8a841fea38ffac20ef",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_app_data_scope.h",
+      "sha256": "5b21f23b2505f12ef38ed1fc0e90b3c665066f639f2ccd8ca90e3b8073f69010",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_application.inc",
+      "sha256": "935409ab1a43ea7454558136570e76cb050b0050a8c9f885780f0b46851ac42d",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_background.h",
+      "sha256": "6792af20634225de59fdc4c176a471bcbbd6d9f4ff06e9de964261d1f9668cb0",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_controls.inc",
+      "sha256": "14500565170cbf2c94301adbb1be502e137982f10904236025851c5cef1a677a",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_dsp.h",
+      "sha256": "71dad410511bba28991f0e99cb88f2931c6262cabc01dbb5d9659e33a3eeee7c",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_identity.h",
+      "sha256": "068428308352e542f0494afd389f3601e867571c3fd9057c4aec693d70abcb57",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_math.h",
+      "sha256": "bc5723aa8206249f23e5809d3911009582ba83891b9db597cc15a200bb6d3fc8",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_neural.h",
+      "sha256": "b4c22ab1d48bb1c742dc1e88f0de018a79fdb09fa780262a12f91dfb36680799",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_neural_store.h",
+      "sha256": "306a42bd54d6e162e6acae03bdb9b99942040d0f303ba053b2bc0b2bddd39769",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_presentation.h",
+      "sha256": "d9989eae6813ae1c5b461d5d77b9d28ed35c6797817e8b06250073dd5fca4c6f",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_signature_app.inc",
+      "sha256": "b93b923619f61c706d369179b33bcdb1a9d60f1501bb5384ae2ff3096e1a388f",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_signature_store.h",
+      "sha256": "2347b304c85eb2618dfd4b819e4acc372d554ba381ad7e3b9b89fdbaddac5a06",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_signatures.h",
+      "sha256": "32cad5efb47468682cabdc0fdb263ecb1c27b701434f691489b1b339b49e9825",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_store.h",
+      "sha256": "faff7237d5873e234bd116e931c5398ed4147fc1a5b05a1b696172bcf1d62e44",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_temporal.h",
+      "sha256": "4f5e42b6928d9af5b49fa5a0455c0c5d8866f2f04410a9432131104a43aa277d",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_temporal_app.inc",
+      "sha256": "5defa2ffe945e920dec26fa2e6d100379c4886d8376675333c7b06926fb76f0c",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_temporal_files.h",
+      "sha256": "6efeee51858e2d0b6cbeb5b30cddaea7ebc1ca81293b35cacf31a43665d558fe",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/rf_temporal_store.h",
+      "sha256": "0d76c52c8831879799c4774daae742d99b8a59e1e7d5996bb71aceb602206370",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas.h",
+      "sha256": "05b5a3edea0ac1c91844fd3fdec73d0304d9f813c726a369ae0d0221b5bf2af7",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_adapter.inc",
+      "sha256": "55db5854be58f459f2d5e473aad6eb401f218a2cea0fd53e104d97817c4f98a8",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_adapter_test.c",
+      "sha256": "11360a70247d82ce1c056b6c04025533658a1fe6639d399672c8e081490013be",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/shared_sdr/rf_capability_canvas_test.c",
+      "sha256": "e9d009b7a0628880e0fa89e6be6710e13eac2432fce67e623f9ac87e09272aad",
+      "unchanged": true
+    },
+    {
+      "path": "Apps/waterfall.c",
+      "sha256": "ba04b1499f8de2aeb202664581e86ed39f69a48f85b0efdc87d0999269b8611a",
+      "unchanged": true
+    }
+  ],
+  "count": 25
+}

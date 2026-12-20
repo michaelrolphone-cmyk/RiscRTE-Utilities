@@ -1,0 +1,342 @@
+{
+  "pull_request": 114,
+  "original_head": "40e1e7b9402477f66fe898004f2462d6acc91bb9",
+  "reported_base": "bf1117910f6d0f0e9fd48bc2a28bc03b1f8ad61e",
+  "scope": "Exact historical source only. Active Utilities inputs are unchanged. Separate physical and current-product acceptance remain required.",
+  "files": [
+    {
+      "original": ".github/workflows/battery-scene.yml",
+      "sha": "9875f1e631f476f29b3f14cc3e5b429d95a35c65",
+      "mode": "100644",
+      "retained": ".github/workflows/battery-scene.yml"
+    },
+    {
+      "original": ".github/workflows/ble-scanner-scene.yml",
+      "sha": "58e3c92e1c874d1d2c42a00a19af94cfedefd32e",
+      "mode": "100644",
+      "retained": ".github/workflows/ble-scanner-scene.yml"
+    },
+    {
+      "original": ".github/workflows/countdown-scene.yml",
+      "sha": "caa1c4987889e8296c8bd9aba40b74d445c2110b",
+      "mode": "100644",
+      "retained": ".github/workflows/countdown-scene.yml"
+    },
+    {
+      "original": ".github/workflows/shared-scene-apps.yml",
+      "sha": "856d501c2fd993bc4a3c77b7f418664b69b3b05d",
+      "mode": "100644",
+      "retained": ".github/workflows/shared-scene-apps.yml"
+    },
+    {
+      "original": "Apps/ble_scanner_scene.c",
+      "sha": "eb65bc607bb2234c1a38e0d54f6327cdfb87cbbc",
+      "mode": "100644",
+      "retained": "Apps/ble_scanner_scene.c"
+    },
+    {
+      "original": "Apps/ble_scanner_scene.json",
+      "sha": "093d95f1a97ac9976fe021d9ccd8905cfe785916",
+      "mode": "100644",
+      "retained": "Apps/ble_scanner_scene.json"
+    },
+    {
+      "original": "Apps/ble_sensor_names.h",
+      "sha": "f0e63444e77f5a528e7be505ee7998d014ab3560",
+      "mode": "100644",
+      "retained": "Apps/ble_sensor_names.h"
+    },
+    {
+      "original": "Apps/scanner_alarm.h",
+      "sha": "4432505f4b30c10f527e1c2324dfd5da3816d207",
+      "mode": "100644",
+      "retained": "Apps/scanner_alarm.h"
+    },
+    {
+      "original": "Apps/scanner_background.h",
+      "sha": "e06b579a2589dea49c02bdbeb0c1da3368a3e6f9",
+      "mode": "100644",
+      "retained": "Apps/scanner_background.h"
+    },
+    {
+      "original": "Apps/scanner_preferences.h",
+      "sha": "c1434f08ae294b18213bd57ca6efc987c9d59391",
+      "mode": "100644",
+      "retained": "Apps/scanner_preferences.h"
+    },
+    {
+      "original": "Apps/scanner_presenter.h",
+      "sha": "dcc5dfb349d90aff65babf3e278949d002e7786e",
+      "mode": "100644",
+      "retained": "Apps/scanner_presenter.h"
+    },
+    {
+      "original": "Apps/scanner_session.h",
+      "sha": "9bcc570570e50d3854f4806b50a63628fa7af457",
+      "mode": "100644",
+      "retained": "Apps/scanner_session.h"
+    },
+    {
+      "original": "docs/BLE_SCANNER_SHARED.md",
+      "sha": "c8f384c33918d96b64f9f42f9121dd26f425766e",
+      "mode": "100644",
+      "retained": "docs/BLE_SCANNER_SHARED.md"
+    },
+    {
+      "original": "docs/qualification/scanner-key-independent-handoff.md",
+      "sha": "1a47c339797fbe9fa03f61ce60b30749dcd8f66c",
+      "mode": "100644",
+      "retained": "docs/qualification/scanner-key-independent-handoff.md"
+    },
+    {
+      "original": "docs/qualification/scanner-publish-input.md",
+      "sha": "72e67aaa9c6f44450cf6ac4818735d90838d066b",
+      "mode": "100644",
+      "retained": "docs/qualification/scanner-publish-input.md"
+    },
+    {
+      "original": "scripts/assemble_scanner_products.py",
+      "sha": "1cfcbd48528267e87db45d2ddb07ba8942c82860",
+      "mode": "100644",
+      "retained": "scripts/assemble_scanner_products.py"
+    },
+    {
+      "original": "scripts/build_scanner_scene.py",
+      "sha": "ff8ab2b05552436e7e78a9968c1c9f54ae225dc2",
+      "mode": "100644",
+      "retained": "scripts/build_scanner_scene.py"
+    },
+    {
+      "original": "scripts/build_shared_scene_apps.py",
+      "sha": "fcb18b72766f353504e3dd4668e34474fbfa7fcf",
+      "mode": "100644",
+      "retained": "scripts/build_shared_scene_apps.py"
+    },
+    {
+      "original": "scripts/scanner_home_package.py",
+      "sha": "5d1858390342d6f96e19d57c93a44eee7f2c1ce3",
+      "mode": "100644",
+      "retained": "scripts/scanner_home_package.py"
+    },
+    {
+      "original": "scripts/scanner_product_projection.py",
+      "sha": "cf5c00c616653d92f428b4bc82bfad80b53ceebe",
+      "mode": "100644",
+      "retained": "scripts/scanner_product_projection.py"
+    },
+    {
+      "original": "scripts/scanner_support.py",
+      "sha": "f300cd00114419f2ee18ed83604682071d35ba3d",
+      "mode": "100644",
+      "retained": "scripts/scanner_support.py"
+    },
+    {
+      "original": "scripts/test_scanner_alarm.py",
+      "sha": "5c337afef4a9bd19675b5234609a70e276c59cfe",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_alarm.py"
+    },
+    {
+      "original": "scripts/test_scanner_background.py",
+      "sha": "768239a34d0aa3b926d01f0cb81b2eb25fffccb2",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_background.py"
+    },
+    {
+      "original": "scripts/test_scanner_preferences.py",
+      "sha": "b081e9131c40154988df8dbbdfc68377178590ed",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_preferences.py"
+    },
+    {
+      "original": "scripts/test_scanner_presenter.py",
+      "sha": "e530bf35362571b86e5174e0d4ce401be0aa72cd",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_presenter.py"
+    },
+    {
+      "original": "scripts/test_scanner_product_admission.py",
+      "sha": "dd048f834f7cd57571a674ba3d18060eafd32ab3",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_product_admission.py"
+    },
+    {
+      "original": "scripts/test_scanner_publish_provider.py",
+      "sha": "f531d59a8766bfd29d89ae3ae9cfcf9bc4702554",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_publish_provider.py"
+    },
+    {
+      "original": "scripts/test_scanner_runtime.py",
+      "sha": "d51a29971871854978157d2b16bfcc9678b6aa15",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_runtime.py"
+    },
+    {
+      "original": "scripts/test_scanner_scene.py",
+      "sha": "72c087eff9ecadbd6df45c8dea02297d595e7f5f",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_scene.py"
+    },
+    {
+      "original": "scripts/test_scanner_session.py",
+      "sha": "83172b26aec1a47c1e60858ea3fdebeb4d9664e0",
+      "mode": "100644",
+      "retained": "scripts/test_scanner_session.py"
+    },
+    {
+      "original": "scripts/test_shared_scene_apps.py",
+      "sha": "d0598111b0f92e0cf72c9ed548603b14a4423813",
+      "mode": "100644",
+      "retained": "scripts/test_shared_scene_apps.py"
+    },
+    {
+      "original": "test/scanner_alarm/test.c",
+      "sha": "b33ab51373e3f391a648cce7743c3fea730f34b4",
+      "mode": "100644",
+      "retained": "test/scanner_alarm/test.c"
+    },
+    {
+      "original": "test/scanner_background/controller_test.c",
+      "sha": "969b3cbfa965675d9e87b4c8dd97671d1b7c93ae",
+      "mode": "100644",
+      "retained": "test/scanner_background/controller_test.c"
+    },
+    {
+      "original": "test/scanner_preferences/test.c",
+      "sha": "d541b67ab8576e69aab75fc37fe8aa502fa80850",
+      "mode": "100644",
+      "retained": "test/scanner_preferences/test.c"
+    },
+    {
+      "original": "test/scanner_presenter/presenter_test.c",
+      "sha": "c6f40331da76422359164c8fc3c399b04033a873",
+      "mode": "100644",
+      "retained": "test/scanner_presenter/presenter_test.c"
+    },
+    {
+      "original": "test/scanner_projection/native/app_data_admission_backend.h",
+      "sha": "d37ef276806ce146338e65934ee2e070a3fd6f4a",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/app_data_admission_backend.h"
+    },
+    {
+      "original": "test/scanner_projection/native/commands.json",
+      "sha": "8716523a30d3fa9968973b4953336d152f04bea5",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/commands.json"
+    },
+    {
+      "original": "test/scanner_projection/native/origins.json",
+      "sha": "ff732782c80e29f372d9b6494b5e98a4030b88bf",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/origins.json"
+    },
+    {
+      "original": "test/scanner_projection/native/watch.cpp",
+      "sha": "7075734b940e18eff56479e4968e70f7f40d4025",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/watch.cpp"
+    },
+    {
+      "original": "test/scanner_projection/native/wave-settings.h",
+      "sha": "1a1cea41e216827a8ff17e6860a3abcab981c6a9",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/wave-settings.h"
+    },
+    {
+      "original": "test/scanner_projection/native/wave.cpp",
+      "sha": "9256f9e72129e41498730b9016b7efb12f2d7028",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/wave.cpp"
+    },
+    {
+      "original": "test/scanner_projection/native/x4-settings.h",
+      "sha": "83e4dca42bc98d9f018e313e97b47722d429c094",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/x4-settings.h"
+    },
+    {
+      "original": "test/scanner_projection/native/x4.cpp",
+      "sha": "5dc066ddc1f5cbb0a7e5b940fd2e85709d4a1e57",
+      "mode": "100644",
+      "retained": "test/scanner_projection/native/x4.cpp"
+    },
+    {
+      "original": "test/scanner_projection/published-scanner-rows.json",
+      "sha": "937e50f5bf9c11f3b7529680c7307e6e5a6d6a3e",
+      "mode": "100644",
+      "retained": "test/scanner_projection/published-scanner-rows.json"
+    },
+    {
+      "original": "test/scanner_projection/test_projection.py",
+      "sha": "586639e9763900b36c0ec3584a8baa7eb3b60ca6",
+      "mode": "100644",
+      "retained": "test/scanner_projection/test_projection.py"
+    },
+    {
+      "original": "test/scanner_runtime/app.c",
+      "sha": "dc792cb92e1ef7fc8d5f766b36ed9ad4cadbe432",
+      "mode": "100644",
+      "retained": "test/scanner_runtime/app.c"
+    },
+    {
+      "original": "test/scanner_runtime/hardware.c",
+      "sha": "53172ca0c1189464e05e228aa6e5c428a21a3a20",
+      "mode": "100644",
+      "retained": "test/scanner_runtime/hardware.c"
+    },
+    {
+      "original": "test/scanner_runtime/launcher.c",
+      "sha": "95d820feba1c61666e860d3763b6c5150e9e3ac9",
+      "mode": "100644",
+      "retained": "test/scanner_runtime/launcher.c"
+    },
+    {
+      "original": "test/scanner_runtime/provider.c",
+      "sha": "c92d7f25d2d8f4dcd714efcc2cfc79ead1fe88ba",
+      "mode": "100644",
+      "retained": "test/scanner_runtime/provider.c"
+    },
+    {
+      "original": "test/scanner_runtime/runtime_test.cpp",
+      "sha": "9032a165574e043eaa0ed4ae9ee9db7dfa66be16",
+      "mode": "100644",
+      "retained": "test/scanner_runtime/runtime_test.cpp"
+    },
+    {
+      "original": "test/scanner_scene/publish_provider_test.c",
+      "sha": "0c5a560faaf280e87d1b5c0e00ea0cf9f4f500a5",
+      "mode": "100644",
+      "retained": "test/scanner_scene/publish_provider_test.c"
+    },
+    {
+      "original": "test/scanner_scene/publish_provider_transport.c",
+      "sha": "54021b01e55c455781187d64e6459c73151856df",
+      "mode": "100644",
+      "retained": "test/scanner_scene/publish_provider_transport.c"
+    },
+    {
+      "original": "test/scanner_scene/root_test.c",
+      "sha": "847441e4a5684180b5c0b2e2378de3fa9de6230b",
+      "mode": "100644",
+      "retained": "test/scanner_scene/root_test.c"
+    },
+    {
+      "original": "test/scanner_scene/session_test.c",
+      "sha": "5a64e7e09423ae1d4735ee90e1ce68ba9bf02e46",
+      "mode": "100644",
+      "retained": "test/scanner_scene/session_test.c"
+    },
+    {
+      "original": "utilities-manifest.json",
+      "sha": "225155df430ff55007d0e7ea66ee1152415a9652",
+      "mode": "100644",
+      "retained": "docs/utilities-source-history/shared-ble-scanner/source/utilities-manifest.json"
+    }
+  ],
+  "original_artifacts": [
+    13115401847
+  ],
+  "evidence_status": "Originals available and pinned in the same-repository retention workflow; consult its run for terminal custody."
+}

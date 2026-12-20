@@ -1,0 +1,260 @@
+{
+  "observations/earlier-stronger-assertion-dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "0af96d3b10745528f974f8fa4b1fe0a5ede2af1076c09be05a8cfe9509eb88f8",
+    "size_bytes": 20379,
+    "source_file": "parity-development-reviewed-normal/dependencies.json"
+  },
+  "observations/earlier-stronger-focus-assertion.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "b3e6e1f97d0cfe8da5aa64cfe7bdbbcee1a3d202d34324c6cf8289f1748f1f2c",
+    "size_bytes": 269,
+    "source_file": "parity-development-reviewed-normal/logs/watch_s3-touch-recovered-00.log"
+  },
+  "observations/excluded-runtime-repeat-normal/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "9e96265e04707b3c6098a76c13f703bc40d4c1865fcc912fbd12ff9e0136893e",
+    "size_bytes": 161270,
+    "source_file": "runtime-sanitized/dependencies.json"
+  },
+  "observations/excluded-runtime-repeat-normal/results.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "3de9933c332d0cbaa33ed4f2a76c92b24dd6b09f9321c840556b130b97f3ed96",
+    "size_bytes": 1858,
+    "source_file": "runtime-sanitized/results.json"
+  },
+  "observations/noop-focus-repro.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "0a4e87c06e1442b74a227ad7d3fff143e899ff312ba495abc4ca5423d1c0095e",
+    "size_bytes": 968,
+    "source_file": "noop-focus-repro.json"
+  },
+  "parity-normal/core.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "870fa953886de003ba5a6527c8781892de256840cda4881df0a8055c418a81ff",
+    "size_bytes": 103,
+    "source_file": "parity-normal/logs/core.log"
+  },
+  "parity-normal/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "25d31957c6f10ca8e55a9b6ffca6b7062b590ec21e8a44463ee67b24546711ad",
+    "size_bytes": 23690,
+    "source_file": "parity-normal/dependencies.json"
+  },
+  "parity-normal/reset-on-handoff.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "7d59f6ff6c6844359fbe36d7735b6846a28ed82e8c148272146aae838766e1fe",
+    "size_bytes": 197,
+    "source_file": "parity-normal/logs/reset-on-handoff.log"
+  },
+  "parity-normal/results.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "b627cc3270eaf80530ad6b4458a0276646aa42b9e9abebbfbfa85ecfa49940b7",
+    "size_bytes": 228678,
+    "source_file": "parity-normal/results.json"
+  },
+  "parity-normal/run.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "d71086d38311459b37bf486c97a421a6871f2621364b1e5c4eec5276fb884ce1",
+    "size_bytes": 1207,
+    "source_file": "parity-normal.log"
+  },
+  "parity-normal/wrong-key-dispatch.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "95d9112232365b6c6a3970e43ffdcdd376cec666f36a5524131c51ec56367e16",
+    "size_bytes": 199,
+    "source_file": "parity-normal/logs/wrong-key-dispatch.log"
+  },
+  "parity-sanitized/core.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "870fa953886de003ba5a6527c8781892de256840cda4881df0a8055c418a81ff",
+    "size_bytes": 103,
+    "source_file": "parity-sanitized/logs/core.log"
+  },
+  "parity-sanitized/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "b9672c9ce669f6d8c578f8c0c0c295a7c3da4f04def2015148ff6f2cced35373",
+    "size_bytes": 24501,
+    "source_file": "parity-sanitized/dependencies.json"
+  },
+  "parity-sanitized/reset-on-handoff.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "7d59f6ff6c6844359fbe36d7735b6846a28ed82e8c148272146aae838766e1fe",
+    "size_bytes": 197,
+    "source_file": "parity-sanitized/logs/reset-on-handoff.log"
+  },
+  "parity-sanitized/results.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "4166097280cdc750b0b4df943a6ac099dea0a396b22b5ed07a0aea2f649bc858",
+    "size_bytes": 229494,
+    "source_file": "parity-sanitized/results.json"
+  },
+  "parity-sanitized/run.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "d197606ac113f13aecd99bd158040b4a74655c356152624ff4bc187b8974c9a5",
+    "size_bytes": 1209,
+    "source_file": "parity-sanitized.log"
+  },
+  "parity-sanitized/wrong-key-dispatch.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "95d9112232365b6c6a3970e43ffdcdd376cec666f36a5524131c51ec56367e16",
+    "size_bytes": 199,
+    "source_file": "parity-sanitized/logs/wrong-key-dispatch.log"
+  },
+  "runtime-normal/amoled-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "82001e7e3f94435d6e3798471342a3307ac367ef03bed60dbe2133181ab6f609",
+    "size_bytes": 716,
+    "source_file": "baseline-runtime-normal/amoled-demand/runtime.log"
+  },
+  "runtime-normal/amoled-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "8ae1f40e46e8b6ed45f635509b17162e6f170363a9d2ea22fcc44b8d07d441ab",
+    "size_bytes": 728,
+    "source_file": "baseline-runtime-normal/amoled-retained-providers/runtime.log"
+  },
+  "runtime-normal/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "3e69e8c71b239d60037a884b21ba0627fd2b3a83cfd728b475be4295aa7b8254",
+    "size_bytes": 161384,
+    "source_file": "baseline-runtime-normal/dependencies.json"
+  },
+  "runtime-normal/paper-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "7a1abd77964c209dbe3f8ca32f679a8ff70ae938788d201b208157e074cb7c1f",
+    "size_bytes": 716,
+    "source_file": "baseline-runtime-normal/paper-demand/runtime.log"
+  },
+  "runtime-normal/paper-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "2eb8877552d01775e6e2748c7bc16e33f2e39f1717373dcd95e4656f7fe2ce8e",
+    "size_bytes": 728,
+    "source_file": "baseline-runtime-normal/paper-retained-providers/runtime.log"
+  },
+  "runtime-normal/results.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "1a43ad7fd3a54865aaec2e3a2d9d2e063aec116c5f9b9753c5216124cff15aaa",
+    "size_bytes": 1858,
+    "source_file": "baseline-runtime-normal/results.json"
+  },
+  "runtime-normal/watch-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "c0f3ee1eb06bc31ec236ffff3d5356b9a02f4b1ed4728d19c7df775a96e40fe8",
+    "size_bytes": 716,
+    "source_file": "baseline-runtime-normal/watch-demand/runtime.log"
+  },
+  "runtime-normal/watch-no-ui.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "3f921e1a54026ed4adf776b11164edf7ab88723b7d03fe53d2a10d863d6dbcdc",
+    "size_bytes": 748,
+    "source_file": "baseline-runtime-normal/watch-no-ui/runtime.log"
+  },
+  "runtime-normal/watch-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "d319e3fe30eec3e0dde39d9c02beec694271b813ea9d09f6e5b8eb2b9acdb4ce",
+    "size_bytes": 728,
+    "source_file": "baseline-runtime-normal/watch-retained-providers/runtime.log"
+  },
+  "runtime-sanitized/amoled-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "415e8bbb7e218873176ccc62c44c6e0b686abb5c5d16043703e8d42d125b2b6d",
+    "size_bytes": 716,
+    "source_file": "runtime-asan-ubsan/amoled-demand/runtime.log"
+  },
+  "runtime-sanitized/amoled-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "9d8890ba8a1a18fe5986484d60ef07e254801a25515a2493376876308d5b714d",
+    "size_bytes": 728,
+    "source_file": "runtime-asan-ubsan/amoled-retained-providers/runtime.log"
+  },
+  "runtime-sanitized/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "6c740e6a8c97a6da7c07f60de9fcad52fff41ef51fc55bb9d3fd48a9b4bd8d22",
+    "size_bytes": 163417,
+    "source_file": "runtime-asan-ubsan/dependencies.json"
+  },
+  "runtime-sanitized/paper-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "a8026cba6fd6dae3dfa51e59de5648f903292bed546281c4327780f1dfb63940",
+    "size_bytes": 716,
+    "source_file": "runtime-asan-ubsan/paper-demand/runtime.log"
+  },
+  "runtime-sanitized/paper-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "38a7282420d2dbdb56c184d75380b2c98e003b9af9704b966f162eb18ed9de61",
+    "size_bytes": 728,
+    "source_file": "runtime-asan-ubsan/paper-retained-providers/runtime.log"
+  },
+  "runtime-sanitized/results.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "eb2752294556b926dc2d25ce9d02583e6a7738fba3c0ffa9751d39c1573b707f",
+    "size_bytes": 1857,
+    "source_file": "runtime-asan-ubsan/results.json"
+  },
+  "runtime-sanitized/run.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "f9718187aeeffabb390484d9df7f8bae1b5b3649f3f45cd558636bf737ef596f",
+    "size_bytes": 5080,
+    "source_file": "runtime-asan-ubsan.log"
+  },
+  "runtime-sanitized/watch-demand.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "08cd6b48f84f10ec4b22a5e726e15337930f657cd54820137ecf96429aa35420",
+    "size_bytes": 716,
+    "source_file": "runtime-asan-ubsan/watch-demand/runtime.log"
+  },
+  "runtime-sanitized/watch-no-ui.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "3f921e1a54026ed4adf776b11164edf7ab88723b7d03fe53d2a10d863d6dbcdc",
+    "size_bytes": 748,
+    "source_file": "runtime-asan-ubsan/watch-no-ui/runtime.log"
+  },
+  "runtime-sanitized/watch-retained-providers.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "27a77f95a00dbfccdaace4686e5f80c92fe66d09b28def37c6308fdb8f0318ab",
+    "size_bytes": 728,
+    "source_file": "runtime-asan-ubsan/watch-retained-providers/runtime.log"
+  },
+  "scene-sanitized.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "61a6352a7d26c03f94383983101667d95c8be1c3c61631f5bd9577a10dd9275a",
+    "size_bytes": 957,
+    "source_file": "scene-sanitized.log"
+  },
+  "target/build.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "d00ab3c1bd4ed8a386dfa2c01e618d1f06dd1a148d76fa8adbedeaba6fbcf4eb",
+    "size_bytes": 122,
+    "source_file": "target-calculator.log"
+  },
+  "target/calculator.elf": {
+    "retention": "exact unchanged bytes",
+    "sha256": "6d45421d2a93312e1a4c1b1eb6e2922df2ba4b01f061d34571747e7be790f4a5",
+    "size_bytes": 14000,
+    "source_file": "target-calculator/packages/calculator/calculator.elf"
+  },
+  "target/calculator.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "8ab7f48da7e47ce97176c08adc80052befb382202a560591c57beaa8ccfdd138",
+    "size_bytes": 294,
+    "source_file": "target-calculator/packages/calculator/calculator.json"
+  },
+  "target/compiler-install.log": {
+    "retention": "exact unchanged bytes",
+    "sha256": "ede4cb433f159184664bc20d5dd67e6b1bb151779a4d336085c977a05e6aa066",
+    "size_bytes": 1954,
+    "source_file": "toolchain-install.log"
+  },
+  "target/dependencies.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "34978d0c75ca20d63c54d17d7d6e09f3f22f81e805445908f24d5a9d160b235f",
+    "size_bytes": 17178,
+    "source_file": "target-calculator/dependencies.json"
+  },
+  "target/packages.json": {
+    "retention": "exact unchanged bytes",
+    "sha256": "7697e56cf659f34458de73087cad3acb4b93c0851a72b84ecadce7276543cca3",
+    "size_bytes": 49185,
+    "source_file": "target-calculator/packages.json"
+  }
+}

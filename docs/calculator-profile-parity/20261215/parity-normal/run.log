@@ -1,0 +1,29 @@
+watch_s3: touch/buttons recovered and additional core sequences passed
+waveshare_amoled: touch/buttons recovered and additional core sequences passed
+waveshare_landscape: touch/buttons recovered and additional core sequences passed
+x4_paper: touch/buttons recovered and additional core sequences passed
+{
+  "cohorts": {
+    "recovered": {
+      "vectors": 16,
+      "cases": 128,
+      "state_preserving_layout_refreshes": 1176
+    },
+    "additional_core_sequences": {
+      "vectors": 13,
+      "cases": 104,
+      "state_preserving_layout_refreshes": 880
+    }
+  },
+  "negative_controls": 2,
+  "provider_observations": {
+    "immediate_focus_redraw": {
+      "status": "observed_gap",
+      "deferred_focus_renders": 44,
+      "description": "Before the tested refresh, an action that leaves the visible document unchanged can move logical focus without repainting its highlight. Both new renders in every change/restore cycle must have correct focus.",
+      "boundary": "Existing selected System provider; not repaired or classified as device qualification by this Utilities test port"
+    }
+  },
+  "sanitize": false,
+  "report": "/workspace/scratch/f4a7efb34e48/evidence/parity-normal/results.json"
+}

@@ -1,0 +1,581 @@
+{
+  "schema": 1,
+  "id": "waterfall-current-resident-component-20261214",
+  "observed_at": "2026-12-14T08:26:32Z",
+  "scope": "Current unchanged RF controller through resident-only shared canvas adapter; native and host component qualification only.",
+  "tested_source": {
+    "local_commit": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+    "tree": "39ea6e7a5944ea95c60c2b227f1b814ef80f8741",
+    "base": "37676235ef252d6f2c3450c12193ecec0850c9ce",
+    "clean": true
+  },
+  "native": {
+    "complete_repeat_identical": true,
+    "compact_bytes": 244876,
+    "compact_sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+    "original_bytes": 387364,
+    "original_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+    "manifest_sha256": "b3ac81d889edae518cc4975831f0ac122eac2f635abeca0b32bd7cb5393a53d4",
+    "descriptor": [
+      1,
+      16,
+      2,
+      0
+    ],
+    "no_embedded_quick": true,
+    "gate": "Unchanged System aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4 quick_ownership with explicit full original; broader compaction semantics equal."
+  },
+  "component_gates": {
+    "native_repeat": "passed",
+    "current_controller_canvas_scenarios": 144,
+    "normal_and_sanitized_geometry_profiles": 56,
+    "scenario_definitions": 72,
+    "binding_and_custody_binaries": 6,
+    "selected_runtime_original_and_compact_admissions": 4,
+    "negative_controls_per_admission": [
+      "missing Runtime import",
+      "unsafe execution state",
+      "corrupt ELF header"
+    ],
+    "actual_runtime_shell_cases": 58,
+    "actual_runtime_policy_cases": 50,
+    "selected_runtime": "712ecc3f894dba99d9c9638941778a82f5856b97",
+    "independent_review": "accepted for component source",
+    "independent_extra_canvas_runs": 10,
+    "independent_contract_binaries": 6,
+    "independent_target_admissions": 4
+  },
+  "controller_preservation": {
+    "production_family_files_unchanged": 25,
+    "frozen_recipe_and_lock": [
+      {
+        "path": "scripts/build_shared_sdr.py",
+        "sha256": "d731934a2c2f4ed2127650f24e1739c74df9574f496ca678bf7bd6ce904547e7",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/materialize_adapter.py",
+        "sha256": "fedd8d2cd52ea7df001b3eb41c14bf3f9ec3377906f517c64458a6b42be2f279",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/materialize_lifecycle.py",
+        "sha256": "f30f58a73efc393a5d488c73d35cca5549340fa8d1e5a67f13f153db62cfce46",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/materialize_sleep.py",
+        "sha256": "ac7646629aa4371e1b89b423ff86a395ed16a8a3c201925302b9380a86117156",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/lifecycle_recipe.json",
+        "sha256": "18c20935d8e79023a9d533e754075c868a0e2d2d69e27491441a45dbb609e7e6",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/sleep_recipe.json",
+        "sha256": "56a69b071ff43e7e862cfbcb3c853e5b29498440377c07ce06f090d0120344e8",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "Apps/shared_sdr/waterfall.json",
+        "sha256": "c075a9767840030c4523ac0bc61b435ae78a61a1d103450b2fff427602ef403b",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "test/shared_input_parity/rf-stages-v1.json",
+        "sha256": "b58c25fbb745f79e458dde03a562eaf8786eeb7b279c35badf01b8604ad11748",
+        "unchanged_from_base": true
+      }
+    ],
+    "current_predecessor_equal_profiles": 9,
+    "current_behavior_tests": 9,
+    "default_historical_literal_check": {
+      "exit_code": 1,
+      "matching_profiles": 0,
+      "source_commit": "9154b70b694645ffa9b83c3b6df507eea6d1e474",
+      "rejection_preserved": true
+    },
+    "current_stage_locked_gate": {
+      "exit_code": 1,
+      "result": "failed locally",
+      "failure": "waterfall.c []: historical-to-reviewed changed",
+      "measured_before_clean_commit": true,
+      "candidate_and_predecessor_equal": true,
+      "lock_unchanged": true,
+      "complete_environment_attribution_proven": false,
+      "hosted_gate": "not observed in this checkpoint"
+    }
+  },
+  "resolved_review_finding": {
+    "early_compact_sha256": "b5af059efa056d746a5940ad3036e9b3f545160a4c584e8343afc44c8bc1d864",
+    "early_compaction_gate_result": "rejected",
+    "replacement": "Approved objcopy removes .xt.lit/.xt.prop and discards only locals; original retained; unchanged existing gate passes."
+  },
+  "lifecycle": {
+    "controls": "Existing app_before_launch stops capture; model, history, selection and navigation remain. Explicit Start resumes capture.",
+    "pending_controls": "Deferred until frame/input/peripheral ownership quiesces; BUSY preserves request; unknown/retained replies fence I/O.",
+    "home": "Resident default.elf resume, no foreground launch",
+    "back": "Existing springboard.elf route",
+    "old_runtime": "Clean refusal makes resident foreground unavailable; no local Quick fallback"
+  },
+  "open_boundaries": [
+    "Pinned canvas provider is single-session. Home and Waterfall retain sessions; actual shared-provider Home/Waterfall/Controls cycle requires separately qualified System correction.",
+    "Exact product policy, grants, routes, inventory selection and full app catalog are not changed or qualified by this component.",
+    "Frozen stage hashes failed locally; host compiler/libc declarations participate, but full mismatch cause is not proven. Hosted immutable lock gate remains separate."
+  ],
+  "target_instruction_execution": false,
+  "emulator_tested": false,
+  "hardware_tested": false,
+  "installed": false,
+  "product_selection_qualified": false,
+  "all_application_unification_complete": false,
+  "receipts": {
+    "native/receipt.json": {
+      "sha256": "cf52001f6e44f8fd488f970eef5277eadef3c72f055da15825f0034e414e51bd",
+      "bytes": 99507,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/receipt.json"
+    },
+    "native/first/build.json": {
+      "sha256": "80a97eca9e415a5b53b1af846d7c6040db18af81e65eb1d78d8346d65105b114",
+      "bytes": 46995,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/first/build.json"
+    },
+    "native/repeat/build.json": {
+      "sha256": "f6a8a95fe65357eb63aafa8df46c5610a878b6150e969b4c8ce9395a94d5eb07",
+      "bytes": 47114,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native/repeat/build.json"
+    },
+    "host/evidence.json": {
+      "sha256": "b56d3dadd21d2ba4675f08d2beebe70271fd112a7969d5930d9353b44c4d5b09",
+      "bytes": 186413,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host/evidence.json"
+    },
+    "target/receipt.json": {
+      "sha256": "37c69908489e35d7e9402bc606150a0a68744df67c0af3079aa468e8f9d1236c",
+      "bytes": 12509,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/receipt.json"
+    },
+    "runtime-contracts/results.json": {
+      "sha256": "2e9532fd575f6f1434c4f34f45a662258b783b86d2c4abfe61201b649dea6d24",
+      "bytes": 6516,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/runtime-contracts/results.json"
+    },
+    "current-stage/evidence.json": {
+      "sha256": "9f491c0fd1b71a34bb7c24f4d6613c7c6988ed342b09b7f2d3c3d6f2526e4fd7",
+      "bytes": 51029,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/evidence.json"
+    },
+    "strict-historical/evidence.json": {
+      "sha256": "214a477e04c08def48e4147c6ddf733eed215268e14fabfe1a4b226ac731066b",
+      "bytes": 50975,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/evidence.json"
+    },
+    "parity-environment/receipt.json": {
+      "sha256": "e3d63e42a31b239308c0b34572bd0122778faeec7dceb8801067cb48b0c8c9e5",
+      "bytes": 2969,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/parity-environment/receipt.json"
+    },
+    "parity-environment/frozen-job-141229040694.log": {
+      "sha256": "357efd76118c1da30a7e878f3be68b032084ff7618522b62b03ca9aa02427470",
+      "bytes": 91496,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/parity-environment/frozen-job-141229040694.log"
+    },
+    "current-controller-preservation.json": {
+      "sha256": "ad78136e2b84ccaaf9891b603b15746f8f64b2092506be967983ba17a2f8ce72",
+      "bytes": 4190,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-controller-preservation.json"
+    },
+    "rejected-development-strip.json": {
+      "sha256": "a8d29b7d275f40df8dc0c4acfde352b9f9a361bb80b6e90c2d0ece25805f11ad",
+      "bytes": 862,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/rejected-development-strip.json"
+    },
+    "native.log": {
+      "sha256": "54822ddb2179dcd88671891691e03733c091ac6a6f6be2ae2bb070606d9eef2d",
+      "bytes": 354,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/native.log"
+    },
+    "host.log": {
+      "sha256": "e36099e3dd20e4d4f606e80152adc0036008d138b82d09097178cefc3cd79508",
+      "bytes": 16094,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/host.log"
+    },
+    "target.log": {
+      "sha256": "f6cb662c94e12ab70bf699bd0fdc96b2bb695d9cd43a9ad690b5ce071d194863",
+      "bytes": 242,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target.log"
+    },
+    "current-stage.log": {
+      "sha256": "2cb6deb492de7b228b980b9cdf42db938412bc0c7d90f7d003c31f3b23e8640d",
+      "bytes": 26434,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage.log"
+    },
+    "strict-historical.log": {
+      "sha256": "b1579eeb83303a6b00a651c9010afef3871ca6653e7c2c2ee90da22c419baead",
+      "bytes": 27706,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical.log"
+    },
+    "target/sanitized/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/compile.log"
+    },
+    "target/sanitized/compact.log": {
+      "sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "bytes": 90,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/compact.log"
+    },
+    "target/sanitized/original.log": {
+      "sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "bytes": 90,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/original.log"
+    },
+    "target/sanitized/validator.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/sanitized/validator.log"
+    },
+    "target/normal/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/compile.log"
+    },
+    "target/normal/compact.log": {
+      "sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "bytes": 90,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/compact.log"
+    },
+    "target/normal/original.log": {
+      "sha256": "7c922cfa7798922d35af68414267d4f5f0d68768abeec62ce3399bdda1911b26",
+      "bytes": 90,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/original.log"
+    },
+    "target/normal/validator.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/target/normal/validator.log"
+    },
+    "runtime-contracts/run_resident_policy_test.log": {
+      "sha256": "b7a1f0229d998d9f94e582996cfc1d082615037f0421b85a7ef01657d755bc25",
+      "bytes": 1465,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/runtime-contracts/run_resident_policy_test.log"
+    },
+    "runtime-contracts/run_resident_shell_test.log": {
+      "sha256": "6643e9540dd1de2a877bc560f519a2da14ac3f867efc1ab1a4054ef57e078e45",
+      "bytes": 966,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/runtime-contracts/run_resident_shell_test.log"
+    },
+    "runtime-contracts/run_resident_shell_test-san.log": {
+      "sha256": "6643e9540dd1de2a877bc560f519a2da14ac3f867efc1ab1a4054ef57e078e45",
+      "bytes": 966,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/runtime-contracts/run_resident_shell_test-san.log"
+    },
+    "runtime-contracts/run_resident_policy_test-san.log": {
+      "sha256": "b7a1f0229d998d9f94e582996cfc1d082615037f0421b85a7ef01657d755bc25",
+      "bytes": 1465,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/runtime-contracts/run_resident_policy_test-san.log"
+    },
+    "current-stage/rf-app-data-scope-asan.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-app-data-scope-asan.log"
+    },
+    "current-stage/rf-app-data-scope-normal.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-app-data-scope-normal.log"
+    },
+    "current-stage/rf-watch-normal.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-watch-normal.log"
+    },
+    "current-stage/audio_spectrum-f4208ba2e7b7-reviewed-to-predecessor.diff": {
+      "sha256": "a98050ee6455357e707769d073fb8d96d9b1616c1b62994b9ac9acf40f3206c7",
+      "bytes": 1463,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-f4208ba2e7b7-reviewed-to-predecessor.diff"
+    },
+    "current-stage/waterfall-493fe204be6e-historical-to-reviewed.diff": {
+      "sha256": "91714f84730d9ba1fa97fd5728b51449760971e6f6d552b675a2b82b335cf6d6",
+      "bytes": 21689,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-493fe204be6e-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-0b33706b1d95-reviewed-to-predecessor.diff": {
+      "sha256": "a22b97eb5eb267bbe6fa909fc264de916fc305083b1251f028fbe0584d831e0f",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-0b33706b1d95-reviewed-to-predecessor.diff"
+    },
+    "current-stage/rf-continuous-resident-home-asan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-continuous-resident-home-asan.log"
+    },
+    "current-stage/rf-watch-ubsan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-watch-ubsan.log"
+    },
+    "current-stage/rf-continuous-resident-home-normal.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-continuous-resident-home-normal.log"
+    },
+    "current-stage/rf-watch-asan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-watch-asan.log"
+    },
+    "current-stage/waterfall-52bcc5f42246-reviewed-to-predecessor.diff": {
+      "sha256": "f280ffc7c441e2828431a09a0271db843fe2d0f621ff97c138079e6847bd492b",
+      "bytes": 20868,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-52bcc5f42246-reviewed-to-predecessor.diff"
+    },
+    "current-stage/waterfall-52bcc5f42246-historical-to-reviewed.diff": {
+      "sha256": "11201ef18a0387df2b912b3fba9a0fdbc99e81743f4e671ed30b036fb83c3e02",
+      "bytes": 21812,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-52bcc5f42246-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-4f53cda18c2b-historical-to-reviewed.diff": {
+      "sha256": "62f2e08dae0d0ae70f4aa64d7b6298f173d754b06738354ffb3fbd38d251ae40",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-4f53cda18c2b-historical-to-reviewed.diff"
+    },
+    "current-stage/rf-continuous-resident-home-ubsan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-continuous-resident-home-ubsan.log"
+    },
+    "current-stage/audio_spectrum-493fe204be6e-reviewed-to-predecessor.diff": {
+      "sha256": "53fc45e506432963aecb82bca72318f60bc2e2630038c503a2cfb283ca612571",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-493fe204be6e-reviewed-to-predecessor.diff"
+    },
+    "current-stage/audio_spectrum-0b33706b1d95-historical-to-reviewed.diff": {
+      "sha256": "8b0cda455fac8780e4ba39c78e7d59dfb1f6d874b3aa9c733b80fa83a2f8a15e",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-0b33706b1d95-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-53c571135afb-historical-to-reviewed.diff": {
+      "sha256": "e85ef698c17ff28a971987b12286603f52845b5f3ce8cdd2b1e8e4348e1562fc",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-53c571135afb-historical-to-reviewed.diff"
+    },
+    "current-stage/rf-app-data-scope-ubsan.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/rf-app-data-scope-ubsan.log"
+    },
+    "current-stage/audio_spectrum-52bcc5f42246-historical-to-reviewed.diff": {
+      "sha256": "f7d02b89f4a8f73789fff20953a61e02a70fbbee5168008baf9bca224fa5f134",
+      "bytes": 8658,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-52bcc5f42246-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-53c571135afb-reviewed-to-predecessor.diff": {
+      "sha256": "771c1559c5c782ed656d5d9830d07a0038839302a370386ab7d80cfca1fd9eb0",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-53c571135afb-reviewed-to-predecessor.diff"
+    },
+    "current-stage/waterfall-4f53cda18c2b-historical-to-reviewed.diff": {
+      "sha256": "42147d0cf31d2d088dd6d0557d5f3ee3a20711a291d82187e099702a48c200c9",
+      "bytes": 21689,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-4f53cda18c2b-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-493fe204be6e-historical-to-reviewed.diff": {
+      "sha256": "350d40f6d3f9a99d564792b1ae0b389b01c4d0f9a58eb1bf78522af7b3d482d7",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-493fe204be6e-historical-to-reviewed.diff"
+    },
+    "current-stage/audio_spectrum-4f53cda18c2b-reviewed-to-predecessor.diff": {
+      "sha256": "2834333d06eccaa935d959c8a06efffdcc5fdb80c8cb5022ccf17f8bdb7e2f3d",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-4f53cda18c2b-reviewed-to-predecessor.diff"
+    },
+    "current-stage/audio_spectrum-52bcc5f42246-reviewed-to-predecessor.diff": {
+      "sha256": "c4e63cd73cde17b4c901348ded5ccab0fe46a60cfccc3c3a6ed5bd59b02e8993",
+      "bytes": 1459,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-52bcc5f42246-reviewed-to-predecessor.diff"
+    },
+    "current-stage/waterfall-493fe204be6e-reviewed-to-predecessor.diff": {
+      "sha256": "37aa85fcf033257ecf29cf7577cdb197cbe9eb7912ad0416e148899b71e27e64",
+      "bytes": 20753,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-493fe204be6e-reviewed-to-predecessor.diff"
+    },
+    "current-stage/waterfall-4f53cda18c2b-reviewed-to-predecessor.diff": {
+      "sha256": "5d1fa38e2e6a7b667d2858dfa324fca27b1047f72ed8dfb0e24064a8bb7d5dbb",
+      "bytes": 20753,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/waterfall-4f53cda18c2b-reviewed-to-predecessor.diff"
+    },
+    "current-stage/audio_spectrum-f4208ba2e7b7-historical-to-reviewed.diff": {
+      "sha256": "b13db17b2cd33cb1aef9163f93f65b455d67d4456879ebe7acd9a8ced020e14d",
+      "bytes": 8661,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/audio_spectrum-f4208ba2e7b7-historical-to-reviewed.diff"
+    },
+    "strict-historical/rf-app-data-scope-asan.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-app-data-scope-asan.log"
+    },
+    "strict-historical/rf-app-data-scope-normal.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-app-data-scope-normal.log"
+    },
+    "strict-historical/rf-watch-normal.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-watch-normal.log"
+    },
+    "strict-historical/audio_spectrum-f4208ba2e7b7-reviewed-to-predecessor.diff": {
+      "sha256": "a98050ee6455357e707769d073fb8d96d9b1616c1b62994b9ac9acf40f3206c7",
+      "bytes": 1463,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-f4208ba2e7b7-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/waterfall-493fe204be6e-historical-to-reviewed.diff": {
+      "sha256": "91714f84730d9ba1fa97fd5728b51449760971e6f6d552b675a2b82b335cf6d6",
+      "bytes": 21689,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-493fe204be6e-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-0b33706b1d95-reviewed-to-predecessor.diff": {
+      "sha256": "a22b97eb5eb267bbe6fa909fc264de916fc305083b1251f028fbe0584d831e0f",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-0b33706b1d95-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/rf-continuous-resident-home-asan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-continuous-resident-home-asan.log"
+    },
+    "strict-historical/rf-watch-ubsan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-watch-ubsan.log"
+    },
+    "strict-historical/rf-continuous-resident-home-normal.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-continuous-resident-home-normal.log"
+    },
+    "strict-historical/rf-watch-asan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-watch-asan.log"
+    },
+    "strict-historical/waterfall-52bcc5f42246-reviewed-to-predecessor.diff": {
+      "sha256": "f280ffc7c441e2828431a09a0271db843fe2d0f621ff97c138079e6847bd492b",
+      "bytes": 20868,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-52bcc5f42246-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/waterfall-52bcc5f42246-historical-to-reviewed.diff": {
+      "sha256": "11201ef18a0387df2b912b3fba9a0fdbc99e81743f4e671ed30b036fb83c3e02",
+      "bytes": 21812,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-52bcc5f42246-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-4f53cda18c2b-historical-to-reviewed.diff": {
+      "sha256": "62f2e08dae0d0ae70f4aa64d7b6298f173d754b06738354ffb3fbd38d251ae40",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-4f53cda18c2b-historical-to-reviewed.diff"
+    },
+    "strict-historical/rf-continuous-resident-home-ubsan.log": {
+      "sha256": "290466951f43c52917587465aa8a82ef7fe0ca8ffed39e9722dda8b2ea5a3675",
+      "bytes": 421,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-continuous-resident-home-ubsan.log"
+    },
+    "strict-historical/audio_spectrum-493fe204be6e-reviewed-to-predecessor.diff": {
+      "sha256": "53fc45e506432963aecb82bca72318f60bc2e2630038c503a2cfb283ca612571",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-493fe204be6e-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/audio_spectrum-0b33706b1d95-historical-to-reviewed.diff": {
+      "sha256": "8b0cda455fac8780e4ba39c78e7d59dfb1f6d874b3aa9c733b80fa83a2f8a15e",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-0b33706b1d95-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-53c571135afb-historical-to-reviewed.diff": {
+      "sha256": "e85ef698c17ff28a971987b12286603f52845b5f3ce8cdd2b1e8e4348e1562fc",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-53c571135afb-historical-to-reviewed.diff"
+    },
+    "strict-historical/rf-app-data-scope-ubsan.log": {
+      "sha256": "d1ffe33b4f4a88f99131ee1de24f31fd1804a5191bfb59204d7f0feeb85fbcf2",
+      "bytes": 129,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/rf-app-data-scope-ubsan.log"
+    },
+    "strict-historical/audio_spectrum-52bcc5f42246-historical-to-reviewed.diff": {
+      "sha256": "f7d02b89f4a8f73789fff20953a61e02a70fbbee5168008baf9bca224fa5f134",
+      "bytes": 8658,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-52bcc5f42246-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-53c571135afb-reviewed-to-predecessor.diff": {
+      "sha256": "771c1559c5c782ed656d5d9830d07a0038839302a370386ab7d80cfca1fd9eb0",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-53c571135afb-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/waterfall-4f53cda18c2b-historical-to-reviewed.diff": {
+      "sha256": "42147d0cf31d2d088dd6d0557d5f3ee3a20711a291d82187e099702a48c200c9",
+      "bytes": 21689,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-4f53cda18c2b-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-493fe204be6e-historical-to-reviewed.diff": {
+      "sha256": "350d40f6d3f9a99d564792b1ae0b389b01c4d0f9a58eb1bf78522af7b3d482d7",
+      "bytes": 8539,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-493fe204be6e-historical-to-reviewed.diff"
+    },
+    "strict-historical/audio_spectrum-4f53cda18c2b-reviewed-to-predecessor.diff": {
+      "sha256": "2834333d06eccaa935d959c8a06efffdcc5fdb80c8cb5022ccf17f8bdb7e2f3d",
+      "bytes": 1346,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-4f53cda18c2b-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/audio_spectrum-52bcc5f42246-reviewed-to-predecessor.diff": {
+      "sha256": "c4e63cd73cde17b4c901348ded5ccab0fe46a60cfccc3c3a6ed5bd59b02e8993",
+      "bytes": 1459,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-52bcc5f42246-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/waterfall-493fe204be6e-reviewed-to-predecessor.diff": {
+      "sha256": "37aa85fcf033257ecf29cf7577cdb197cbe9eb7912ad0416e148899b71e27e64",
+      "bytes": 20753,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-493fe204be6e-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/waterfall-4f53cda18c2b-reviewed-to-predecessor.diff": {
+      "sha256": "5d1fa38e2e6a7b667d2858dfa324fca27b1047f72ed8dfb0e24064a8bb7d5dbb",
+      "bytes": 20753,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/waterfall-4f53cda18c2b-reviewed-to-predecessor.diff"
+    },
+    "strict-historical/audio_spectrum-f4208ba2e7b7-historical-to-reviewed.diff": {
+      "sha256": "b13db17b2cd33cb1aef9163f93f65b455d67d4456879ebe7acd9a8ced020e14d",
+      "bytes": 8661,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/strict-historical/audio_spectrum-f4208ba2e7b7-historical-to-reviewed.diff"
+    },
+    "independent-review/review-9154b70.json": {
+      "sha256": "04ca1a7785795e51264eccd2f097fd24504a6958be8b175b28dfe1fa854de86c",
+      "bytes": 5111,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/review-9154b70.json"
+    },
+    "independent-review/finding-01-compaction-contract.json": {
+      "sha256": "aa714a3a3294a069471215e2eb067cd5f7f349826624f499ede8a64befa08f42",
+      "bytes": 1314,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/finding-01-compaction-contract.json"
+    },
+    "independent-review/host-9154b70/evidence.json": {
+      "sha256": "303832ec219da6476127d95de7195f7c57fad02a7c0946d2482a8363e7a14888",
+      "bytes": 43179,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/host-9154b70/evidence.json"
+    },
+    "independent-review/target-9154b70/receipt.json": {
+      "sha256": "b9550da2da99bfbc4b8fb153785f6d57d0c999545236b7f8d48e1d5c637c373f",
+      "bytes": 12671,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/waterfall-independent-review/target-9154b70/receipt.json"
+    },
+    "parity-environment/host-header-participation.json": {
+      "sha256": "0347272d9aef1a2fa8045d472d95e3054f1cb466b2df5d1a42618bd10295505c",
+      "bytes": 6488,
+      "observed_path": "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/rf-host-header-attribution/receipt.json"
+    },
+    "host/retained-logs.json": {
+      "sha256": "8a99606b2619d4d0a462190344874a8a70be3ee9ad0234d3b2dc3967bcb2bbda",
+      "bytes": 150530,
+      "observed_path": "Archive of the indexed local host log bytes; original paths and hashes retained inside."
+    }
+  }
+}

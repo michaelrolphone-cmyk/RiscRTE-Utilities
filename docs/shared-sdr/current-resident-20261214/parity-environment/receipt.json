@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "claim": "Host C compiler and libc headers enter the parity token stream; complete attribution of all frozen mismatch causes remains unproved. Immutable stage failure is retained.",
+  "local": {
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "compiler": {
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "libc": {
+      "command": [
+        "ldd",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "ldd (Debian GLIBC 2.41-12+deb13u6) 2.41\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n",
+      "stderr": ""
+    },
+    "package_database": {
+      "command": [
+        "dpkg-query",
+        "-W",
+        "gcc",
+        "gcc-14",
+        "libc6-dev",
+        "libc6"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "dpkg-query: no packages found matching gcc\ndpkg-query: no packages found matching gcc-14\ndpkg-query: no packages found matching libc6-dev\ndpkg-query: no packages found matching libc6\n"
+    }
+  },
+  "historical": {
+    "workflow_run": 46225347144,
+    "job": 141229040694,
+    "os": "Ubuntu 24.04.5",
+    "image": "ubuntu-24.04",
+    "image_version": "20261122.23.1",
+    "image_manifest": "https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md",
+    "retained_log": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/parity-environment/frozen-job-141229040694.log",
+    "retained_log_sha256": "357efd76118c1da30a7e878f3be68b032084ff7618522b62b03ca9aa02427470",
+    "old_preprocessed_stream_available": false
+  },
+  "header_participation_receipt": "/workspace/scratch/54ebd8356555/validation/x4-original-provenance/rf-host-header-attribution/receipt.json",
+  "header_participation_sha256": "0347272d9aef1a2fa8045d472d95e3054f1cb466b2df5d1a42618bd10295505c",
+  "frozen_lock_sha256": "b58c25fbb745f79e458dde03a562eaf8786eeb7b279c35badf01b8604ad11748",
+  "current_replay": "/workspace/scratch/54ebd8356555/validation/waterfall-resident-20261214/current-stage/evidence.json",
+  "current_replay_sha256": "9f491c0fd1b71a34bb7c24f4d6613c7c6988ed342b09b7f2d3c3d6f2526e4fd7",
+  "frozen_stage_passed_locally": false
+}

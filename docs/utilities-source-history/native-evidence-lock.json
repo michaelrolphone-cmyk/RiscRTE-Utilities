@@ -1,0 +1,159 @@
+{
+  "scope": "Retain exact previously hosted same-repository CI evidence. No release, deployment, or new qualification.",
+  "inputs": [
+    {
+      "id": 13074660570,
+      "run": 41283174693,
+      "sha": "40cbe0739ebc5cfddae238835a9e5fdbd6836e75",
+      "name": "ble-buttons-7586d4e83b8b11cef7ec7d7870315037f1e5b89e",
+      "bytes": 47632541,
+      "digest": "sha256:2c94b0233e9ceeae66191fe983854be4f507c9ad8dbc4532b1c370e1a4e4cc6d",
+      "expires_at": "2026-12-01T07:04:04Z",
+      "workflow": ".github/workflows/ble-buttons-scene.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13066788348,
+      "run": 41264939650,
+      "sha": "5865f44af867a9c85e04609b4c62a7620a394576",
+      "name": "audio-spectrum-9bf1f099e703adcf467df7d66483de2c0353e80a",
+      "bytes": 77004985,
+      "digest": "sha256:5acc4120b19b6e6c00991de0032f3e6d8a367be701f5cd3700f406798c249040",
+      "expires_at": "2026-12-01T02:24:30Z",
+      "workflow": ".github/workflows/audio-spectrum-scene.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13068692190,
+      "run": 41269604740,
+      "sha": "d6facf9a561da5878fd3bf5ffd809af607ff3df3",
+      "name": "shared-frequency-actual-runtime-bef67a6310c079de4ab8220d99c8b51e46a7311d",
+      "bytes": 91016,
+      "digest": "sha256:4c09fe6c3f00ab736abfedcf50fc30569e4af44582f2036cc11f6fc7069b1ec7",
+      "expires_at": "2026-12-01T03:33:51Z",
+      "workflow": ".github/workflows/frequency-scene.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13067889528,
+      "run": 41269604740,
+      "sha": "d6facf9a561da5878fd3bf5ffd809af607ff3df3",
+      "name": "shared-frequency-controller-target-bef67a6310c079de4ab8220d99c8b51e46a7311d",
+      "bytes": 714310,
+      "digest": "sha256:a133054296094baecae49676d0e9b031d1b82f91a25bacca508fc29def89a5f9",
+      "expires_at": "2026-12-01T03:34:32Z",
+      "workflow": ".github/workflows/frequency-scene.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13115401847,
+      "run": 41385659156,
+      "sha": "40e1e7b9402477f66fe898004f2462d6acc91bb9",
+      "name": "ble-scanner-1aa15f485b892de14112c1ca52f7439b30b05caf",
+      "bytes": 85358016,
+      "digest": "sha256:ca330375147f425558d410fe7ff462c0062fea1898b30c9c2cf557d3f18553fa",
+      "expires_at": "2026-12-02T03:58:38Z",
+      "workflow": ".github/workflows/ble-scanner-scene.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13159160847,
+      "run": 41478474663,
+      "sha": "aa8b601a91367d65c06028d8dddfa79048191268",
+      "name": "contexts-shared-aa8b601a91367d65c06028d8dddfa79048191268",
+      "bytes": 835459,
+      "digest": "sha256:bbda37464e05f86b4ce8ad3801d4e57dea64b741df3e07b187e0ebc87ee54398",
+      "expires_at": "2026-12-02T16:11:50Z",
+      "workflow": ".github/workflows/contexts-shared-elf.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13193444274,
+      "run": 41554767727,
+      "sha": "83dce8ad9d69786f504d1bda9fc9d755a607071b",
+      "name": "shared-obd-baseline-83dce8ad9d69786f504d1bda9fc9d755a607071b",
+      "bytes": 36481907,
+      "digest": "sha256:a0c72fad958e45d0c76121fcfa3397b0dc8f690afaed2aa64a11cab44d5dc3c7",
+      "expires_at": "2027-02-01T00:42:35Z",
+      "workflow": ".github/workflows/shared-obd.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 15294071391,
+      "run": 46220704957,
+      "sha": "8eb1d79ad0765e6ab0bb5bcb1a56db2cf760cb62",
+      "name": "shared-obd-app-8eb1d79ad0765e6ab0bb5bcb1a56db2cf760cb62",
+      "bytes": 1043036,
+      "digest": "sha256:f0af0e160a258158d2bf0a6147d8a5e368967b4c72af603ffabb46dc7b1e1436",
+      "expires_at": "2026-12-13T03:31:55Z",
+      "workflow": ".github/workflows/shared-obd.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 15294166481,
+      "run": 46220704957,
+      "sha": "8eb1d79ad0765e6ab0bb5bcb1a56db2cf760cb62",
+      "name": "shared-obd-products-8eb1d79ad0765e6ab0bb5bcb1a56db2cf760cb62",
+      "bytes": 65737412,
+      "digest": "sha256:98df6e1cb9c4759dc7cff93115a17809d2ac0479fe987f2a90c59a6fb59af315",
+      "expires_at": "2026-12-13T03:34:55Z",
+      "workflow": ".github/workflows/shared-obd.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13400466976,
+      "run": 41995358270,
+      "sha": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "name": "shared-sdr-controller-a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "bytes": 94826932,
+      "digest": "sha256:77dea447549b8ff20610fbe3ae53d606e2e324e3cbf81cb3c16363bff31361ad",
+      "expires_at": "2027-02-03T08:33:15Z",
+      "workflow": ".github/workflows/shared-sdr.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13399742710,
+      "run": 41995358270,
+      "sha": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "name": "shared-sdr-baseline-a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "bytes": 36503333,
+      "digest": "sha256:03d59b8dca4cac943989a97f2228d0432562bdd76a21af6a8a9081c0b7a2f6cc",
+      "expires_at": "2027-02-03T08:33:15Z",
+      "workflow": ".github/workflows/shared-sdr.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13399349205,
+      "run": 41995358270,
+      "sha": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "name": "shared-sdr-canvas-a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "bytes": 392667,
+      "digest": "sha256:7e24efdb98b1a6e255710ac1c983cef07423aadaa9240f67e1f1ff89845e54bf",
+      "expires_at": "2027-02-03T08:33:15Z",
+      "workflow": ".github/workflows/shared-sdr.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13399124130,
+      "run": 41995358270,
+      "sha": "a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "name": "shared-sdr-native-geometry-a6c33d75d616d56c9fe1889c8ae234c5079c4e5f",
+      "bytes": 15655274,
+      "digest": "sha256:1882f9cd836174d3496aeaa6b667b69576c3d4f48aa71d0beb69faf54e60e6ac",
+      "expires_at": "2027-02-03T08:33:15Z",
+      "workflow": ".github/workflows/shared-sdr.yml",
+      "repo_id": 1389581299
+    },
+    {
+      "id": 13122108650,
+      "run": 41403141888,
+      "sha": "3043146fc4a336101b37f6ecec7b42f7a32bd300",
+      "name": "shared-viewer-products-3043146fc4a336101b37f6ecec7b42f7a32bd300",
+      "bytes": 262314806,
+      "digest": "sha256:885a709247ed7b13122c89a9eec3070d53c4056efe90138aefb5ad6606798ab3",
+      "expires_at": "2026-12-02T06:59:54Z",
+      "workflow": ".github/workflows/shared-viewer.yml",
+      "repo_id": 1389581299
+    }
+  ]
+}

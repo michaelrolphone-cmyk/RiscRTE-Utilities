@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "cohort_system": "aa9b0db30c4c265e480f62b7b193fb2ffe8f10c4",
+  "original_sha256": "97f2e38f2d3dd9294266d2a417e31676901df530382acf53fc2d1afb2a4560a6",
+  "compact_sha256": "b5af059efa056d746a5940ad3036e9b3f545160a4c584e8343afc44c8bc1d864",
+  "compact_bytes": 243708,
+  "admitted": false,
+  "error": "early development Waterfall: symbol evidence changes loaded ELF semantics",
+  "rejected_options": [
+    "strip --strip-unneeded",
+    "--remove-section=.comment",
+    "--remove-section=.xtensa.info"
+  ],
+  "replacement_options": [
+    "objcopy --remove-section=.xt.lit",
+    "--remove-section=.xt.prop",
+    "--discard-all"
+  ],
+  "replacement_sha256": "d2bd6cfc6c5921b44447516f9054470472067a1e3241b030dbdff98c19c5c1c2",
+  "boundary": "Original gate unchanged; loaded payload equality alone was insufficient for full symbol/metadata custody."
+}
